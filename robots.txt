@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /assets/click-guard.js
+
+Host: www.cheapsklad.ru
+Sitemap: https://www.cheapsklad.ru/sitemap.xml
