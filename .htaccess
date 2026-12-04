@@ -1,0 +1,97 @@
+# Чипсклад: редиректы со старого сайта, кодировка, кэш.
+# Перед переключением DNS проверьте правила на тестовом домене.
+
+AddDefaultCharset UTF-8
+DirectoryIndex index.html
+Options -Indexes
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Только https и только с www
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://www.cheapsklad.ru/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^cheapsklad\.ru$ [NC]
+  RewriteRule ^(.*)$ https://www.cheapsklad.ru/$1 [R=301,L]
+
+  # 2. Главные коммерческие страницы старого сайта
+  RewriteRule ^sizes-prices/?$ /index.html#picker [R=301,L,NE]
+  RewriteRule ^rukovodstvo-po-razmeram/?$ /index.html#picker [R=301,L,NE]
+  RewriteRule ^rukovodstvo-po-razmeram/[^/]+/?$ /index.html#picker [R=301,L,NE]
+  RewriteRule ^oplata/?$ /oferta.html [R=301,L]
+  RewriteRule ^oferta/?$ /oferta.html [R=301,L]
+  RewriteRule ^contact-cheapsklad/?$ /index.html#order [R=301,L,NE]
+  RewriteRule ^info/faq/?$ /index.html#faq [R=301,L,NE]
+
+  # 3. Страницы адресов: /services/po-mestopolozheniyu/<старый слаг>/
+  RewriteRule ^services/po-mestopolozheniyu/chipsklad-na-borisovskoy-vao/?$ /adresa/borisovskaya.html [R=301,L]
+  RewriteRule ^services/po-mestopolozheniyu/chipsklad-na-mosrengene/?$ /adresa/kornilovskaya.html [R=301,L]
+  RewriteRule ^services/po-mestopolozheniyu/chipsklad-v-rumyantsevo/?$ /adresa/rumyantsevo.html [R=301,L]
+  RewriteRule ^services/po-mestopolozheniyu/chipsklad-na-chelomeya/?$ /adresa/chelomeya.html [R=301,L]
+  RewriteRule ^services/po-mestopolozheniyu/chipsklad-na-butlerova/?$ /adresa/butlerova.html [R=301,L]
+  RewriteRule ^services/po-mestopolozheniyu/chipsklad-na-54-m-kmkad/?$ /adresa/mkad-54.html [R=301,L]
+  RewriteRule ^services/po-mestopolozheniyu/chipsklad-na-prazhskoy/?$ /adresa/prazhskaya.html [R=301,L]
+  RewriteRule ^services/po-mestopolozheniyu/chipsklad-v-rzhavkakh/?$ /adresa/zelenograd.html [R=301,L]
+  RewriteRule ^services/po-mestopolozheniyu/?$ /adresa/index.html [R=301,L]
+
+  # 4. Статьи: две старые статьи не переносим, они ведут в список
+  RewriteRule ^info/articles/v-korobku-i-pod-zamok/?$ /stati/index.html [R=301,L]
+  RewriteRule ^info/articles/skladovka/?$ /stati/index.html [R=301,L]
+  RewriteRule ^info/articles/socialnye-seti/?$ /stati/index.html [R=301,L]
+  RewriteRule ^info/articles/video_otzyv01/?$ /video.html [R=301,L]
+  RewriteRule ^info/articles/([a-z0-9_-]+)/?$ /stati/$1.html [R=301,L]
+  RewriteRule ^info/articles/?$ /stati/index.html [R=301,L]
+
+  # 5. Разделы информации
+  RewriteRule ^info/news(/.*)?$ /novosti.html [R=301,L]
+  RewriteRule ^info/video(/.*)?$ /video.html [R=301,L]
+  RewriteRule ^info(/.*)?$ /stati/index.html [R=301,L]
+  RewriteRule ^novosti(/.*)?$ /novosti.html [R=301,L]
+
+  # 6. Компания и документы
+  RewriteRule ^about-us/privacy-policy/?$ /privacy.html [R=301,L]
+  RewriteRule ^about-us/rekvizity/?$ /oferta.html [R=301,L]
+  RewriteRule ^about-us/investors/?$ /franshiza.html [R=301,L]
+  RewriteRule ^about-us(/.*)?$ /o-kompanii.html [R=301,L]
+  RewriteRule ^kontakty/?$ /index.html#order [R=301,L,NE]
+  RewriteRule ^rekvizity/?$ /oferta.html [R=301,L]
+
+  # 7. Услуги и типы хранения: ближайший смысловой раздел
+  RewriteRule ^services/arenda_konteynerov(/.*)?$ /index.html#what [R=301,L,NE]
+  RewriteRule ^services/arenda_malenkogo_sklada(/.*)?$ /index.html#picker [R=301,L,NE]
+  RewriteRule ^services(/.*)?$ /index.html#what [R=301,L,NE]
+  RewriteRule ^xranenie(/.*)?$ /index.html#what [R=301,L,NE]
+  RewriteRule ^1xranenie(/.*)?$ /index.html#what [R=301,L,NE]
+  RewriteRule ^catalog(/.*)?$ /index.html#what [R=301,L,NE]
+  RewriteRule ^delivery(/.*)?$ /index.html#what [R=301,L,NE]
+  RewriteRule ^upakovka/?$ /index.html#what [R=301,L,NE]
+  RewriteRule ^takelagnie_raboty/?$ /index.html#what [R=301,L,NE]
+  RewriteRule ^security-box/?$ /index.html#what [R=301,L,NE]
+  RewriteRule ^bezopasnost-khraneniya-veshchey-i-tovarov/?$ /index.html#what [R=301,L,NE]
+  RewriteRule ^projects/?$ /o-kompanii.html [R=301,L]
+  RewriteRule ^informatciya-cheapsklad/?$ /stati/index.html [R=301,L]
+  RewriteRule ^informatsiya/?$ /stati/index.html [R=301,L]
+
+  # 8. Технические
+  RewriteRule ^sitemap\.php$ /sitemap.xml [R=301,L]
+  RewriteRule ^404\.php$ /404.html [R=301,L]
+  RewriteRule ^search/?$ /index.html [R=301,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
