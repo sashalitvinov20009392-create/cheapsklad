@@ -148,6 +148,11 @@ section{position:relative}
 .rv.in .rv-i:nth-child(6){transition-delay:.4s}
 .rv.settled .rv-i{transition-delay:0s}
 
+/* постер контейнеров */
+.poster{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);max-width:920px;background:var(--panel)}
+.poster img{width:100%;height:auto;display:block}
+.poster figcaption{padding:12px 16px;font-size:12.5px;color:var(--text-mute);background:var(--panel)}
+
 /* кому подходит */
 .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,20px)}
 .who-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2vw,22px);
@@ -382,6 +387,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     </a>
     <nav class="nav" aria-label="Основная навигация">
       <a href="#tariffs">Цены</a>
+      <a href="#sizes">Размеры</a>
       <a href="#who">Кому</a>
       <a href="#picker">Калькулятор</a>
       <a href="#cold">Холод</a>
@@ -398,6 +404,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
 <div class="mnav" id="mnav">
   <a href="#tariffs">Цены</a>
+  <a href="#sizes">Размеры</a>
   <a href="#who">Кому подходит</a>
   <a href="#picker">Калькулятор</a>
   <a href="#cold">Холод</a>
@@ -496,6 +503,21 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   </div>
 </section>
 
+<!-- ЧТО ЭТО ЗА КОНТЕЙНЕРЫ -->
+<section class="sec" id="sizes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Настоящие, а не картинка</span>
+      <h2>Что это за контейнеры</h2>
+      <p class="lede">Двадцатифутовые на 15 м² и сорокафутовые на 30 м²: высота 2,5 и 2,7 метра, двери по 1,2 метра, объём 35 и 75 м³. На фото наши свободные контейнеры и то, что внутри.</p>
+    </div>
+    <figure class="poster rv rv-i">
+      <img src="assets/containers-poster.jpg" width="1400" height="1050" loading="lazy" alt="Свободные контейнеры 15 и 30 м²: площадка с открытыми дверями и вид внутри">
+      <figcaption>Сверху наши свободные контейнеры, снизу: что внутри 15 м² и 30 м².</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- КОМУ ПОДХОДИТ -->
 <section class="sec" id="who">
   <div class="wrap">
@@ -517,7 +539,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
         <div class="fit">Обычно 15 м²</div>
       </div>
       <div class="who-card rv-i">
-        <img src="assets/who-biz.jpg" width="800" height="640" loading="lazy" alt="Коробки с товаром на стеллажах в контейнере">
+        <img src="assets/who-biz.jpg" width="1000" height="730" loading="lazy" alt="Стройматериалы, лестницы, велосипед и коробки в контейнере">
         <span class="tag">Для бизнеса</span>
         <h3>Разгрузить офис и цех</h3>
         <ul>
