@@ -674,16 +674,18 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 /* подписи, видимые только скринридеру */
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 /* фото */
-#photos .gallery{display:flex;gap:clamp(10px,1.2vw,16px);overflow-x:auto;scroll-snap-type:x mandatory;
-  padding-bottom:8px;scrollbar-width:none;-ms-overflow-style:none}
-#photos .gallery::-webkit-scrollbar{display:none}
-#photos figure{margin:0;flex:0 0 auto;scroll-snap-align:start;position:relative;overflow:hidden;
+#photos .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+#photos figure{margin:0;position:relative;overflow:hidden;
   border-radius:16px;border:1px solid var(--line);background:var(--panel)}
-#photos img{display:block;height:clamp(190px,27vh,300px);width:auto;object-fit:cover}
+#photos img{display:block;width:100%;height:clamp(150px,19vh,215px);object-fit:cover}
 #photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 13px 10px;font-size:12.5px;
   color:#EAF0F4;background:linear-gradient(180deg,rgba(8,12,16,0),rgba(8,12,16,.86));text-shadow:0 1px 2px rgba(0,0,0,.6)}
 @media (max-width:900px){
-  #photos img{height:clamp(150px,22vh,200px)}
+  #photos .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;
+    scrollbar-width:none;-ms-overflow-style:none}
+  #photos .gallery::-webkit-scrollbar{display:none}
+  #photos figure{flex:0 0 auto;scroll-snap-align:start}
+  #photos img{width:auto;height:clamp(150px,22vh,200px)}
   #photos figcaption{font-size:11px;padding:14px 10px 8px}
 }
 /* отзывы */
