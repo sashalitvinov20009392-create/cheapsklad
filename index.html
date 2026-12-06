@@ -701,12 +701,19 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   display:grid;place-items:center;font-family:"Unbounded",sans-serif;font-size:14px}
 .rev-who b{display:block;font-size:14px;font-weight:600}
 .rev-who i{display:block;font-style:normal;font-size:11.5px;color:var(--text-mute);font-family:"JetBrains Mono",monospace;margin-top:3px}
-.rev-empty{justify-content:space-between;background:linear-gradient(160deg,rgba(240,144,48,.09),var(--panel))}
-.rev-empty .kicker{background:transparent;border:0;padding:0;margin-bottom:10px}
-.rev-empty p{margin:0;font-size:14.5px;line-height:1.5;color:var(--text-dim)}
-.rev-empty .btn{align-self:flex-start}
-@media (max-width:1080px){.revs{grid-template-columns:1fr 1fr}.rev-empty{grid-column:1/-1}}
-@media (max-width:900px){.revs{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.revs .rev{min-width:86%;scroll-snap-align:start}.revs .rev-empty{min-width:86%}}@media (max-width:720px){.revs{grid-template-columns:1fr}.rev-empty{grid-column:auto}}
+.rev-rate{display:flex;align-items:center;gap:clamp(16px,2.2vw,28px);flex-wrap:wrap;margin-top:clamp(16px,2vw,22px);
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2vw,22px) clamp(18px,2.4vw,28px)}
+.rev-rate-score{display:flex;flex-direction:column;gap:7px}
+.rev-rate-score b{font-family:"Unbounded",sans-serif;font-size:30px;line-height:1;letter-spacing:-.02em}
+.rev-rate-score b span{font-size:14px;color:var(--text-mute);font-weight:400}
+.rev-stars{font-size:15px;letter-spacing:2px;background:linear-gradient(90deg,var(--accent) 0 88%,#39454F 88% 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.rev-rate p{margin:0;font-size:13.5px;line-height:1.5;color:var(--text-dim);flex:1 1 280px}
+.rev-rate p i{font-style:normal;color:var(--text-mute);font-size:12.5px}
+.rev-rate .btn{margin-left:auto}
+@media (max-width:1100px){.revs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.revs{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.revs .rev{min-width:86%;scroll-snap-align:start}}
+@media (max-width:720px){.rev-rate{gap:14px}.rev-rate .btn{margin-left:0;width:100%}}
 </style>
 
 <!-- DEPLOY STEP: после переезда на домен заменить хост в image/url на https://sashalitvinov20009392-create.github.io/cheapsklad/ -->
@@ -777,9 +784,57 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           "@type": "Review",
           "author": {
             "@type": "Person",
-            "name": "Жолборсов Курманбек"
+            "name": "Софья Дмитриева"
           },
-          "reviewBody": "Снимаю несколько помещений с самого начала работы склада: большая территория для парковки и загрузки-разгрузки, места хватает. Охрана, видеонаблюдение есть — месяцами не закрываю помещение, потому что знаю, что ничего никуда не денется. Расположение очень удобное для меня."
+          "datePublished": "2026-07-18",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "Отличное место. Если на восточном вокзале заняты камеры хранения — езжайте сюда. По телефону отвечают очень быстро, всё понятно объясняют, цена дешевле, чем на вокзале. Очень приятный человек Дмитрий, за сохранность вещей не переживали."
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Миша В."
+          },
+          "datePublished": "2026-05-09",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "Хранил личные вещи с января по март, всё сухо и чисто, по телефону отвечал приятный оператор, всё чётко и быстро, рекомендую!"
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Ангелина С."
+          },
+          "datePublished": "2023-05-15",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "Хранила вещи после закрытия кафе где-то полгода — простояли всю зиму, всё осталось в хорошем состоянии. Разные размеры складских помещений, можно подобрать любой: от самых маленьких до огромных контейнеров, чисто и сухо. Очень адекватная цена — у меня было много складов, есть с чем сравнить. Менеджер всегда на связи, доступ к складу 24 часа."
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Юрий Васин"
+          },
+          "datePublished": "2023-04-08",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "Пользовался складом на Борисовской полгода в связи с переездом с квартиры на квартиру. Очень удобный формат хранения вещей, идеальная чистота и порядок на территории, сухо. Можно подобрать площадь именно под свои запросы, доступ практически в любое время, безопасное хранение. Отличный сервис по соотношению цена — качество."
         },
         {
           "@type": "Review",
@@ -787,7 +842,27 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
             "@type": "Person",
             "name": "Татьяна Шишкина"
           },
+          "datePublished": "2023-03-27",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
           "reviewBody": "Хочу выразить огромную благодарность, в частности Дмитрию, с этого склада. Мы оставляли на хранение образцы продукции между выставками. Сами из Екатеринбурга, всех тонкостей московских не знаем. Так вот, Дмитрий нас практически спас от опоздания на самолёт: взял на себя и вызов машины, и грузчика, поверил нам, всё сначала даже без оплаты сделал. Рекомендую всем — честность, всё чисто, хорошо. В общем, 5+++."
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Жолборсов Курманбек"
+          },
+          "datePublished": "2023-03-03",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "reviewBody": "Снимаю несколько помещений с самого начала работы склада: большая территория для парковки и загрузки-разгрузки, места хватает. Охрана, видеонаблюдение есть — месяцами не закрываю помещение, потому что знаю, что ничего никуда не денется. Расположение очень удобное для меня."
         }
       ],
       "sameAs": [
@@ -1378,26 +1453,55 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     </div>
     <div class="revs rv">
       <figure class="rev rv-i">
-        <blockquote>Снимаю несколько помещений с самого начала работы склада: большая территория для парковки и загрузки-разгрузки, места хватает. Охрана, видеонаблюдение есть — месяцами не закрываю помещение, потому что знаю, что ничего никуда не денется. Расположение очень удобное для меня.</blockquote>
+        <blockquote>Отличное место. Если на восточном вокзале заняты камеры хранения — езжайте сюда. По телефону отвечают очень быстро, всё понятно объясняют, цена дешевле, чем на вокзале. Очень приятный человек Дмитрий, за сохранность вещей не переживали.</blockquote>
         <figcaption>
-          <span class="rev-ava" aria-hidden="true">Ж</span>
-          <span class="rev-who"><b>Жолборсов Курманбек</b><i>арендует несколько помещений</i></span>
+          <span class="rev-ava" aria-hidden="true">С</span>
+          <span class="rev-who"><b>Софья Дмитриева</b><i>Яндекс Карты · 18 июля 2026</i></span>
+        </figcaption>
+      </figure>
+      <figure class="rev rv-i">
+        <blockquote>Хранил личные вещи с января по март, всё сухо и чисто, по телефону отвечал приятный оператор, всё чётко и быстро, рекомендую!</blockquote>
+        <figcaption>
+          <span class="rev-ava" aria-hidden="true">М</span>
+          <span class="rev-who"><b>Миша В.</b><i>Яндекс Карты · 9 мая 2026</i></span>
+        </figcaption>
+      </figure>
+      <figure class="rev rv-i">
+        <blockquote>Хранила вещи после закрытия кафе где-то полгода — простояли всю зиму, всё осталось в хорошем состоянии. Разные размеры складских помещений, можно подобрать любой: от самых маленьких до огромных контейнеров, чисто и сухо. Очень адекватная цена — у меня было много складов, есть с чем сравнить. Менеджер всегда на связи, доступ к складу 24 часа.</blockquote>
+        <figcaption>
+          <span class="rev-ava" aria-hidden="true">А</span>
+          <span class="rev-who"><b>Ангелина С.</b><i>Яндекс Карты · 15 мая 2023</i></span>
+        </figcaption>
+      </figure>
+      <figure class="rev rv-i">
+        <blockquote>Пользовался складом на Борисовской полгода в связи с переездом с квартиры на квартиру. Очень удобный формат хранения вещей, идеальная чистота и порядок на территории, сухо. Можно подобрать площадь именно под свои запросы, доступ практически в любое время, безопасное хранение. Отличный сервис по соотношению цена — качество.</blockquote>
+        <figcaption>
+          <span class="rev-ava" aria-hidden="true">Ю</span>
+          <span class="rev-who"><b>Юрий Васин</b><i>Яндекс Карты · 8 апреля 2023</i></span>
         </figcaption>
       </figure>
       <figure class="rev rv-i">
         <blockquote>Хочу выразить огромную благодарность, в частности Дмитрию, с этого склада. Мы оставляли на хранение образцы продукции между выставками. Сами из Екатеринбурга, всех тонкостей московских не знаем. Так вот, Дмитрий нас практически спас от опоздания на самолёт: взял на себя и вызов машины, и грузчика, поверил нам, всё сначала даже без оплаты сделал. Рекомендую всем — честность, всё чисто, хорошо. В общем, 5+++.</blockquote>
         <figcaption>
           <span class="rev-ava" aria-hidden="true">Т</span>
-          <span class="rev-who"><b>Татьяна Шишкина</b><i>хранит образцы продукции, Екатеринбург</i></span>
+          <span class="rev-who"><b>Татьяна Шишкина</b><i>Яндекс Карты · 27 марта 2023</i></span>
         </figcaption>
       </figure>
-      <div class="rev rev-empty rv-i">
-        <div>
-          <span class="kicker">Ваш отзыв</span>
-          <p>Храните у нас? Расскажите, как всё прошло — это помогает другим решиться.</p>
-        </div>
-        <a class="btn ghost" href="https://wa.me/79037553015" target="_blank" rel="noopener" data-goal="messenger_click">Написать в WhatsApp</a>
+      <figure class="rev rv-i">
+        <blockquote>Снимаю несколько помещений с самого начала работы склада: большая территория для парковки и загрузки-разгрузки, места хватает. Охрана, видеонаблюдение есть — месяцами не закрываю помещение, потому что знаю, что ничего никуда не денется. Расположение очень удобное для меня.</blockquote>
+        <figcaption>
+          <span class="rev-ava" aria-hidden="true">Ж</span>
+          <span class="rev-who"><b>Жолборсов Курманбек</b><i>Яндекс Карты · 3 марта 2023</i></span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="rev-rate rv">
+      <div class="rev-rate-score" aria-label="4,4 из 5">
+        <b>4,4<span>/5</span></b>
+        <span class="rev-stars" aria-hidden="true">★★★★★</span>
       </div>
+      <p>35 оценок и 25 отзывов на Яндекс Картах.<br><i>Карточка «ЧипСклад» на Борисовской, Москва</i></p>
+      <a class="btn ghost" href="https://yandex.ru/maps/org/chipsklad/34440815685/reviews/" target="_blank" rel="noopener nofollow">Все отзывы <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -1647,7 +1751,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     </div>
     <div class="foot-bottom">
       <span>© 2012-2026 Чипсклад. Все права защищены.</span>
-      <span>Изображения на сайте сгенерированы для оформления.</span>
+      <span>Некоторые изображения на сайте сгенерированы для оформления.</span>
     </div>
   </div>
 </footer>
