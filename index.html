@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -673,6 +673,19 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused !important}
 /* подписи, видимые только скринридеру */
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* фото */
+#photos .gallery{display:flex;gap:clamp(10px,1.2vw,16px);overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:8px;scrollbar-width:none;-ms-overflow-style:none}
+#photos .gallery::-webkit-scrollbar{display:none}
+#photos figure{margin:0;flex:0 0 auto;scroll-snap-align:start;position:relative;overflow:hidden;
+  border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+#photos img{display:block;height:clamp(190px,27vh,300px);width:auto;object-fit:cover}
+#photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 13px 10px;font-size:12.5px;
+  color:#EAF0F4;background:linear-gradient(180deg,rgba(8,12,16,0),rgba(8,12,16,.86));text-shadow:0 1px 2px rgba(0,0,0,.6)}
+@media (max-width:900px){
+  #photos img{height:clamp(150px,22vh,200px)}
+  #photos figcaption{font-size:11px;padding:14px 10px 8px}
+}
 /* отзывы */
 .revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,20px)}
 .rev{display:flex;flex-direction:column;gap:16px;margin:0;background:var(--panel);border:1px solid var(--line);
@@ -1307,6 +1320,50 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <h3>Поможем с переездом</h3>
         <p>Доставка, упаковка и погрузка по согласованию. Скажите, откуда везти.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФОТО -->
+<section class="sec" id="photos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Фото</span>
+      <h2>Как выглядит площадка</h2>
+    </div>
+    <div class="gallery rv">
+      <figure>
+        <img src="assets/g-row.webp" width="800" height="600" loading="lazy" decoding="async" alt="Ряды контейнеров на площадке в Зеленограде">
+        <figcaption>Ряды контейнеров</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/g-yard.webp" width="800" height="816" loading="lazy" decoding="async" alt="Проезд между контейнерами и место для машины">
+        <figcaption>Проезд и место для машины</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/g-boxes.webp" width="700" height="524" loading="lazy" decoding="async" alt="Коробки с вещами из квартиры в контейнере">
+        <figcaption>Вещи из квартиры</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/g-furniture.webp" width="600" height="600" loading="lazy" decoding="async" alt="Диван, кресла и техника на хранении в контейнере">
+        <figcaption>Мебель на время ремонта</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/g-materials.webp" width="600" height="450" loading="lazy" decoding="async" alt="Стройматериалы и инструмент в контейнере">
+        <figcaption>Стройматериалы и инструмент</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/g-scooters.webp" width="600" height="450" loading="lazy" decoding="async" alt="Скутеры и техника на хранении">
+        <figcaption>Скутеры и техника</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/g-goods.webp" width="600" height="500" loading="lazy" decoding="async" alt="Коробки с товаром для магазина в контейнере">
+        <figcaption>Товар для магазина</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/g-before.webp" width="900" height="632" loading="lazy" decoding="async" alt="Пустой контейнер и он же заполненный вещами">
+        <figcaption>Пустой и заполненный</figcaption>
+      </figure>
     </div>
   </div>
 </section>
