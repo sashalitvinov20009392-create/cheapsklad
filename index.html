@@ -152,10 +152,6 @@ section[id]{scroll-margin-top:calc(var(--hdr-h) + 10px)}
 .rv.in .rv-i:nth-child(6){transition-delay:.4s}
 .rv.settled .rv-i{transition-delay:0s}
 
-/* постер контейнеров */
-.poster{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);max-width:920px;background:var(--panel)}
-.poster img{width:100%;height:auto;display:block}
-.poster figcaption{padding:12px 16px;font-size:12.5px;color:var(--text-mute);background:var(--panel)}
 
 /* кому подходит */
 .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,20px)}
@@ -477,9 +473,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 #tariffs .cmp{margin-top:14px;font-size:12.5px}
 #tariffs .cmp th,#tariffs .cmp td{padding:5px 10px}
 
-/* размеры */
-#sizes .poster{max-width:720px;margin:0 auto}
-#sizes .poster img{max-height:58vh;width:100%;height:auto;object-fit:contain}
 
 /* кому подходит */
 #who .who-card{padding:14px}
@@ -611,7 +604,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     </a>
     <nav class="nav" aria-label="Основная навигация">
       <a href="#tariffs">Цены</a>
-      <a href="#sizes">Размеры</a>
       <a href="#who">Кому</a>
       <a href="#picker">Калькулятор</a>
       <a href="#cold">Холод</a>
@@ -628,7 +620,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
 <div class="mnav" id="mnav">
   <a href="#tariffs">Цены</a>
-  <a href="#sizes">Размеры</a>
   <a href="#who">Кому подходит</a>
   <a href="#picker">Калькулятор</a>
   <a href="#cold">Холод</a>
@@ -709,19 +700,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     </div>
 
 
-  </div>
-</section>
-
-<!-- ЧТО ЭТО ЗА КОНТЕЙНЕРЫ -->
-<section class="sec" id="sizes">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="kicker">Настоящие, а не картинка</span>
-      <h2>Что это за контейнеры</h2>
-    </div>
-    <figure class="poster rv rv-i">
-      <img src="assets/containers-poster.webp" width="1400" height="1050" loading="lazy" fetchpriority="low" alt="Свободные контейнеры 15 и 30 м²: площадка с открытыми дверями и вид внутри">
-    </figure>
   </div>
 </section>
 
