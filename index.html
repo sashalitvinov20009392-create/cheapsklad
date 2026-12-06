@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -113,18 +113,19 @@ p{margin:0}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;
   filter:brightness(1.16) contrast(1.05) saturate(1.06);transition:filter 3s var(--ease)}
 .hero.play .hero-bg img{filter:brightness(0.86) contrast(1.06) saturate(1.02)}
-.hero-3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;pointer-events:none;transition:opacity .6s var(--ease);filter:brightness(.96) saturate(1.02)}
+.hero-3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;pointer-events:none;filter:brightness(.96) saturate(1.02)}
 .hero-3d.on{opacity:1}
 .doors{position:absolute;inset:0;pointer-events:none;z-index:2}
-.door{position:absolute;top:0;bottom:0;width:50%;background-image:url(assets/closed.webp);
-  background-repeat:no-repeat;background-size:200% 100%;backface-visibility:hidden;filter:brightness(1.1);
+.door{position:absolute;inset:0;background-image:url(assets/closed.webp);
+  background-repeat:no-repeat;background-size:cover;background-position:50% 50%;
+  backface-visibility:hidden;filter:brightness(1.1);
   transition:transform 2.7s cubic-bezier(.62,.02,.28,1), opacity 1.1s var(--ease) 1.5s;
   will-change:transform,opacity}
-.door.l{left:0;background-position:0 0;transform-origin:0% 50%}
-.door.r{right:0;background-position:100% 0;transform-origin:100% 50%}
+.door.l{clip-path:inset(0 50% 0 0);transform-origin:0% 50%}
+.door.r{clip-path:inset(0 0 0 50%);transform-origin:100% 50%}
 .door::after{content:"";position:absolute;top:28%;bottom:30%;width:26px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.35))}
-.door.l::after{right:0}
-.door.r::after{left:0;transform:scaleX(-1)}
+.door.l::after{left:50%;margin-left:-26px}
+.door.r::after{right:50%;margin-right:-26px;transform:scaleX(-1)}
 .hero.play .door.l{transform:perspective(2000px) rotateY(-94deg) translateX(-10%);opacity:0}
 .hero.play .door.r{transform:perspective(2000px) rotateY(94deg) translateX(10%);opacity:0}
 .veil{position:absolute;inset:0;z-index:3;pointer-events:none;
@@ -668,7 +669,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;transition-delay:0s !important}
   .rv,.rv .rv-i{opacity:1;transform:none}
-  .door{display:none}
   .hero-bg{transform:scale(1)}
 }
 /* пауза анимаций (используется скриптом для отключения движения) */
@@ -1553,7 +1553,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   </a>
 </div>
 
-<script src="assets/calltracking.js"></script>
 <script src="assets/click-guard.js"></script>
 <script>
 /* ---------- герой: настоящие 3D-ворота контейнера (WebGL, без библиотек) ----------
@@ -1816,10 +1815,12 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 
   function showImgs() {
     if (cvsW() < 8) { setTimeout(showImgs, 150); return; }
-    if (doorsEl) doorsEl.style.display = "none";
+    // сначала рисуем закрытый кадр и включаем canvas, только потом убираем
+    // створки — иначе между ними на кадр проступает открытая фотография
     resize();
     render(0);
     canvas.classList.add("on");
+    if (doorsEl) doorsEl.style.display = "none";
     t0 = performance.now();
     time = 0;
     lastFrame = 0;
@@ -1829,6 +1830,14 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       resize();
       render(running ? time : DUR);
     }, { passive: true });
+    // возврат со страницы из кэша браузера: кадр мог потеряться
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      lastFrame = 0;
+      if (running) return;
+      resize();
+      render(DUR);
+    });
   }
 
   function resize() {
@@ -1957,6 +1966,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   };
 })();
 </script>
+/script>
 /script>
 /script>
 /script>
