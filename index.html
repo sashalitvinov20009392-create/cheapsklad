@@ -1297,7 +1297,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   var U_L0 = LO / IMG_W, U_L1 = MID / IMG_W, U_R1 = RO / IMG_W;
   var V_T = 1 - TOP / IMG_H, V_B = 1 - BOT / IMG_H;
 
-  var gl = null, prog = null, A = {}, U = {}, M = {}, TEX = {};
+  var gl = null, prog = null, A = {}, U = {}, M = {}, TEX = {}, REDUCE = false;
   var raf = 0, t0 = 0, running = false, time = 0;
 
   /* ---------- мелкая математика ---------- */
@@ -1519,6 +1519,23 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
   }
 
+  function cvsW() { return canvas.clientWidth || canvas.offsetWidth || 0; }
+
+  function showImgs() {
+    if (cvsW() < 8) { setTimeout(showImgs, 150); return; }
+    if (doorsEl) doorsEl.style.display = "none";
+    resize();
+    render(0);
+    canvas.classList.add("on");
+    t0 = performance.now();
+    running = true;
+    raf = requestAnimationFrame(loop);
+    window.addEventListener("resize", function () {
+      resize();
+      render(running ? time : DUR);
+    }, { passive: true });
+  }
+
   function resize() {
     var w = canvas.clientWidth || canvas.offsetWidth || 1;
     var h = canvas.clientHeight || canvas.offsetHeight || 1;
@@ -1539,10 +1556,10 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     var D = (Hf * 0.5) / Math.tan(FOVY * 0.5);
 
     var u = clamp01(t / DUR);
-    var zoom = 1 + 0.10 * u * u * (3 - 2 * u);
-    var sx = 0.012 * Math.sin(t * 1.7) + 0.006 * Math.sin(t * 3.1 + 1.2);
-    var sy = 0.009 * Math.sin(t * 1.3 + 0.7) + 0.004 * Math.sin(t * 2.9 + 2.1);
-    var camZ = D / zoom + 0.010 * Math.sin(t * 0.9);
+    var zoom = REDUCE ? 1 : 1 + 0.10 * u * u * (3 - 2 * u);
+    var sx = REDUCE ? 0 : 0.012 * Math.sin(t * 1.7) + 0.006 * Math.sin(t * 3.1 + 1.2);
+    var sy = REDUCE ? 0 : 0.009 * Math.sin(t * 1.3 + 0.7) + 0.004 * Math.sin(t * 2.9 + 2.1);
+    var camZ = D / zoom + (REDUCE ? 0 : 0.010 * Math.sin(t * 0.9));
 
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniformMatrix4fv(U.vp, false, mul(perspective(FOVY, aspect, 0.5, 60), translate(-sx, -sy, -camZ)));
@@ -1571,9 +1588,14 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
   /* ---------- запуск ---------- */
   function cssFallback() {
-    if (doorsEl) doorsEl.style.display = "none";
-    if (hero) hero.classList.add("play");
     canvas.style.display = "none";
+    if (!hero) return;
+    // прежний эффект: половинки картинки уезжают в перспективе
+    hero.classList.add("play");
+    if (doorsEl) {
+      doorsEl.style.display = "";
+      setTimeout(function () { doorsEl.style.display = "none"; }, 3800);
+    }
   }
 
   function loop(now) {
@@ -1585,7 +1607,9 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   }
 
   function start() {
-    if (reduceMQ.matches) return false;
+    // reduce-motion: сцену оставляем (створки — это и есть весь смысл героя),
+    // но убираем наезд камеры и дрожание
+    REDUCE = reduceMQ.matches;
     try {
       gl = canvas.getContext("webgl", { antialias: true, alpha: false, depth: true, powerPreference: "high-performance" }) ||
            canvas.getContext("experimental-webgl");
@@ -1612,17 +1636,8 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
       TEX.innerL = imgs[2] ? texture(imgs[2]) : steelTexture();
       TEX.innerR = imgs[3] ? texture(imgs[3]) : steelTexture();
 
-      if (doorsEl) doorsEl.style.display = "none";
-      resize();
-      render(0);
-      canvas.classList.add("on");
-      t0 = performance.now();
-      running = true;
-      raf = requestAnimationFrame(loop);
-      window.addEventListener("resize", function () {
-        if (running) { resize(); render(time); }
-        else { resize(); render(DUR); }
-      }, { passive: true });
+      if (cvsW() < 8) { setTimeout(showImgs, 120); return; }
+      showImgs();
     }).catch(function () {
       if (raf) cancelAnimationFrame(raf);
       running = false;
@@ -1639,6 +1654,8 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   };
 })();
 </script>
+/script>
+/script>
 /script>
 /script>
 /script>
