@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Аренда контейнера под склад 15 и 30 м² в Зеленограде | Чипсклад</title>
-<meta name="description" content="Контейнер под склад, 37 км Ленинградского шоссе. 15 м² — 12 900 ₽, 30 м² — 16 900 ₽/мес. Самая низкая цена в Зеленограде*. *Из цен площадок, которые изучили мы.">
+<meta name="description" content="Контейнер под склад на Ленинградском шоссе, 37-й км. 15 м² — 12 900 ₽, 30 м² — 16 900 ₽/мес. Охрана, видеонаблюдение, парковка и доступ 24/7 в цене.">
 <meta name="theme-color" content="#10161B">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Контейнер под склад 15 и 30 м² в Зеленограде">
-<meta property="og:description" content="15 м² — 12 900 ₽, 30 м² — 16 900 ₽ в месяц. Самая низкая цена в Зеленограде*. Из цен площадок, которые изучили мы. Охрана, свой замок, доступ круглосуточно.">
-<!-- DEPLOY STEP: подставить живой адрес сайта перед публикацией -->
-<meta property="og:url" content="https://www.cheapsklad.ru/">
-<link rel="canonical" href="https://www.cheapsklad.ru/">
+<meta property="og:description" content="15 м² — 12 900 ₽, 30 м² — 16 900 ₽ в месяц, всё включено: охрана, видеонаблюдение, парковка и доступ круглосуточно. Зеленоград, 37-й км Ленинградского шоссе.">
+<!-- Адрес сайта. При переезде на свой домен поменять здесь, в canonical, в sitemap и в robots. -->
+<meta property="og:url" content="https://sashalitvinov20009392-create.github.io/cheapsklad/">
+<link rel="canonical" href="https://sashalitvinov20009392-create.github.io/cheapsklad/">
 <!-- DEPLOY STEP: og:image указывает на текущее размещение — там файл реально отдаётся.
-     После переезда на домен заменить хост на https://www.cheapsklad.ru/ (как в og:url и canonical). -->
+     Если появится свой домен, заменить хост здесь, в og:url и canonical. -->
 <meta property="og:image" content="https://sashalitvinov20009392-create.github.io/cheapsklad/assets/brand/og-image-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -153,9 +153,6 @@ p{margin:0}
 .hero .cta{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .badge-low{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;color:#FBD9B4}
 .badge-low i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(240,144,48,.18);display:block}
-.badge-note{margin-top:8px;font-size:11px;line-height:1.45;color:rgba(233,238,242,.45)}
-.ast{color:var(--accent);font-weight:600}
-.src-note{color:var(--text-mute);font-size:12.5px;margin-top:10px}
 .hero-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:4;
   font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(233,238,242,.5)}
 
@@ -676,9 +673,28 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused !important}
 /* подписи, видимые только скринридеру */
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* отзывы */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,20px)}
+.rev{display:flex;flex-direction:column;gap:16px;margin:0;background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:clamp(18px,2.2vw,26px);transition:border-color .3s var(--ease),background .3s var(--ease)}
+.rev:hover{border-color:rgba(240,144,48,.4);background:var(--panel-2)}
+.rev blockquote{margin:0;font-size:15px;line-height:1.55;color:var(--text-dim)}
+.rev blockquote::before{content:"«";display:block;font-family:"Unbounded",sans-serif;font-size:38px;line-height:.55;
+  color:rgba(240,144,48,.5);margin-bottom:8px}
+.rev figcaption{display:flex;align-items:center;gap:11px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line-soft)}
+.rev-ava{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:rgba(240,144,48,.14);color:var(--accent);
+  display:grid;place-items:center;font-family:"Unbounded",sans-serif;font-size:14px}
+.rev-who b{display:block;font-size:14px;font-weight:600}
+.rev-who i{display:block;font-style:normal;font-size:11.5px;color:var(--text-mute);font-family:"JetBrains Mono",monospace;margin-top:3px}
+.rev-empty{justify-content:space-between;background:linear-gradient(160deg,rgba(240,144,48,.09),var(--panel))}
+.rev-empty .kicker{background:transparent;border:0;padding:0;margin-bottom:10px}
+.rev-empty p{margin:0;font-size:14.5px;line-height:1.5;color:var(--text-dim)}
+.rev-empty .btn{align-self:flex-start}
+@media (max-width:1080px){.revs{grid-template-columns:1fr 1fr}.rev-empty{grid-column:1/-1}}
+@media (max-width:720px){.revs{grid-template-columns:1fr}.rev-empty{grid-column:auto}}
 </style>
 
-<!-- DEPLOY STEP: после переезда на домен заменить хост в image/url на https://www.cheapsklad.ru/ -->
+<!-- DEPLOY STEP: после переезда на домен заменить хост в image/url на https://sashalitvinov20009392-create.github.io/cheapsklad/ -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -688,11 +704,11 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         "SelfStorage",
         "LocalBusiness"
       ],
-      "@id": "https://www.cheapsklad.ru/#org",
+      "@id": "https://sashalitvinov20009392-create.github.io/cheapsklad/#org",
       "name": "Чипсклад",
       "alternateName": "Чип Склад",
       "description": "Аренда складских контейнеров 15 и 30 м² в Зеленограде и рядом: охрана, видеонаблюдение, свой замок, доступ круглосуточно после договора.",
-      "url": "https://www.cheapsklad.ru/",
+      "url": "https://sashalitvinov20009392-create.github.io/cheapsklad/",
       "image": "https://sashalitvinov20009392-create.github.io/cheapsklad/assets/brand/og-image-1200x630.png",
       "logo": "https://sashalitvinov20009392-create.github.io/cheapsklad/assets/brand/app-icon-512.png",
       "telephone": "+74957553015",
@@ -741,6 +757,24 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           "name": "Солнечногорск"
         }
       ],
+      "review": [
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Жолборсов Курманбек"
+          },
+          "reviewBody": "Снимаю несколько помещений с самого начала работы склада: большая территория для парковки и загрузки-разгрузки, места хватает. Охрана, видеонаблюдение есть — месяцами не закрываю помещение, потому что знаю, что ничего никуда не денется. Расположение очень удобное для меня."
+        },
+        {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "Татьяна Шишкина"
+          },
+          "reviewBody": "Хочу выразить огромную благодарность, в частности Дмитрию, с этого склада. Мы оставляли на хранение образцы продукции между выставками. Сами из Екатеринбурга, всех тонкостей московских не знаем. Так вот, Дмитрий нас практически спас от опоздания на самолёт: взял на себя и вызов машины, и грузчика, поверил нам, всё сначала даже без оплаты сделал. Рекомендую всем — честность, всё чисто, хорошо. В общем, 5+++."
+        }
+      ],
       "sameAs": [
         "https://wa.me/79037553015",
         "https://t.me/+79037553015"
@@ -748,7 +782,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     },
     {
       "@type": "Product",
-      "@id": "https://www.cheapsklad.ru/#container-15",
+      "@id": "https://sashalitvinov20009392-create.github.io/cheapsklad/#container-15",
       "name": "Складской контейнер 15 м²",
       "description": "20-футовый контейнер 6,06 × 2,44 м, объём 35 м³. Охрана, видеонаблюдение, освещение площадки, доступ круглосуточно после договора.",
       "image": "https://sashalitvinov20009392-create.github.io/cheapsklad/assets/size-15.webp",
@@ -758,7 +792,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       },
       "offers": {
         "@type": "Offer",
-        "url": "https://www.cheapsklad.ru/#order",
+        "url": "https://sashalitvinov20009392-create.github.io/cheapsklad/#order",
         "price": "12900",
         "priceCurrency": "RUB",
         "availability": "https://schema.org/InStock",
@@ -771,13 +805,13 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           "unitText": "в месяц"
         },
         "seller": {
-          "@id": "https://www.cheapsklad.ru/#org"
+          "@id": "https://sashalitvinov20009392-create.github.io/cheapsklad/#org"
         }
       }
     },
     {
       "@type": "Product",
-      "@id": "https://www.cheapsklad.ru/#container-30",
+      "@id": "https://sashalitvinov20009392-create.github.io/cheapsklad/#container-30",
       "name": "Складской контейнер 30 м²",
       "description": "40-футовый контейнер 12,03 × 2,44 м, объём 75 м³, до 22 европаллет. Охрана, видеонаблюдение, освещение площадки, доступ круглосуточно после договора.",
       "image": "https://sashalitvinov20009392-create.github.io/cheapsklad/assets/size-30.webp",
@@ -787,7 +821,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       },
       "offers": {
         "@type": "Offer",
-        "url": "https://www.cheapsklad.ru/#order",
+        "url": "https://sashalitvinov20009392-create.github.io/cheapsklad/#order",
         "price": "16900",
         "priceCurrency": "RUB",
         "availability": "https://schema.org/InStock",
@@ -800,13 +834,13 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           "unitText": "в месяц"
         },
         "seller": {
-          "@id": "https://www.cheapsklad.ru/#org"
+          "@id": "https://sashalitvinov20009392-create.github.io/cheapsklad/#org"
         }
       }
     },
     {
       "@type": "FAQPage",
-      "@id": "https://www.cheapsklad.ru/#faq",
+      "@id": "https://sashalitvinov20009392-create.github.io/cheapsklad/#faq",
       "mainEntity": [
         {
           "@type": "Question",
@@ -906,7 +940,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <a href="#cold">Холод</a>
       <a href="#site">Площадка</a>
       <a href="#about">О нас</a>
-      <a href="#why">Почему</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#how">Как</a>
       <a href="#online">Онлайн</a>
       <a href="#map">Проезд</a>
@@ -927,7 +961,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   <a href="#cold">Холод</a>
   <a href="#site">Площадка</a>
   <a href="#about">О нас</a>
-  <a href="#why">Почему дешевле</a>
+  <a href="#reviews">Отзывы</a>
   <a href="#how">Как забронировать</a>
   <a href="#online">Договор онлайн</a>
   <a href="#map">Проезд</a>
@@ -963,8 +997,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <a class="btn" href="#order">Забронировать контейнер</a>
         <a class="btn ghost" href="#tariffs">Смотреть тарифы</a>
       </div>
-      <div class="badge-low"><i></i>Самая низкая цена в Зеленограде<span class="ast">*</span></div>
-      <div class="badge-note">* Из цен площадок, которые изучили мы</div>
+      <div class="badge-low"><i></i>Своя площадка с 2012 года</div>
     </div>
   </div>
 </section>
@@ -1278,19 +1311,35 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   </div>
 </section>
 
-<!-- ПОЧЕМУ ДЕШЕВЛЕ -->
-<section class="sec" id="why">
+<!-- ОТЗЫВЫ -->
+<section class="sec" id="reviews">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="kicker">Про цену</span>
-      <h2>Самая низкая цена в Зеленограде<span class="ast">*</span></h2>
+      <span class="kicker">Отзывы клиентов</span>
+      <h2>Что говорят те, кто уже хранит здесь</h2>
+      <p class="lede">Отзывы клиентов, которые хранят вещи и товар на нашей площадке.</p>
     </div>
-    <div class="rv" style="max-width:900px">
-      <p style="color:var(--text-dim);font-size:16px">В Зеленограде и рядом работают несколько площадок с похожими помещениями. У нас 30 м² выходят дешевле, чем 28–30 м² у соседей.</p>
-      <p class="src-note">* Из цен площадок, которые изучили мы</p>
-      <div class="cta-row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
-        <a class="btn" href="#order">Забронировать контейнер</a>
-        <a class="btn ghost" href="#picker">Посчитать размер</a>
+    <div class="revs rv">
+      <figure class="rev rv-i">
+        <blockquote>Снимаю несколько помещений с самого начала работы склада: большая территория для парковки и загрузки-разгрузки, места хватает. Охрана, видеонаблюдение есть — месяцами не закрываю помещение, потому что знаю, что ничего никуда не денется. Расположение очень удобное для меня.</blockquote>
+        <figcaption>
+          <span class="rev-ava" aria-hidden="true">Ж</span>
+          <span class="rev-who"><b>Жолборсов Курманбек</b><i>арендует несколько помещений</i></span>
+        </figcaption>
+      </figure>
+      <figure class="rev rv-i">
+        <blockquote>Хочу выразить огромную благодарность, в частности Дмитрию, с этого склада. Мы оставляли на хранение образцы продукции между выставками. Сами из Екатеринбурга, всех тонкостей московских не знаем. Так вот, Дмитрий нас практически спас от опоздания на самолёт: взял на себя и вызов машины, и грузчика, поверил нам, всё сначала даже без оплаты сделал. Рекомендую всем — честность, всё чисто, хорошо. В общем, 5+++.</blockquote>
+        <figcaption>
+          <span class="rev-ava" aria-hidden="true">Т</span>
+          <span class="rev-who"><b>Татьяна Шишкина</b><i>хранит образцы продукции, Екатеринбург</i></span>
+        </figcaption>
+      </figure>
+      <div class="rev rev-empty rv-i">
+        <div>
+          <span class="kicker">Ваш отзыв</span>
+          <p>Храните у нас? Расскажите, как всё прошло — это помогает другим решиться.</p>
+        </div>
+        <a class="btn ghost" href="https://wa.me/79037553015" target="_blank" rel="noopener" data-goal="messenger_click">Написать в WhatsApp</a>
       </div>
     </div>
   </div>
@@ -1523,6 +1572,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <h3>Компания</h3>
         <div class="foot-links">
           <a href="o-kompanii.html">О компании</a>
+          <a href="#reviews">Отзывы</a>
           <a href="franshiza.html">Инвесторам</a>
           <a href="stati/index.html">Статьи</a>
         </div>
@@ -2262,7 +2312,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         'Контейнер: ' + sizeText,
         'Что хранит: ' + (document.getElementById('f-what').value || 'не указано'),
         '',
-        'Заявка с сайта cheapsklad.ru'
+        'Заявка с сайта Чипсклад'
       ].join('\n');
       var href = 'mailto:info@cheapsklad.ru?subject=' + encodeURIComponent('Бронь контейнера с сайта') + '&body=' + encodeURIComponent(body);
       orderForm.classList.add('sent');
