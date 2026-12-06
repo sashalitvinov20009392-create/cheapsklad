@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -57,13 +57,13 @@ p{margin:0}
 .hdr{position:fixed;inset:0 0 auto 0;height:var(--hdr-h);z-index:90;display:flex;align-items:center;
   background:linear-gradient(180deg,rgba(10,14,18,.72),rgba(10,14,18,0));transition:background .4s var(--ease),box-shadow .4s var(--ease)}
 .hdr.scrolled{background:rgba(12,17,22,.94);box-shadow:0 1px 0 var(--line-soft);backdrop-filter:blur(14px)}
-.hdr-in{width:min(1320px,100% - 48px);margin:0 auto;display:flex;align-items:center;gap:26px}
+.hdr-in{width:min(1320px,100% - 48px);margin:0 auto;display:flex;align-items:center;gap:20px}
 .brand{display:flex;align-items:center;gap:11px;flex:none}
 .mark{width:30px;height:30px;color:var(--accent);flex:none}
 .brand-t{font-family:"Unbounded",sans-serif;font-weight:700;font-size:14.5px;letter-spacing:.14em}
 .brand-t b{color:var(--accent)}
-.nav{display:flex;gap:22px;margin-left:auto}
-.nav a{font-size:14.5px;color:var(--text-dim);padding:6px 0;transition:color .25s var(--ease);position:relative}
+.nav{display:flex;gap:16px;margin-left:auto;flex-wrap:nowrap}
+.nav a{font-size:13.5px;color:var(--text-dim);padding:6px 0;white-space:nowrap;transition:color .25s var(--ease);position:relative}
 .nav a:hover{color:var(--text)}
 .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);transition:right .3s var(--ease)}
 .nav a:hover::after{right:0}
@@ -82,11 +82,16 @@ p{margin:0}
 .burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:var(--text);position:relative;content:""}
 .burger span::before{position:absolute;top:-6px}
 .burger span::after{position:absolute;top:6px}
-.mnav{position:fixed;inset:0;z-index:95;background:rgba(10,14,18,.97);backdrop-filter:blur(18px);
-  display:flex;flex-direction:column;justify-content:center;gap:6px;padding:32px 28px;opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.mnav{position:fixed;inset:0;z-index:95;background:rgba(10,14,18,.97);backdrop-filter:blur(18px);overflow-y:auto;
+  display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding:calc(var(--hdr-h) + 14px) 22px 24px;
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
 .mnav.open{opacity:1;pointer-events:auto}
-.mnav a{font-family:"Unbounded",sans-serif;font-size:22px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
-.mnav .mnav-tel{font-family:"JetBrains Mono",monospace;font-size:17px;color:var(--accent);margin-top:16px;border:0}
+.mnav a{font-family:"Unbounded",sans-serif;font-size:17px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.mnav .mnav-tel{font-family:"JetBrains Mono",monospace;font-size:16px;color:var(--accent);margin-top:12px;border:0;padding:6px 0}
+@media (max-height:760px){
+  .mnav a{font-size:15.5px;padding:7px 0}
+  .mnav .mnav-tel{font-size:15px;margin-top:8px}
+}
 
 /* герой: двери открываются */
 .hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#0B1116;isolation:isolate}
@@ -401,8 +406,11 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 .msgr a:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
 .msgr svg{width:22px;height:22px}
 
+@media (max-width:1380px){
+  .hdr-tel{display:none}
+}
 @media (max-width:1080px){
-  .nav{display:none}.hdr-tel{display:none}.burger{display:flex}.hdr-right{margin-left:auto}
+  .nav{display:none}.burger{display:flex}.hdr-right{margin-left:auto}
   .picker-body,.cold,.map,.order-in{grid-template-columns:1fr}
   .feats,.who{grid-template-columns:repeat(2,1fr)}
   .out{position:static}
@@ -579,6 +587,14 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 }
 
 @media (max-width:600px){
+  #online .sec-head{margin-bottom:10px}
+  #online .sec-head h2{font-size:20px}
+  #online .sec-head .lede{font-size:12.5px;line-height:1.4;margin-top:6px}
+  #online .steps{gap:12px}
+  #online .step{padding-top:18px}
+  #online .step h3{font-size:14.5px;margin-bottom:4px}
+  #online .step p{font-size:12.5px;line-height:1.4}
+  #online .note{font-size:11.5px;padding:8px 10px;margin-top:10px}
   #map .map-frame{min-height:200px;height:200px}
   .map-text .addr{display:none}
   .map-text h2{font-size:18px}
@@ -635,6 +651,10 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
       <a href="#picker">Калькулятор</a>
       <a href="#cold">Холод</a>
       <a href="#site">Площадка</a>
+      <a href="#why">Почему</a>
+      <a href="#how">Как</a>
+      <a href="#online">Онлайн</a>
+      <a href="#map">Проезд</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="hdr-right">
@@ -651,6 +671,9 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   <a href="#picker">Калькулятор</a>
   <a href="#cold">Холод</a>
   <a href="#site">Площадка</a>
+  <a href="#why">Почему дешевле</a>
+  <a href="#how">Как забронировать</a>
+  <a href="#online">Договор онлайн</a>
   <a href="#map">Проезд</a>
   <a href="#faq">Вопросы</a>
   <a href="https://wa.me/79037553015" target="_blank" rel="noopener" data-goal="messenger_click">WhatsApp</a>
@@ -1032,6 +1055,32 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   </div>
 </section>
 
+<!-- ДОГОВОР ОНЛАЙН -->
+<section class="sec" id="online">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Без поездки в офис</span>
+      <h2>Договор можно подписать удалённо</h2>
+      <p class="lede">Приезжать за договором не обязательно. Пришлём документы на почту или в мессенджер, вы подпишете и оплатите по ссылке или счёту картой. В офис приезжаете, только если так удобнее.</p>
+    </div>
+    <div class="steps rv">
+      <div class="step rv-i">
+        <h3>Выбираете контейнер</h3>
+        <p>Скажите размер и дату заезда. Подтвердим наличие и пришлём фото свободного контейнера.</p>
+      </div>
+      <div class="step rv-i">
+        <h3>Присылаем договор</h3>
+        <p>На почту, в WhatsApp или в ЭДО, если работаете через Диадок или Контур. Физлицу нужен только паспорт, ИП и ООО — реквизиты.</p>
+      </div>
+      <div class="step rv-i">
+        <h3>Подписываете и оплачиваете</h3>
+        <p>Подпись от руки и скан, либо электронная подпись. Оплата по счёту или по ссылке картой. Потом приезжаете и вешаете свой замок.</p>
+      </div>
+    </div>
+    <div class="note">Нужен бумажный договор с печатью? Подпишем в офисе, работаем по будням с 10 до 19. Адрес и время согласуем по телефону.</div>
+  </div>
+</section>
+
 <!-- КАРТА -->
 <section class="sec" id="map">
   <div class="wrap">
@@ -1240,6 +1289,9 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   var PW = IMG_W * S, PH = IMG_H * S, OVERSCAN = 1.03;
   var FOVY = 22 * Math.PI / 180;
   var DUR = 7.0, THICK = 0.05;
+  // запас неба и гравия: крайние строки пластины растягиваются, чтобы
+  // портретный кадр мог отъехать и показать ворота целиком со стенами
+  var EXT = 1.0, EXT_PX = EXT / S;
   var W_L = (MID - LO) * S, W_R = (RO - MID) * S;
   var Y_TOP = (IMG_H * 0.5 - TOP) * S, Y_BOT = (IMG_H * 0.5 - BOT) * S;
   var U_L0 = LO / IMG_W, U_L1 = MID / IMG_W, U_R1 = RO / IMG_W;
@@ -1358,8 +1410,9 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   function buildStatic() {
     var v = [];
     // пластина вокруг проёма, UV — по всей closed.webp
-    quad(v, P(0, 0, 0), P(IMG_W, 0, 0), P(IMG_W, TOP, 0), P(0, TOP, 0), 0, 1, 1, V_T);
-    quad(v, P(0, BOT, 0), P(IMG_W, BOT, 0), P(IMG_W, IMG_H, 0), P(0, IMG_H, 0), 0, V_B, 1, 0);
+    var vExt = 1 + EXT / PH, vBot = -EXT / PH;
+    quad(v, P(0, -EXT_PX, 0), P(IMG_W, -EXT_PX, 0), P(IMG_W, TOP, 0), P(0, TOP, 0), 0, vExt, 1, V_T);
+    quad(v, P(0, BOT, 0), P(IMG_W, BOT, 0), P(IMG_W, IMG_H + EXT_PX, 0), P(0, IMG_H + EXT_PX, 0), 0, V_B, 1, vBot);
     quad(v, P(0, TOP, 0), P(LO, TOP, 0), P(LO, BOT, 0), P(0, BOT, 0), 0, V_T, LO / IMG_W, V_B);
     quad(v, P(RO, TOP, 0), P(IMG_W, TOP, 0), P(IMG_W, BOT, 0), P(RO, BOT, 0), RO / IMG_W, V_T, 1, V_B);
     M.plate = mesh(v);
@@ -1482,7 +1535,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
   function render(t) {
     var aspect = canvas.width / canvas.height;
-    var Hf = Math.min(PH / OVERSCAN, (PW / OVERSCAN) / aspect);
+    var Hf = Math.min((PH + 2 * EXT) / OVERSCAN, (PW / OVERSCAN) / aspect);
     var D = (Hf * 0.5) / Math.tan(FOVY * 0.5);
 
     var u = clamp01(t / DUR);
@@ -1586,6 +1639,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   };
 })();
 </script>
+/script>
 /script>
 /script>
 <script>
