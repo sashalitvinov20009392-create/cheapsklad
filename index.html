@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -581,6 +581,10 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   #tariffs .tariff-img{grid-row:1 / span 2;max-height:74px}
 }
 
+@media (max-width:720px){
+  .hdr{transition:transform .28s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease)}
+  .hdr.hidden{transform:translateY(-102%)}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;transition-delay:0s !important}
@@ -1520,6 +1524,37 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
       if(hero) hero.classList.add('play');
     }
   });
+
+  /* шапка на телефоне: видна вверху, прячется при прокрутке вниз */
+  (function(){
+    var mobileMQ = matchMedia('(max-width: 720px)');
+    var lastY = window.pageYOffset;
+    var menu = document.getElementById('mnav');
+    function onScroll(){
+      if(!mobileMQ.matches){
+        hdr.classList.remove('hidden');
+        return;
+      }
+      if(menu && menu.classList.contains('open')){
+        hdr.classList.remove('hidden');
+        return;
+      }
+      var y = window.pageYOffset;
+      if(y < 70){
+        hdr.classList.remove('hidden');
+      } else if(y > lastY + 6){
+        hdr.classList.add('hidden');
+      } else if(y < lastY - 6){
+        hdr.classList.remove('hidden');
+      }
+      lastY = y;
+    }
+    addEventListener('scroll', onScroll, {passive:true});
+    mobileMQ.addEventListener('change', function(){
+      if(!mobileMQ.matches) hdr.classList.remove('hidden');
+      lastY = window.pageYOffset;
+    });
+  })();
 
   document.addEventListener('visibilitychange', function(){
     document.body.classList.toggle('paused', document.hidden);
