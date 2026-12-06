@@ -134,6 +134,7 @@ p{margin:0}
 /* секции */
 .wrap{width:min(1180px,100% - 44px);margin:0 auto}
 section{position:relative}
+section[id]{scroll-margin-top:calc(var(--hdr-h) + 10px)}
 .sec{padding:clamp(64px,8vw,120px) 0}
 .sec-head{max-width:820px;margin-bottom:clamp(30px,4vw,48px)}
 .sec-head h2{font-size:clamp(24px,3.2vw,42px)}
@@ -246,7 +247,12 @@ section{position:relative}
 .qbtn{width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--line);background:#111A20;color:var(--text-dim);
   font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:all .2s var(--ease);flex:none}
 .qbtn:hover{border-color:var(--accent);color:var(--accent)}
-@media (max-width:520px){
+@media (max-width:380px){
+  #picker{padding-top:20px;padding-bottom:20px}
+  .item .v{display:none}
+  .item{padding:8px 2px 7px}
+  .item .nm{font-size:9.5px}
+}@media (max-width:520px){
   .items{grid-template-columns:repeat(3,1fr)}
   .add-form input.nm-in{width:100%}
   .add-form input.num-in{width:calc(50% - 20px)}
@@ -397,6 +403,38 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   .ks-y{display:inline}
   .hero .kicker{font-size:10.5px;letter-spacing:.14em;padding:7px 12px;gap:10px}
   .msgr{display:none}
+
+  /* компактный калькулятор: весь блок в один экран */
+  #picker{padding-top:30px;padding-bottom:30px}
+  #picker .sec-head{margin-bottom:10px}
+  #picker .sec-head h2{font-size:21px}
+  #picker .sec-head .lede{display:none}
+  #picker .sec-head .kicker{margin-bottom:6px;font-size:9.5px}
+  .items{grid-template-columns:repeat(4,1fr);gap:4px}
+  .item{padding:6px 2px 5px;gap:1px;border-radius:10px}
+  .item svg{width:18px;height:18px;margin-bottom:0}
+  .item .nm{font-size:9px;line-height:1.1}
+  .item .v{font-size:7px;letter-spacing:0}
+  .add-row{margin-top:6px}
+  .add-toggle{padding:7px 11px;font-size:12px}
+  .add-hint{display:none}
+  .picked{margin-top:6px;padding:7px 9px}
+  .picked-head{font-size:8.5px;margin-bottom:5px;letter-spacing:.08em}
+  .chip{font-size:11.5px;padding:2px 3px 2px 9px;gap:4px}
+  .chip-nm{max-width:76px}
+  .qbtn{width:19px;height:19px;font-size:11px}
+  .picker-body{gap:8px}
+  .out{padding:12px 14px;border-radius:14px}
+  .out .o-lab{font-size:9px}
+  .out .o-area{font-size:27px;margin:2px 0 0}
+  .out .o-price{font-size:14px}
+  .out hr{display:none}
+  .metric{margin-top:7px}
+  .metric-top{font-size:11.5px;margin-bottom:3px}
+  .metric-top span:last-child{font-size:10.5px}
+  .bar{height:5px}
+  .out .micro{display:none}
+  .out .btn{padding:11px 14px;font-size:13.5px;margin-top:9px}
 }
 @media (max-width:720px){
   body{font-size:16px}
@@ -411,7 +449,12 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   .hero-hint{display:none}
   .cmp{display:block;overflow-x:auto;white-space:nowrap}
 }
-@media (max-width:520px){.hdr-right .btn{display:none}}
+@media (max-width:380px){
+  #picker{padding-top:20px;padding-bottom:20px}
+  .item .v{display:none}
+  .item{padding:8px 2px 7px}
+  .item .nm{font-size:9.5px}
+}@media (max-width:520px){.hdr-right .btn{display:none}}
 @media (pointer:coarse){.btn{min-height:44px}.item{min-height:44px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
