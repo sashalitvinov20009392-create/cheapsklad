@@ -691,7 +691,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .rev-empty p{margin:0;font-size:14.5px;line-height:1.5;color:var(--text-dim)}
 .rev-empty .btn{align-self:flex-start}
 @media (max-width:1080px){.revs{grid-template-columns:1fr 1fr}.rev-empty{grid-column:1/-1}}
-@media (max-width:720px){.revs{grid-template-columns:1fr}.rev-empty{grid-column:auto}}
+@media (max-width:900px){.revs{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.revs .rev{min-width:86%;scroll-snap-align:start}.revs .rev-empty{min-width:86%}}@media (max-width:720px){.revs{grid-template-columns:1fr}.rev-empty{grid-column:auto}}
 </style>
 
 <!-- DEPLOY STEP: после переезда на домен заменить хост в image/url на https://sashalitvinov20009392-create.github.io/cheapsklad/ -->
@@ -1315,9 +1315,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 <section class="sec" id="reviews">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="kicker">Отзывы клиентов</span>
-      <h2>Что говорят те, кто уже хранит здесь</h2>
-      <p class="lede">Отзывы клиентов, которые хранят вещи и товар на нашей площадке.</p>
+      <h2>Отзывы клиентов, которые хранят вещи и товар на нашей площадке.</h2>
     </div>
     <div class="revs rv">
       <figure class="rev rv-i">
