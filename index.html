@@ -497,8 +497,9 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 #cold .cold p{font-size:15px}
 #cold .col-card{padding:14px}
 #cold .col-card li{font-size:13.5px}
-#cold .ph{align-self:start}
-#cold .ph img{width:100%;height:auto;max-height:none;object-fit:contain}
+#cold .cold{grid-template-columns:1.25fr .75fr;align-items:start}
+#cold .ph{align-self:start;display:flex;align-items:center;justify-content:center;background:var(--panel)}
+#cold .ph img{width:auto;max-width:100%;height:auto;max-height:calc(100vh - 300px);object-fit:contain}
 
 /* заявка */
 #order .form{padding:18px}
