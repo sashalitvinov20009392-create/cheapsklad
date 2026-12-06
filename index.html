@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -245,13 +245,16 @@ section{position:relative}
 .out .o-area span{color:var(--accent)}
 .out .o-price{font-size:clamp(17px,1.5vw,20px);font-weight:500}
 .out .o-price b{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--accent)}
-.out .o-vol{margin-top:12px;font-size:14px;color:var(--text-dim)}
+.metric{margin-top:14px}
+.metric-top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--text-dim);margin-bottom:6px}
+.metric-top b{color:var(--text);font-weight:500}
+.metric-top span:last-child{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--text-mute);white-space:nowrap}
+.metric-top span:last-child b{color:var(--accent)}
 .out hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .out .micro{font-size:12.5px;color:var(--text-mute);margin-top:12px;line-height:1.5}
 .out .btn{width:100%;margin-top:16px}
 .bar{height:8px;border-radius:100px;background:rgba(233,238,242,.1);overflow:hidden;margin:14px 0 6px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-hover));width:0;transition:width .45s var(--ease)}
-.bar-note{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--text-mute)}
 
 /* холод */
 .cold{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,3vw,48px);align-items:start}
@@ -594,87 +597,87 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     <div class="sec-head rv">
       <span class="kicker">Калькулятор размера</span>
       <h2>Что поместится в контейнер</h2>
-      <p class="lede">Отметьте вещи, которые повезёте. У каждой указаны габариты, поэтому видно, из чего складывается размер, а не «коробки» вообще.</p>
+      <p class="lede">Отметьте вещи, которые повезёте. У каждой указаны длина, ширина и высота в метрах, поэтому видно, из чего складывается размер.</p>
     </div>
 
     <div class="picker-body">
       <div class="rv">
         <div class="items" id="items" role="group" aria-label="Что будете хранить">
-          <button class="item" type="button" aria-pressed="false" data-m2="1.71">
+          <button class="item" type="button" aria-pressed="false" data-l="1.9" data-w="0.9" data-h="0.9">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="2"/><path d="M6 16v3M18 16v3"/><path d="M5 9V6h14v3"/></svg>
-            <span class="nm">Диван</span><span class="v">1,9 × 0,9</span>
+            <span class="nm">Диван</span><span class="v">1,9×0,9×0,9 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.81">
+          <button class="item" type="button" aria-pressed="false" data-l="0.9" data-w="0.9" data-h="1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="8" rx="2"/><path d="M6 12v4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/><path d="M8 21v-3M16 21v-3"/></svg>
-            <span class="nm">Кресло</span><span class="v">0,9 × 0,9</span>
+            <span class="nm">Кресло</span><span class="v">0,9×0,9×1 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="1.08">
+          <button class="item" type="button" aria-pressed="false" data-l="1.8" data-w="0.6" data-h="2.2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 3v18"/><path d="M10 11v3M14 11v3"/></svg>
-            <span class="nm">Шкаф</span><span class="v">1,8 × 0,6</span>
+            <span class="nm">Шкаф</span><span class="v">1,8×0,6×2,2 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.5">
+          <button class="item" type="button" aria-pressed="false" data-l="1" data-w="0.5" data-h="0.9">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 10h16M4 14.5h16"/><path d="M10 7.5h4M10 12h4M10 16.5h4"/></svg>
-            <span class="nm">Комод</span><span class="v">1,0 × 0,5</span>
+            <span class="nm">Комод</span><span class="v">1×0,5×0,9 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="3.2">
+          <button class="item" type="button" aria-pressed="false" data-l="2" data-w="1.6" data-h="0.6">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="5" rx="1.5"/><path d="M3 11V7h6v4"/><path d="M20 16v3M4 16v3"/></svg>
-            <span class="nm">Кровать</span><span class="v">2,0 × 1,6</span>
+            <span class="nm">Кровать</span><span class="v">2×1,6×0,6 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.5">
+          <button class="item" type="button" aria-pressed="false" data-l="2" data-w="0.25" data-h="1.6">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h6"/></svg>
-            <span class="nm">Матрас</span><span class="v">2,0 × 0,25</span>
+            <span class="nm">Матрас</span><span class="v">2×0,25×1,6 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.36">
+          <button class="item" type="button" aria-pressed="false" data-l="0.6" data-w="0.6" data-h="0.85">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13.5" r="4.2"/><path d="M8 6.5h2"/></svg>
-            <span class="nm">Стиральная</span><span class="v">0,6 × 0,6</span>
+            <span class="nm">Стиральная</span><span class="v">0,6×0,6×0,85 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.39">
+          <button class="item" type="button" aria-pressed="false" data-l="0.6" data-w="0.65" data-h="1.8">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M7 10h10"/><path d="M9 6v2M9 13v2"/></svg>
-            <span class="nm">Холодильник</span><span class="v">0,6 × 0,65</span>
+            <span class="nm">Холодильник</span><span class="v">0,6×0,65×1,8 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.96">
+          <button class="item" type="button" aria-pressed="false" data-l="1.2" data-w="0.8" data-h="1.5">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-4 8 4-8 4-8-4Z"/><path d="M4 9v7l8 4 8-4V9"/><path d="M12 13v7"/></svg>
-            <span class="nm">Коробки, 10 шт</span><span class="v">1,2 × 0,8</span>
+            <span class="nm">Коробки, 10 шт</span><span class="v">1,2×0,8×1,5 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.42">
+          <button class="item" type="button" aria-pressed="false" data-l="0.65" data-w="0.65" data-h="0.7">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/></svg>
-            <span class="nm">Шины, 4 шт</span><span class="v">0,65 × 0,65</span>
+            <span class="nm">Шины, 4 шт</span><span class="v">0,65×0,65×0,7 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="1.08">
+          <button class="item" type="button" aria-pressed="false" data-l="1.8" data-w="0.6" data-h="1.1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3.4"/><circle cx="18" cy="17" r="3.4"/><path d="M6 17l4-7h5l3 7"/><path d="M9.5 10h5"/></svg>
-            <span class="nm">Велосипед</span><span class="v">1,8 × 0,6</span>
+            <span class="nm">Велосипед</span><span class="v">1,8×0,6×1,1 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="1.68">
+          <button class="item" type="button" aria-pressed="false" data-l="2.1" data-w="0.8" data-h="1.2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="2.9"/><circle cx="18" cy="17" r="2.9"/><path d="M8.4 17h6.6l1.6-4.5h-4l-2.4-3"/><path d="M13.5 12.5h4.5"/></svg>
-            <span class="nm">Мотоцикл</span><span class="v">2,1 × 0,8</span>
+            <span class="nm">Мотоцикл</span><span class="v">2,1×0,8×1,2 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.96">
+          <button class="item" type="button" aria-pressed="false" data-l="1.2" data-w="0.8" data-h="1.5">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="3" rx=".8"/><rect x="3" y="14" width="18" height="3" rx=".8"/><path d="M7 10v4M12 10v4M17 10v4"/></svg>
-            <span class="nm">Паллета</span><span class="v">1,2 × 0,8</span>
+            <span class="nm">Паллета</span><span class="v">1,2×0,8×1,5 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.96">
+          <button class="item" type="button" aria-pressed="false" data-l="1.2" data-w="0.8" data-h="1.2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M9 9V6h6v3"/><path d="M3 13h18"/></svg>
-            <span class="nm">Инструмент</span><span class="v">1,2 × 0,8</span>
+            <span class="nm">Инструмент</span><span class="v">1,2×0,8×1,2 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.96">
+          <button class="item" type="button" aria-pressed="false" data-l="1.2" data-w="0.8" data-h="1.2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="8" height="5" rx="1"/><rect x="13" y="6" width="8" height="5" rx="1"/><rect x="3" y="13" width="8" height="5" rx="1"/><rect x="13" y="13" width="8" height="5" rx="1"/></svg>
-            <span class="nm">Стройматериалы</span><span class="v">1,2 × 0,8</span>
+            <span class="nm">Стройматериалы</span><span class="v">1,2×0,8×1,2 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.45">
+          <button class="item" type="button" aria-pressed="false" data-l="1" data-w="0.45" data-h="2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M20 3v18"/><path d="M4 9h16M4 15h16"/></svg>
-            <span class="nm">Стеллаж</span><span class="v">1,0 × 0,45</span>
+            <span class="nm">Стеллаж</span><span class="v">1×0,45×2 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.51">
+          <button class="item" type="button" aria-pressed="false" data-l="1.7" data-w="0.3" data-h="0.3">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l9 17M11 3l7 13"/><path d="M3 6h5M17 20h4"/></svg>
-            <span class="nm">Лыжи, санки</span><span class="v">1,7 × 0,3</span>
+            <span class="nm">Лыжи, санки</span><span class="v">1,7×0,3×0,3 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.54">
+          <button class="item" type="button" aria-pressed="false" data-l="0.9" data-w="0.6" data-h="1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2.5 8H17"/><circle cx="9" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M11 7a4.5 4.5 0 0 1 4.5 4.5"/></svg>
-            <span class="nm">Коляска</span><span class="v">0,9 × 0,6</span>
+            <span class="nm">Коляска</span><span class="v">0,9×0,6×1 м</span>
           </button>
-          <button class="item" type="button" aria-pressed="false" data-m2="0.9">
+          <button class="item" type="button" aria-pressed="false" data-l="1.5" data-w="0.6" data-h="1.2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M3 12h18"/><path d="M7 12v5M10.5 12v5M14 12v5M17.5 12v5"/></svg>
-            <span class="nm">Пианино</span><span class="v">1,5 × 0,6</span>
+            <span class="nm">Пианино</span><span class="v">1,5×0,6×1,2 м</span>
           </button>
           <div class="add-row" style="grid-column:1/-1">
             <button class="add-toggle" type="button" id="addToggle">
@@ -686,20 +689,27 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
               <input class="num-in" id="addL" type="number" step="0.05" min="0.1" max="20" placeholder="Длина, м" required>
               <span class="x">×</span>
               <input class="num-in" id="addW" type="number" step="0.05" min="0.1" max="5" placeholder="Ширина, м" required>
+              <span class="x">×</span>
+              <input class="num-in" id="addH" type="number" step="0.05" min="0.1" max="5" placeholder="Высота, м" required>
               <button type="submit">Добавить</button>
             </form>
           </div>
         </div>
-        <p class="add-hint">Габариты типовые: длина и ширина в метрах. Свой предмет считаем так же, длина × ширина.</p>
+        <p class="add-hint">Размеры в метрах: длина × ширина × высота. Свой предмет считаем по тем же правилам.</p>
       </div>
 
       <aside class="out rv" aria-live="polite">
         <div class="o-lab">Ваш контейнер</div>
         <div class="o-area"><span id="oSize">15</span> <span>м²</span></div>
         <div class="o-price"><b id="oPrice">12 900</b> ₽ в месяц</div>
-        <div class="o-vol">Вещи займут <b id="oVol">0 м²</b> из <span id="oCap">10</span> м² полезных</div>
-        <div class="bar"><i id="oBar"></i></div>
-        <div class="bar-note"><span>0</span><span id="oCap2">10 м²</span></div>
+        <div class="metric">
+          <div class="metric-top"><span>Площадь пола</span><span><b id="oArea">0</b> из <span id="oCapA">10,2</span> м²</span></div>
+          <div class="bar"><i id="oBarA"></i></div>
+        </div>
+        <div class="metric">
+          <div class="metric-top"><span>Объём вещей</span><span><b id="oVol">0</b> из <span id="oCapV">24,5</span> м³</span></div>
+          <div class="bar"><i id="oBarV"></i></div>
+        </div>
         <hr>
         <p class="micro" id="oHint">Отметьте вещи выше, и я покажу, какой контейнер подойдёт.</p>
         <a class="btn" id="oTel" href="#order">Забронировать этот размер</a>
@@ -1056,39 +1066,66 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   var itemsEl = document.getElementById('items');
   var oSize = document.getElementById('oSize');
   var oPrice = document.getElementById('oPrice');
+  var oArea = document.getElementById('oArea');
   var oVol = document.getElementById('oVol');
-  var oCap = document.getElementById('oCap');
-  var oCap2 = document.getElementById('oCap2');
-  var oBar = document.getElementById('oBar');
+  var oCapA = document.getElementById('oCapA');
+  var oCapV = document.getElementById('oCapV');
+  var oBarA = document.getElementById('oBarA');
+  var oBarV = document.getElementById('oBarV');
   var oHint = document.getElementById('oHint');
   var fSize = document.getElementById('f-size');
-  var total = 0, calcTracked = false;
+  var area = 0, volume = 0, calcTracked = false;
   var nf = new Intl.NumberFormat('ru-RU');
-  var CAP15 = 10.2, CAP30 = 20.4;
+
+  var CAP = {
+    15: { a: 10.2, v: 24.5, price: 12900 },
+    30: { a: 20.4, v: 52.5, price: 16900 },
+    45: { a: 30.6, v: 77, price: 29800 }
+  };
 
   function fmt(v){ return (Math.round(v * 10) / 10).toString().replace('.', ','); }
+  function dimsOf(el){
+    return [
+      parseFloat(el.getAttribute('data-l')) || 0,
+      parseFloat(el.getAttribute('data-w')) || 0,
+      parseFloat(el.getAttribute('data-h')) || 0
+    ];
+  }
+  function areaOf(el){ var d = dimsOf(el); return d[0] * d[1]; }
+  function volOf(el){ var d = dimsOf(el); return d[0] * d[1] * d[2]; }
 
   function recalc(){
-    var size, price, cap;
-    if(total <= CAP15){ size = 15; price = 12900; cap = CAP15; }
-    else if(total <= CAP30){ size = 30; price = 16900; cap = CAP30; }
-    else { size = 45; price = 12900 + 16900; cap = CAP30 + CAP15; }
+    var size, cap;
+    if(area <= CAP[15].a && volume <= CAP[15].v){ size = 15; }
+    else if(area <= CAP[30].a && volume <= CAP[30].v){ size = 30; }
+    else { size = 45; }
+    cap = CAP[size];
+
     oSize.textContent = size === 45 ? '30+15' : size;
-    oPrice.textContent = nf.format(price);
-    oVol.textContent = fmt(total) + ' м²';
-    oCap.textContent = fmt(cap);
-    oCap2.textContent = fmt(cap) + ' м²';
-    var pct = Math.min(100, total / cap * 100);
-    oBar.style.width = pct.toFixed(1) + '%';
-    if(total === 0){
+    oPrice.textContent = nf.format(cap.price);
+    oArea.textContent = fmt(area);
+    oVol.textContent = fmt(volume);
+    oCapA.textContent = fmt(cap.a);
+    oCapV.textContent = fmt(cap.v);
+    oBarA.style.width = Math.min(100, area / cap.a * 100).toFixed(1) + '%';
+    oBarV.style.width = Math.min(100, volume / cap.v * 100).toFixed(1) + '%';
+
+    if(area === 0 && volume === 0){
       oHint.textContent = 'Отметьте вещи выше, и я покажу, какой контейнер подойдёт.';
     } else if(size === 45){
       oHint.textContent = 'Вещей больше, чем в одном контейнере. Возьмём 30 м² плюс 15 м² рядом: 29 800 ₽ в месяц.';
-    } else if(pct > 90){
-      oHint.textContent = 'Подойдёт ' + size + ' м², но заполнение почти полное. Если вещей добавится, возьмём ' + size + ' плюс 15 м².';
     } else {
-      oHint.textContent = 'Подойдёт контейнер ' + size + ' м². Заполнение ' + Math.round(pct) + '%, останется место для проходов.';
+      var ra = area / cap.a, rv = volume / cap.v;
+      var fill = Math.max(ra, rv);
+      if(fill < 0.75){
+        oHint.textContent = 'Подойдёт ' + size + ' м². Заполнено ' + Math.round(fill * 100) + '%, останется место для проходов.';
+      } else {
+        oHint.textContent = ra >= rv
+          ? 'Подойдёт ' + size + ' м². Упирается в площадь пола: ' + fmt(area) + ' из ' + fmt(cap.a) + ' м².'
+          : 'Подойдёт ' + size + ' м². Упирается в объём: ' + fmt(volume) + ' из ' + fmt(cap.v) + ' м³.';
+      }
     }
+
     if(fSize){
       if(size === 15) fSize.value = '15';
       else if(size === 30) fSize.value = '30';
@@ -1103,7 +1140,8 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
       var tile = del.closest('.item');
       if(tile){
         if(tile.getAttribute('aria-pressed') === 'true'){
-          total = Math.max(0, total - parseFloat(tile.getAttribute('data-m2') || '0'));
+          area = Math.max(0, area - areaOf(tile));
+          volume = Math.max(0, volume - volOf(tile));
         }
         tile.remove();
         recalc();
@@ -1114,8 +1152,10 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     if(!b) return;
     var on = b.getAttribute('aria-pressed') === 'true';
     b.setAttribute('aria-pressed', on ? 'false' : 'true');
-    var v = parseFloat(b.getAttribute('data-m2'));
-    total = Math.max(0, total + (on ? -v : v));
+    if(on){ area -= areaOf(b); volume -= volOf(b); }
+    else { area += areaOf(b); volume += volOf(b); }
+    area = Math.max(0, area);
+    volume = Math.max(0, volume);
     recalc();
     if(!calcTracked && window.csg){ calcTracked = true; window.csg.track('calc_use'); }
   });
@@ -1127,6 +1167,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   var addName = document.getElementById('addName');
   var addL = document.getElementById('addL');
   var addW = document.getElementById('addW');
+  var addH = document.getElementById('addH');
   var addRow = itemsEl.querySelector('.add-row');
 
   function esc(s){
@@ -1147,19 +1188,22 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
       var name = (addName.value || '').trim() || 'Свой предмет';
       var l = parseFloat(addL.value);
       var w = parseFloat(addW.value);
-      if(!(l > 0) || !(w > 0)){ return; }
-      var area = Math.round(l * w * 100) / 100;
+      var h = parseFloat(addH.value);
+      if(!(l > 0) || !(w > 0) || !(h > 0)){ return; }
       var b = document.createElement('button');
       b.className = 'item custom';
       b.type = 'button';
       b.setAttribute('aria-pressed', 'true');
-      b.setAttribute('data-m2', String(area));
+      b.setAttribute('data-l', String(l));
+      b.setAttribute('data-w', String(w));
+      b.setAttribute('data-h', String(h));
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-4 8 4-8 4-8-4Z"/><path d="M4 9v7l8 4 8-4V9"/><path d="M12 13v7"/></svg>' +
         '<span class="nm">' + esc(name) + '</span>' +
-        '<span class="v">' + fmtDim(l) + ' × ' + fmtDim(w) + '</span>' +
+        '<span class="v">' + fmtDim(l) + '×' + fmtDim(w) + '×' + fmtDim(h) + ' м</span>' +
         '<span class="del" role="button" tabindex="0" aria-label="Удалить предмет">×</span>';
       itemsEl.insertBefore(b, addRow);
-      total += area;
+      area += l * w;
+      volume += l * w * h;
       recalc();
       addForm.reset();
       addForm.classList.remove('open');
@@ -1167,42 +1211,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
       if(!calcTracked && window.csg){ calcTracked = true; window.csg.track('calc_use'); }
     });
   }
-
-  document.querySelectorAll('[data-size]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var s = b.getAttribute('data-size');
-      if(fSize) fSize.value = s;
-    });
-  });
-
-  /* ---------- заявка ---------- */
-  var form = document.getElementById('orderForm');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var phone = document.getElementById('f-phone');
-    var digits = (phone.value || '').replace(/\D/g, '');
-    if(digits.length < 10){
-      phone.style.borderColor = '#E05A4A';
-      phone.focus();
-      return;
-    }
-    phone.style.borderColor = '';
-    if(window.csg && !window.csg.canConvert()){ form.classList.add('refused'); return; }
-    form.classList.remove('refused');
-    var sizeSel = document.getElementById('f-size');
-    var sizeText = sizeSel.options[sizeSel.selectedIndex].text;
-    var body = [
-      'Телефон: ' + phone.value,
-      'Контейнер: ' + sizeText,
-      'Что хранит: ' + (document.getElementById('f-what').value || 'не указано'),
-      '',
-      'Заявка с сайта cheapsklad.ru'
-    ].join('\n');
-    var href = 'mailto:info@cheapsklad.ru?subject=' + encodeURIComponent('Бронь контейнера с сайта') + '&body=' + encodeURIComponent(body);
-    form.classList.add('sent');
-    if(window.csg){ window.csg.track('order_send'); }
-    window.location.href = href;
-  });
 
   /* ---------- появление секций ---------- */
   var revs = [].slice.call(document.querySelectorAll('.rv'));
