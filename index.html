@@ -95,6 +95,8 @@ p{margin:0}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;
   filter:brightness(1.16) contrast(1.05) saturate(1.06);transition:filter 3s var(--ease)}
 .hero.play .hero-bg img{filter:brightness(0.86) contrast(1.06) saturate(1.02)}
+.hero-3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;pointer-events:none;transition:opacity .6s var(--ease);filter:brightness(.96) saturate(1.02)}
+.hero-3d.on{opacity:1}
 .doors{position:absolute;inset:0;pointer-events:none;z-index:2}
 .door{position:absolute;top:0;bottom:0;width:50%;background-image:url(assets/closed.webp);
   background-repeat:no-repeat;background-size:200% 100%;backface-visibility:hidden;filter:brightness(1.1);
@@ -661,6 +663,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 <!-- ГЕРОЙ: двери открываются -->
 <section class="hero" id="hero" aria-label="Контейнеры под склад в Зеленограде">
   <div class="hero-bg"><img src="assets/open.webp" width="1360" height="768" alt="Открытый складской контейнер с аккуратно расставленными вещами" fetchpriority="high" decoding="async"></div>
+  <canvas class="hero-3d" id="hero3d" aria-hidden="true"></canvas>
   <div class="doors" aria-hidden="true">
     <div class="door l"></div>
     <div class="door r"></div>
@@ -1045,7 +1048,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
         <p class="map-office">Договор подписываем в офисе, а не на площадке. Офис работает по будням с 10 до 19, адрес и удобное время согласуем по телефону.</p>
       </div>
       <div class="map-frame rv-i">
-        <iframe src="https://yandex.ru/map-widget/v1/?text=%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C%2037-%D0%B9%20%D0%BA%D0%B8%D0%BB%D0%BE%D0%BC%D0%B5%D1%82%D1%80%2C%20%D0%BF%D0%BE%D1%81%D1%91%D0%BB%D0%BE%D0%BA%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%82%D0%B8%D0%BF%D0%B0%20%D0%A0%D0%B6%D0%B0%D0%B2%D0%BA%D0%B8%2C%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BE%D0%BA%D1%80%D1%83%D0%B3%20%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C&z=15" title="Площадка на карте: Ленинградское шоссе, 37-й километр, Ржавки" loading="lazy" allowfullscreen></iframe>
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=37.242260%2C56.001922&z=16&pt=37.242260%2C56.001922%2Cpm2rdm&l=map" title="Площадка на карте: Ленинградское шоссе, 37-й километр, Ржавки" loading="lazy" allowfullscreen></iframe>
       </div>
     </div>
   </div>
@@ -1218,6 +1221,374 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 <script src="assets/calltracking.js"></script>
 <script src="assets/click-guard.js"></script>
 <script>
+/* ---------- герой: настоящие 3D-ворота контейнера (WebGL, без библиотек) ----------
+   Та же сцена, что в ролике: пластина closed.webp с настоящей дыркой проёма,
+   створки на петлях, нутро из open.webp, длиннофокусный наезд 22°.
+   Если WebGL нет или включён prefers-reduced-motion — молча уходим, и герой
+   остаётся на прежнем CSS-эффекте. */
+(function () {
+  "use strict";
+
+  var canvas = document.getElementById("hero3d");
+  if (!canvas || !window.WebGLRenderingContext) return;
+  var hero = document.getElementById("hero");
+  var doorsEl = document.querySelector(".doors");
+  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  var IMG_W = 1360, IMG_H = 768, S = 0.0084;
+  var LO = 512, RO = 847, TOP = 240, BOT = 525, MID = 680;
+  var PW = IMG_W * S, PH = IMG_H * S, OVERSCAN = 1.03;
+  var FOVY = 22 * Math.PI / 180;
+  var DUR = 7.0, THICK = 0.05;
+  var W_L = (MID - LO) * S, W_R = (RO - MID) * S;
+  var Y_TOP = (IMG_H * 0.5 - TOP) * S, Y_BOT = (IMG_H * 0.5 - BOT) * S;
+  var U_L0 = LO / IMG_W, U_L1 = MID / IMG_W, U_R1 = RO / IMG_W;
+  var V_T = 1 - TOP / IMG_H, V_B = 1 - BOT / IMG_H;
+
+  var gl = null, prog = null, A = {}, U = {}, M = {}, TEX = {};
+  var raf = 0, t0 = 0, running = false, time = 0;
+
+  /* ---------- мелкая математика ---------- */
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function step01(x) { var p = clamp01(x); return p * p * (3 - 2 * p); }
+  function settle(t, at, amp, w, dec) {
+    if (t <= at) return 0;
+    var s = t - at;
+    return amp * Math.exp(-dec * s) * Math.sin(w * s);
+  }
+  function perspective(fovy, aspect, near, far) {
+    var f = 1 / Math.tan(fovy * 0.5), nf = 1 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0
+    ]);
+  }
+  function translate(x, y, z) {
+    return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]);
+  }
+  function mul(a, b) {
+    var o = new Float32Array(16);
+    for (var c = 0; c < 4; c++) {
+      for (var r = 0; r < 4; r++) {
+        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] +
+                       a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      }
+    }
+    return o;
+  }
+
+  /* ---------- шейдеры ---------- */
+  var VS = [
+    "attribute vec3 aPos;",
+    "attribute vec2 aUV;",
+    "uniform mat4 uVP;",
+    "varying vec2 vUV;",
+    "void main(){ vUV = aUV; gl_Position = uVP * vec4(aPos, 1.0); }"
+  ].join("\n");
+  var FS = [
+    "precision mediump float;",
+    "uniform sampler2D uTex;",
+    "uniform vec3 uTint;",
+    "uniform float uUseTex;",
+    "varying vec2 vUV;",
+    "void main(){",
+    "  vec3 c = texture2D(uTex, vUV).rgb;",
+    "  gl_FragColor = vec4(mix(uTint, c * uTint, uUseTex), 1.0);",
+    "}"
+  ].join("\n");
+
+  function compile(type, src) {
+    var sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(sh) || "shader");
+    }
+    return sh;
+  }
+
+  function initGL() {
+    prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("link");
+    gl.useProgram(prog);
+    A.pos = gl.getAttribLocation(prog, "aPos");
+    A.uv = gl.getAttribLocation(prog, "aUV");
+    U.vp = gl.getUniformLocation(prog, "uVP");
+    U.tex = gl.getUniformLocation(prog, "uTex");
+    U.tint = gl.getUniformLocation(prog, "uTint");
+    U.useTex = gl.getUniformLocation(prog, "uUseTex");
+    gl.enable(gl.DEPTH_TEST);
+    gl.disable(gl.CULL_FACE);
+    gl.clearColor(0.043, 0.055, 0.062, 1);
+  }
+
+  /* ---------- геометрия ---------- */
+  function mesh(verts) {
+    var nq = verts.length / 20;
+    var m = { vbo: gl.createBuffer(), ibo: gl.createBuffer(), count: nq * 6 };
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.DYNAMIC_DRAW);
+    var idx = new Uint16Array(nq * 6);
+    for (var q = 0; q < nq; q++) {
+      var o = q * 4;
+      idx[q * 6] = o; idx[q * 6 + 1] = o + 1; idx[q * 6 + 2] = o + 2;
+      idx[q * 6 + 3] = o; idx[q * 6 + 4] = o + 2; idx[q * 6 + 5] = o + 3;
+    }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    return m;
+  }
+
+  function quad(out, p0, p1, p2, p3, uL, vT, uR, vB) {
+    out.push(p0[0], p0[1], p0[2], uL, vT);
+    out.push(p1[0], p1[1], p1[2], uR, vT);
+    out.push(p2[0], p2[1], p2[2], uR, vB);
+    out.push(p3[0], p3[1], p3[2], uL, vB);
+  }
+
+  function X(px) { return (px - IMG_W * 0.5) * S; }
+  function Y(py) { return (IMG_H * 0.5 - py) * S; }
+  function P(px, py, z) { return [X(px), Y(py), z]; }
+
+  function buildStatic() {
+    var v = [];
+    // пластина вокруг проёма, UV — по всей closed.webp
+    quad(v, P(0, 0, 0), P(IMG_W, 0, 0), P(IMG_W, TOP, 0), P(0, TOP, 0), 0, 1, 1, V_T);
+    quad(v, P(0, BOT, 0), P(IMG_W, BOT, 0), P(IMG_W, IMG_H, 0), P(0, IMG_H, 0), 0, V_B, 1, 0);
+    quad(v, P(0, TOP, 0), P(LO, TOP, 0), P(LO, BOT, 0), P(0, BOT, 0), 0, V_T, LO / IMG_W, V_B);
+    quad(v, P(RO, TOP, 0), P(IMG_W, TOP, 0), P(IMG_W, BOT, 0), P(RO, BOT, 0), RO / IMG_W, V_T, 1, V_B);
+    M.plate = mesh(v);
+
+    // нутро из open.webp, на 2 px больше проёма, чтобы не было щели
+    // open.webp целиком, поэтому UV — это доля кадра, а не 0..1
+    var u0 = (LO - 2) / IMG_W, u1 = (RO + 2) / IMG_W;
+    var v0 = 1 - (TOP - 2) / IMG_H, v1 = 1 - (BOT + 2) / IMG_H;
+    var w = [];
+    quad(w, P(LO - 2, TOP - 2, -0.02), P(RO + 2, TOP - 2, -0.02),
+            P(RO + 2, BOT + 2, -0.02), P(LO - 2, BOT + 2, -0.02), u0, v0, u1, v1);
+    M.inner = mesh(w);
+
+    M.dl = mesh(new Array(20).fill(0));
+    M.dr = mesh(new Array(20).fill(0));
+    M.bl = mesh(new Array(20).fill(0));
+    M.br = mesh(new Array(20).fill(0));
+    M.ed = mesh(new Array(8 * 20).fill(0));
+  }
+
+  function doorPt(side, ang, u, y, z) {
+    var px = side < 0 ? X(LO) : X(RO);
+    var lx = side < 0 ? u : -u;
+    var c = Math.cos(ang), s = Math.sin(ang);
+    return [px + lx * c + z * s, y, -lx * s + z * c];
+  }
+
+  function face(out, side, ang, W, uL, uR, zoff) {
+    quad(out,
+      doorPt(side, ang, 0, Y_TOP, zoff), doorPt(side, ang, W, Y_TOP, zoff),
+      doorPt(side, ang, W, Y_BOT, zoff), doorPt(side, ang, 0, Y_BOT, zoff),
+      uL, V_T, uR, V_B);
+  }
+
+  function back(out, side, ang, W, zoff) {
+    quad(out,
+      doorPt(side, ang, 0, Y_TOP, zoff), doorPt(side, ang, W, Y_TOP, zoff),
+      doorPt(side, ang, W, Y_BOT, zoff), doorPt(side, ang, 0, Y_BOT, zoff),
+      0, 1, 1, 0);
+  }
+
+  function edges(out, side, ang, W) {
+    var h = THICK * 0.5;
+    quad(out, doorPt(side, ang, 0, Y_TOP, h), doorPt(side, ang, W, Y_TOP, h),
+              doorPt(side, ang, W, Y_TOP, -h), doorPt(side, ang, 0, Y_TOP, -h), 0, 0, 0, 0);
+    quad(out, doorPt(side, ang, 0, Y_BOT, h), doorPt(side, ang, W, Y_BOT, h),
+              doorPt(side, ang, W, Y_BOT, -h), doorPt(side, ang, 0, Y_BOT, -h), 0, 0, 0, 0);
+    quad(out, doorPt(side, ang, 0, Y_TOP, h), doorPt(side, ang, 0, Y_BOT, h),
+              doorPt(side, ang, 0, Y_BOT, -h), doorPt(side, ang, 0, Y_TOP, -h), 0, 0, 0, 0);
+    quad(out, doorPt(side, ang, W, Y_TOP, h), doorPt(side, ang, W, Y_BOT, h),
+              doorPt(side, ang, W, Y_BOT, -h), doorPt(side, ang, W, Y_TOP, -h), 0, 0, 0, 0);
+  }
+
+  /* ---------- текстуры ---------- */
+  function image(url) {
+    return new Promise(function (res, rej) {
+      var im = new Image();
+      im.decoding = "async";
+      im.onload = function () { res(im); };
+      im.onerror = function () { rej(new Error(url)); };
+      im.src = url;
+    });
+  }
+
+  function steelTexture() {
+    var c = document.createElement("canvas");
+    c.width = 128; c.height = 192;
+    var x = c.getContext("2d");
+    var g = x.createLinearGradient(0, 0, 0, 192);
+    g.addColorStop(0, "#6b737a");
+    g.addColorStop(1, "#4a5158");
+    x.fillStyle = g;
+    x.fillRect(0, 0, 128, 192);
+    x.fillStyle = "rgba(0,0,0,.22)";
+    for (var i = 0; i < 192; i += 38) x.fillRect(0, i, 128, 6);
+    x.fillStyle = "rgba(255,255,255,.05)";
+    for (var j = 6; j < 192; j += 38) x.fillRect(0, j, 128, 3);
+    return texture(c);
+  }
+
+  function texture(img) {
+    var t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    return t;
+  }
+
+  /* ---------- кадр ---------- */
+  function drawM(m, texObj, tint, useTex) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo);
+    gl.enableVertexAttribArray(A.pos);
+    gl.enableVertexAttribArray(A.uv);
+    gl.vertexAttribPointer(A.pos, 3, gl.FLOAT, false, 20, 0);
+    gl.vertexAttribPointer(A.uv, 2, gl.FLOAT, false, 20, 12);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
+    gl.bindTexture(gl.TEXTURE_2D, texObj);
+    gl.uniform3f(U.tint, tint, tint, tint);
+    gl.uniform1f(U.useTex, useTex);
+    gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+  }
+
+  function resize() {
+    var w = canvas.clientWidth || canvas.offsetWidth || 1;
+    var h = canvas.clientHeight || canvas.offsetHeight || 1;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (w * dpr > 2400) dpr = 2400 / w;
+    var cw = Math.max(2, Math.round(w * dpr));
+    var ch = Math.max(2, Math.round(h * dpr));
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+
+  function render(t) {
+    var aspect = canvas.width / canvas.height;
+    var Hf = Math.min(PH / OVERSCAN, (PW / OVERSCAN) / aspect);
+    var D = (Hf * 0.5) / Math.tan(FOVY * 0.5);
+
+    var u = clamp01(t / DUR);
+    var zoom = 1 + 0.10 * u * u * (3 - 2 * u);
+    var sx = 0.012 * Math.sin(t * 1.7) + 0.006 * Math.sin(t * 3.1 + 1.2);
+    var sy = 0.009 * Math.sin(t * 1.3 + 0.7) + 0.004 * Math.sin(t * 2.9 + 2.1);
+    var camZ = D / zoom + 0.010 * Math.sin(t * 0.9);
+
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(U.vp, false, mul(perspective(FOVY, aspect, 0.5, 60), translate(-sx, -sy, -camZ)));
+
+    var aL = 101 * step01((t - 0.95) / 3.25) + settle(t, 4.2, 1.6, 8.0, 4.2);
+    var aR = 101 * step01((t - 1.15) / 3.25) + settle(t, 4.4, 1.6, 8.0, 4.2);
+    var angL = -aL * Math.PI / 180, angR = aR * Math.PI / 180;
+    var dL = 0.62 + 0.38 * Math.abs(Math.cos(aL * Math.PI / 180));
+    var dR = 0.62 + 0.38 * Math.abs(Math.cos(aR * Math.PI / 180));
+
+    var v;
+    v = []; face(v, -1, angL, W_L, U_L0, U_L1, THICK * 0.5); gl.bindBuffer(gl.ARRAY_BUFFER, M.dl.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(v));
+    v = []; face(v, 1, angR, W_R, U_R1, U_L1, THICK * 0.5); gl.bindBuffer(gl.ARRAY_BUFFER, M.dr.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(v));
+    v = []; back(v, -1, angL, W_L, -THICK * 0.5); gl.bindBuffer(gl.ARRAY_BUFFER, M.bl.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(v));
+    v = []; back(v, 1, angR, W_R, -THICK * 0.5); gl.bindBuffer(gl.ARRAY_BUFFER, M.br.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(v));
+    v = []; edges(v, -1, angL, W_L); edges(v, 1, angR, W_R); gl.bindBuffer(gl.ARRAY_BUFFER, M.ed.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(v));
+
+    drawM(M.plate, TEX.closed, 1.0, 1.0);
+    drawM(M.inner, TEX.open, 1.0, 1.0);
+    drawM(M.dl, TEX.closed, dL, 1.0);
+    drawM(M.dr, TEX.closed, dR, 1.0);
+    drawM(M.bl, TEX.innerL, dL * 0.92, 1.0);
+    drawM(M.br, TEX.innerR, dR * 0.92, 1.0);
+    drawM(M.ed, TEX.closed, 0.30, 0.0);
+  }
+
+  /* ---------- запуск ---------- */
+  function cssFallback() {
+    if (doorsEl) doorsEl.style.display = "none";
+    if (hero) hero.classList.add("play");
+    canvas.style.display = "none";
+  }
+
+  function loop(now) {
+    if (!running) return;
+    time = Math.min((now - t0) / 1000, DUR);
+    render(time);
+    if (time < DUR) raf = requestAnimationFrame(loop);
+    else running = false;
+  }
+
+  function start() {
+    if (reduceMQ.matches) return false;
+    try {
+      gl = canvas.getContext("webgl", { antialias: true, alpha: false, depth: true, powerPreference: "high-performance" }) ||
+           canvas.getContext("experimental-webgl");
+    } catch (e) { gl = null; }
+    if (!gl) return false;
+    canvas.classList.remove("on");
+
+    try {
+      initGL();
+      buildStatic();
+    } catch (e) {
+      gl = null;
+      return false;
+    }
+
+    Promise.all([
+      image("assets/closed.webp"),
+      image("assets/open.webp"),
+      image("assets/gate-inner-l.webp").catch(function () { return null; }),
+      image("assets/gate-inner-r.webp").catch(function () { return null; })
+    ]).then(function (imgs) {
+      TEX.closed = texture(imgs[0]);
+      TEX.open = texture(imgs[1]);
+      TEX.innerL = imgs[2] ? texture(imgs[2]) : steelTexture();
+      TEX.innerR = imgs[3] ? texture(imgs[3]) : steelTexture();
+
+      if (doorsEl) doorsEl.style.display = "none";
+      resize();
+      render(0);
+      canvas.classList.add("on");
+      t0 = performance.now();
+      running = true;
+      raf = requestAnimationFrame(loop);
+      window.addEventListener("resize", function () {
+        if (running) { resize(); render(time); }
+        else { resize(); render(DUR); }
+      }, { passive: true });
+    }).catch(function () {
+      if (raf) cancelAnimationFrame(raf);
+      running = false;
+      cssFallback();
+    });
+
+    return true;
+  }
+
+  window.HeroGate = {
+    start: start,
+    debug: function () { return { t: time, running: running, t0: t0, now: performance.now() }; },
+    renderAt: function (x) { running = false; if (raf) cancelAnimationFrame(raf); time = x; render(x); }
+  };
+})();
+</script>
+/script>
+/script>
+<script>
 (function(){
   "use strict";
   var reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1241,7 +1612,9 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   var hero = document.getElementById('hero');
   var doors = document.querySelector('.doors');
   if(hero){
-    if(reduceMQ.matches){
+    if(window.HeroGate && window.HeroGate.start()){
+      /* герой на WebGL: пластина, створки на петлях, наезд камеры */
+    } else if(reduceMQ.matches){
       hero.classList.add('play');
       if(doors) doors.style.display = 'none';
     } else {
