@@ -35,6 +35,11 @@
     k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
   })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
   ym(22301821, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+  /* при обновлении страницы всегда открываем первый экран */
+  if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+  window.addEventListener('load', function () {
+    if (!location.hash) { window.scrollTo(0, 0); }
+  });
 </script>
 <style>
 :root{
