@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -456,6 +456,131 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   .item .nm{font-size:9.5px}
 }@media (max-width:520px){.hdr-right .btn{display:none}}
 @media (pointer:coarse){.btn{min-height:44px}.item{min-height:44px}}
+/* ===== один блок = один экран ===== */
+.sec{padding:clamp(36px,4.4vw,64px) 0}
+.sec-head{margin-bottom:clamp(18px,2.4vw,30px)}
+.sec-head .lede{margin-top:10px;font-size:clamp(14px,1.2vw,17px)}
+
+/* тарифы */
+#tariffs{padding-top:clamp(18px,2.4vw,36px);padding-bottom:clamp(18px,2.4vw,36px)}
+#tariffs .tariff{padding:14px 16px;gap:7px}
+#tariffs .tariff-img{max-height:330px;width:auto;max-width:100%;margin:0 auto;object-fit:contain}
+#tariffs .tariff .size{font-size:30px}
+#tariffs .tariff .price{font-size:28px}
+#tariffs .tariff .per{font-size:12px}
+#tariffs .tariff .cap{display:none}
+#tariffs .tariff li{font-size:13.5px}
+#tariffs .tariff ul{gap:5px}
+#tariffs .sec-head{margin-bottom:12px}
+#tariffs .sec-head h2{font-size:clamp(22px,2.6vw,34px)}
+#tariffs .sec-head .lede{font-size:14px;margin-top:8px}
+#tariffs .cmp{margin-top:14px;font-size:12.5px}
+#tariffs .cmp th,#tariffs .cmp td{padding:5px 10px}
+
+/* размеры */
+#sizes .poster{max-width:720px;margin:0 auto}
+#sizes .poster img{max-height:58vh;width:100%;height:auto;object-fit:contain}
+
+/* кому подходит */
+#who .who-card{padding:14px}
+#who .who-card img{height:120px}
+
+/* площадка */
+#site .feats{gap:10px}
+#site .feat{padding:14px}
+#site .feat .ico{width:24px;height:24px;margin-bottom:6px}
+#site .feat h3{font-size:15px}
+#site .feat p{font-size:13px}
+
+/* холод */
+#cold .cold{gap:24px}
+#cold .cold p{font-size:15px}
+#cold .col-card{padding:14px}
+#cold .col-card li{font-size:13.5px}
+#cold .ph img{max-height:60vh;object-fit:cover}
+
+/* заявка */
+#order .form{padding:18px}
+#order .form .full{margin-bottom:10px}
+#order .tel-big{margin-top:14px}
+#order .side-note{margin-top:14px;gap:6px}
+
+/* FAQ в две колонки */
+.faq{max-width:none;columns:2;column-gap:44px}
+.faq details{break-inside:avoid}
+.faq summary{padding:12px 0;font-size:15.5px;gap:14px}
+.faq details p{padding:0 24px 14px 0;font-size:14px}
+.faq summary::after{margin-top:4px}
+
+@media (max-width:900px){
+  .faq{columns:1}
+  #who .who{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  #who .who-card{min-width:78%;scroll-snap-align:start;display:block}
+  #who .who-card img{width:100%;height:110px;margin:0 0 6px}
+  #site .feats{grid-template-columns:1fr 1fr}
+  #cold .cols2{grid-template-columns:1fr 1fr}
+  #cold .col-card{padding:11px}
+  #cold .col-card h3{font-size:13.5px;margin-bottom:6px}
+  #cold .col-card li{font-size:12px}
+  #cold .ph img{max-height:130px}
+  #cold .cold p{font-size:14px;line-height:1.45}
+  #tariffs .cmp{display:none}
+  #tariffs .sec-head .lede{display:none}
+  #tariffs .tariff{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;padding:11px 13px;align-items:start}
+  #tariffs .tariff-img{max-height:92px;grid-column:1;grid-row:1 / span 3;margin:0;align-self:center}
+  #tariffs .tariff > .size{grid-column:2;grid-row:1}
+  #tariffs .tariff > .price{grid-column:2;grid-row:2}
+  #tariffs .tariff > .per{grid-column:2;grid-row:3}
+  #tariffs .tariff > .stock{grid-column:2;grid-row:4}
+  #tariffs .tariff > ul{grid-column:1 / -1;grid-row:5;gap:4px}
+  #tariffs .tariff > .btn{grid-column:1 / -1;grid-row:6;margin-top:4px;padding:11px}
+  #tariffs .tariff .tag{font-size:9px;padding:6px 10px}
+  #order .side-note{display:none}
+  #order .form .note2{display:none}
+  #order .tel-big{font-size:17px}
+  .faq summary{padding:10px 0;font-size:14.5px}
+  .faq details p{font-size:13px;padding:0 16px 10px 0}
+}
+@media (max-width:400px){
+  .sec{padding:20px 0}
+  #tariffs .tariff{grid-template-columns:76px 1fr;padding:9px 11px;gap:8px}
+  #tariffs .tariff-img{max-height:76px}
+
+  #tariffs .sec-head h2{font-size:20px}
+  #cold .ph img{max-height:88px}
+  #cold .cold p{font-size:13px;line-height:1.4}
+  #cold .col-card{padding:9px}
+  #cold .col-card h3{font-size:12.5px}
+  #cold .col-card li{font-size:11px;gap:5px}
+  #cold .col-card li::before{margin-top:6px}
+  .faq summary{padding:8px 0;font-size:14px}
+  #order .form{padding:14px}
+  #order h2{font-size:22px!important}
+  #order .order-in > .rv > p{font-size:13.5px;margin-top:8px!important}
+  #order .tel-big{font-size:16px;margin-top:10px}
+  #order .form input,#order .form select{padding:11px 13px;font-size:14px}
+  #order .field-lab{font-size:9.5px;margin-bottom:5px}
+}
+
+@media (max-width:600px){
+  .sec{padding:28px 0}
+  #site .feat{padding:12px}
+  #site .feat p{font-size:12.5px}
+}
+
+@media (max-width:380px){
+  #tariffs .tariff{grid-template-columns:74px 1fr}
+  #tariffs .tariff > .size{font-size:19px}
+  #tariffs .tariff > .price{font-size:17px}
+  #tariffs .tariff > .per{display:none}
+  #tariffs .tariff > .stock{display:none}
+  #tariffs .tariff > ul{grid-row:4}
+  #tariffs .tariff > .btn{grid-row:5}
+  #tariffs .tariff li{font-size:12px}
+  #tariffs .tariff li:nth-child(2){display:none}
+  #tariffs .tariff-img{grid-row:1 / span 2;max-height:74px}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;transition-delay:0s !important}
@@ -577,24 +702,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
       </div>
     </div>
 
-    <table class="cmp rv">
-      <thead>
-        <tr><th>Параметр</th><th>15 м²</th><th>30 м²</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Цена в месяц</td><td class="num">12 900 ₽</td><td class="num">16 900 ₽</td></tr>
-        <tr><td>Цена за м²</td><td class="num">860 ₽</td><td class="num">563 ₽</td></tr>
-        <tr><td>Высота контейнера</td><td class="num">2,5 м</td><td class="num">2,7 м</td></tr>
-        <tr><td>Полезный объём</td><td class="num">около 35 м³</td><td class="num">около 75 м³</td></tr>
-        <tr><td>Дверной проём</td><td class="num">1,2 м</td><td class="num">1,2 м</td></tr>
-        <tr><td>Европаллет в один ярус</td><td class="num">около 11</td><td class="num">около 22</td></tr>
-        <tr><td>Отопление</td><td>нет, как на улице</td><td>нет, как на улице</td></tr>
-        <tr><td>Охрана и видеонаблюдение</td><td>включено</td><td>включено</td></tr>
-        <tr><td>Замок</td><td>ваш, ключи только у вас</td><td>ваш, ключи только у вас</td></tr>
-        <tr><td>Доступ</td><td>круглосуточно после договора</td><td>круглосуточно после договора</td></tr>
-        <tr><td>Документы для юрлица</td><td>договор, счёт, закрывающие</td><td>договор, счёт, закрывающие</td></tr>
-      </tbody>
-    </table>
+
   </div>
 </section>
 
