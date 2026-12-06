@@ -166,8 +166,10 @@ section{position:relative}
 .tariff{background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:20px;
   padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
 .tariff.hot{border-color:rgba(240,144,48,.55)}
-.tariff .tag{position:absolute;top:0;right:0;background:var(--accent);color:#12181D;font-family:"JetBrains Mono",monospace;
+.tariff .tag{position:absolute;top:0;right:0;z-index:2;background:var(--accent);color:#12181D;font-family:"JetBrains Mono",monospace;
   font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:8px 14px;border-bottom-left-radius:12px}
+.tariff-img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#F2F5F7;display:block}
+.tariff .cap{font-size:12.5px;color:var(--text-mute);line-height:1.45;margin-top:-6px}
 .tariff .size{font-family:"Unbounded",sans-serif;font-size:clamp(30px,3.4vw,44px);font-weight:700;line-height:1}
 .tariff .price{font-family:"Unbounded",sans-serif;font-size:clamp(26px,3vw,38px);font-weight:700;color:var(--accent);line-height:1}
 .tariff .price small{font-family:"Golos Text",sans-serif;font-size:15px;color:var(--text-dim);font-weight:400;margin-left:6px}
@@ -238,11 +240,6 @@ section{position:relative}
 .site-photos .site-photo img{height:100%;object-fit:cover}
 @media (max-width:820px){.site-photos{grid-template-columns:1fr}}
 /* схемы размеров */
-.sizes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,24px)}
-.sizes figure{margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#F4F6F8}
-.sizes img{width:100%;height:auto;display:block}
-.sizes figcaption{padding:12px 16px;font-size:13px;color:#2A353E;background:#E9EEF2;line-height:1.5}
-@media (max-width:820px){.sizes{grid-template-columns:1fr}}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;
   transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s var(--ease)}
@@ -385,7 +382,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     </a>
     <nav class="nav" aria-label="Основная навигация">
       <a href="#tariffs">Цены</a>
-      <a href="#sizes">Размеры</a>
       <a href="#who">Кому</a>
       <a href="#picker">Калькулятор</a>
       <a href="#cold">Холод</a>
@@ -402,7 +398,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
 <div class="mnav" id="mnav">
   <a href="#tariffs">Цены</a>
-  <a href="#sizes">Размеры</a>
   <a href="#who">Кому подходит</a>
   <a href="#picker">Калькулятор</a>
   <a href="#cold">Холод</a>
@@ -449,10 +444,12 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
     <div class="tariffs rv">
       <div class="tariff">
+        <img class="tariff-img" src="assets/size-15.jpg" width="1000" height="638" loading="lazy" alt="Схема контейнера 15 м²: двери по 1,2 м, высота 2,5 м, внутри полки, техника, мебель">
         <div class="size">15 м²</div>
         <div class="price num">12 900 ₽<small>в месяц</small></div>
         <div class="per num">860 ₽ за м² · 20-футовый контейнер 6,06 × 2,44 м</div>
         <div class="stock"><i></i>Свободно 9 контейнеров</div>
+        <p class="cap">Объём 35 м³. Полки по стенам, техника, велосипед, кресло: проход по центру остаётся.</p>
         <ul>
           <li>Вещи из одно- и двухкомнатной квартиры</li>
           <li>Около 11 европаллет или две «Газели» груза</li>
@@ -463,10 +460,12 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
       <div class="tariff hot">
         <span class="tag">Выгоднее за метр</span>
+        <img class="tariff-img" src="assets/size-30.jpg" width="1000" height="664" loading="lazy" alt="Схема контейнера 30 м²: длина 12 м, высота 2,7 м, внутри мебель, техника, колёса">
         <div class="size">30 м²</div>
         <div class="price num">16 900 ₽<small>в месяц</small></div>
         <div class="per num">563 ₽ за м² · 40-футовый контейнер 12,03 × 2,44 м</div>
         <div class="stock"><i></i>Свободно 7 контейнеров</div>
+        <p class="cap">Объём 75 м³. Помещается переезд трёхкомнатной квартиры или запас товара на 22 паллеты.</p>
         <ul>
           <li>Товар для магазина или склада, до 22 европаллет</li>
           <li>Мебель из трёхкомнатной квартиры, оборудование</li>
@@ -494,27 +493,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
         <tr><td>Документы для юрлица</td><td>договор, счёт, закрывающие</td><td>договор, счёт, закрывающие</td></tr>
       </tbody>
     </table>
-  </div>
-</section>
-
-<!-- РАЗМЕРЫ В ЦИФРАХ -->
-<section class="sec" id="sizes">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="kicker">Габариты и объём</span>
-      <h2>Что это за контейнеры</h2>
-      <p class="lede">15 м² — двадцатифутовый контейнер: двери по 1,2 метра, высота 2,5 метра, объём 35 м³. 30 м² — сорокафутовый: 12 метров длины, высота 2,7 метра, объём 75 м³. На схемах видно, что реально влезает.</p>
-    </div>
-    <div class="sizes rv">
-      <figure class="rv-i">
-        <img src="assets/size-15.jpg" width="1000" height="1000" loading="lazy" alt="Схема контейнера 15 м²: площадь 15 квадратных метров, объём 35 кубических метров, высота 2,5 метра">
-        <figcaption>15 м², 35 м³. Полки по стенам, техника, велосипед, кресло: остаётся проход по центру.</figcaption>
-      </figure>
-      <figure class="rv-i">
-        <img src="assets/size-30.jpg" width="1000" height="1000" loading="lazy" alt="Схема контейнера 30 м²: площадь 30 квадратных метров, объём 75 кубических метров, длина 12 метров">
-        <figcaption>30 м², 75 м³. Мебель, техника, колёса, велосипеды: помещается переезд трёхкомнатной квартиры.</figcaption>
-      </figure>
-    </div>
   </div>
 </section>
 
