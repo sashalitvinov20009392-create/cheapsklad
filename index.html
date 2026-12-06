@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -1309,6 +1309,40 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
       addForm.classList.remove('open');
       addToggle.focus();
       if(!calcTracked && window.csg){ calcTracked = true; window.csg.track('calc_use'); }
+    });
+  }
+
+  /* ---------- заявка ---------- */
+  var orderForm = document.getElementById('orderForm');
+  if(orderForm){
+    orderForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var phone = document.getElementById('f-phone');
+      var digits = (phone.value || '').replace(/\D/g, '');
+      if(digits.length < 10){
+        phone.style.borderColor = '#E05A4A';
+        phone.focus();
+        return;
+      }
+      phone.style.borderColor = '';
+      if(window.csg && !window.csg.canConvert()){
+        orderForm.classList.add('refused');
+        return;
+      }
+      orderForm.classList.remove('refused');
+      var sizeSel = document.getElementById('f-size');
+      var sizeText = sizeSel.options[sizeSel.selectedIndex].text;
+      var body = [
+        'Телефон: ' + phone.value,
+        'Контейнер: ' + sizeText,
+        'Что хранит: ' + (document.getElementById('f-what').value || 'не указано'),
+        '',
+        'Заявка с сайта cheapsklad.ru'
+      ].join('\n');
+      var href = 'mailto:info@cheapsklad.ru?subject=' + encodeURIComponent('Бронь контейнера с сайта') + '&body=' + encodeURIComponent(body);
+      orderForm.classList.add('sent');
+      if(window.csg){ window.csg.track('order_send'); }
+      window.location.href = href;
     });
   }
 
