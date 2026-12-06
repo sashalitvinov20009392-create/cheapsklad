@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -409,7 +409,7 @@ select:focus,.form input:focus{outline:none;border-color:var(--accent);box-shado
 
 /* подвал */
 footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;background:#0C1216}
-.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:clamp(20px,2.6vw,40px)}
+.foot{display:grid;grid-template-columns:1.5fr 1.1fr 1fr 1fr 1.1fr;gap:clamp(18px,2.2vw,34px)}
 .foot p,.foot a{font-size:14px;color:var(--text-dim);line-height:1.7}
 .foot a:hover{color:var(--accent)}
 .foot h3{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-mute);margin:0 0 14px;font-weight:400}
@@ -1024,16 +1024,12 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <span class="brand-t">ЧИП<b>СКЛАД</b></span>
     </a>
     <nav class="nav" aria-label="Основная навигация">
-      <a href="#tariffs">Цены</a>
       <a href="#who">Кому</a>
+      <a href="#tariffs">Цены</a>
       <a href="#picker">Калькулятор</a>
-      <a href="#cold">Холод</a>
-      <a href="#site">Площадка</a>
-      <a href="#about">О нас</a>
-      <a href="#reviews">Отзывы</a>
-      <a href="#how">Бронь</a>
-      <a href="#online">Онлайн</a>
+      <a href="#photos">Фото</a>
       <a href="#map">Проезд</a>
+      <a href="#how">Бронь</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="hdr-right">
@@ -1045,16 +1041,12 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 </header>
 
 <div class="mnav" id="mnav">
-  <a href="#tariffs">Цены</a>
   <a href="#who">Кому подходит</a>
+  <a href="#tariffs">Цены</a>
   <a href="#picker">Калькулятор</a>
-  <a href="#cold">Холод</a>
-  <a href="#site">Площадка</a>
-  <a href="#about">О нас</a>
-  <a href="#reviews">Отзывы</a>
-  <a href="#how">Бронь</a>
-  <a href="#online">Договор онлайн</a>
+  <a href="#photos">Фото</a>
   <a href="#map">Проезд</a>
+  <a href="#how">Бронь</a>
   <a href="#faq">Вопросы</a>
   <a href="https://wa.me/79037553015" target="_blank" rel="noopener" data-goal="messenger_click">WhatsApp</a>
   <a href="https://t.me/+79037553015" target="_blank" rel="noopener" data-goal="messenger_click">Telegram</a>
@@ -1732,10 +1724,19 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <p style="margin-top:10px">Офис: пн-пт, 10:00-19:00.<br>Доступ к контейнерам круглосуточно после договора.</p>
       </div>
       <div>
+        <h3>Разделы</h3>
+        <div class="foot-links">
+          <a href="#cold">Холод</a>
+          <a href="#site">Площадка</a>
+          <a href="#about">О нас</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#online">Договор онлайн</a>
+        </div>
+      </div>
+      <div>
         <h3>Компания</h3>
         <div class="foot-links">
           <a href="o-kompanii.html">О компании</a>
-          <a href="#reviews">Отзывы</a>
           <a href="franshiza.html">Инвесторам</a>
           <a href="stati/index.html">Статьи</a>
         </div>
