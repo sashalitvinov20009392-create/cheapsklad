@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Аренда контейнера под склад 15 и 30 м² в Зеленограде | Чипсклад</title>
-<meta name="description" content="Контейнеры под склад на Ленинградском шоссе, 37 км. 15 м² — 12 900 ₽, 30 м² — 16 900 ₽ в месяц. Свободно 9 и 7 штук. Охрана, свой замок, доступ круглосуточно.">
+<meta name="description" content="Контейнеры под склад на Ленинградском шоссе, 37 км. 15 м² — 12 900 ₽, 30 м² — 16 900 ₽ в месяц. Самая низкая цена в Зеленограде. Свободно 9 и 7 штук.">
 <meta name="theme-color" content="#10161B">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Контейнер под склад 15 и 30 м² в Зеленограде">
-<meta property="og:description" content="15 м² — 12 900 ₽, 30 м² — 16 900 ₽ в месяц. Ленинградское шоссе, 37 км. Охрана, свой замок, круглосуточный доступ.">
+<meta property="og:description" content="15 м² — 12 900 ₽, 30 м² — 16 900 ₽ в месяц. Самая низкая цена в Зеленограде. Охрана, свой замок, доступ круглосуточно.">
 <!-- DEPLOY STEP: подставить живой адрес сайта перед публикацией -->
 <meta property="og:url" content="https://www.cheapsklad.ru/">
-<meta property="og:image" content="https://www.cheapsklad.ru/assets/yard.jpg">
+<meta property="og:image" content="https://www.cheapsklad.ru/assets/closed.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2310161B'/%3E%3Cpath d='M6 14h22v14H6z' fill='none' stroke='%23F09030' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M28 18h6v10h-6' fill='none' stroke='%23F09030' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M11 14v14M17 14v14M23 14v14' fill='none' stroke='%23F09030' stroke-width='1.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
   --text:#E9EEF2;--text-dim:#9AA7B2;--text-mute:#6F7C87;
   --ease:cubic-bezier(.22,.61,.36,1);--ease-out:cubic-bezier(.16,1,.3,1);
   --tshadow:0 1px 2px rgba(5,8,10,.95),0 3px 12px rgba(5,8,10,.78),0 10px 44px rgba(5,8,10,.75);
-  --hero-h:340vh;--hdr-h:68px;
+  --hdr-h:68px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -60,7 +60,7 @@ p{margin:0}
 .mark{width:30px;height:30px;color:var(--accent);flex:none}
 .brand-t{font-family:"Unbounded",sans-serif;font-weight:700;font-size:14.5px;letter-spacing:.14em}
 .brand-t b{color:var(--accent)}
-.nav{display:flex;gap:24px;margin-left:auto}
+.nav{display:flex;gap:22px;margin-left:auto}
 .nav a{font-size:14.5px;color:var(--text-dim);padding:6px 0;transition:color .25s var(--ease);position:relative}
 .nav a:hover{color:var(--text)}
 .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);transition:right .3s var(--ease)}
@@ -86,54 +86,46 @@ p{margin:0}
 .mnav a{font-family:"Unbounded",sans-serif;font-size:22px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
 .mnav .mnav-tel{font-family:"JetBrains Mono",monospace;font-size:17px;color:var(--accent);margin-top:16px;border:0}
 
-/* герой */
-.hero{position:relative;height:var(--hero-h);background:var(--canvas)}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0B1116}
-.media{position:absolute;inset:0;will-change:transform}
-.media img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;will-change:transform,filter}
-.scrim{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 120% 90% at 50% 44%,rgba(8,12,16,0) 30%,rgba(8,12,16,.7) 100%)}
-.scrim::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(8,12,16,.7) 0%,rgba(8,12,16,.18) 34%,rgba(8,12,16,.06) 60%,rgba(8,12,16,.78) 100%)}
-.bands{position:absolute;inset:0;z-index:4}
-.band{position:absolute;inset:0;display:grid;place-items:center;opacity:0;will-change:opacity}
-.band::before{content:"";position:absolute;inset:-4%;pointer-events:none;opacity:calc(.3 + .7*var(--k,1));
-  background:radial-gradient(ellipse 74% 56% at 50% 34%,rgba(5,9,12,.74) 0%,rgba(5,9,12,.5) 48%,rgba(5,9,12,0) 78%)}
-.band-in{position:relative;width:min(980px,92vw);text-align:center;transform:translateY(-9vh);text-shadow:var(--tshadow)}
+/* герой: двери открываются */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#0B1116;isolation:isolate}
+.hero-bg{position:absolute;inset:0;transform:scale(1.08);transition:transform 3.4s var(--ease-out)}
+.hero.play .hero-bg{transform:scale(1)}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.doors{position:absolute;inset:0;pointer-events:none;z-index:2}
+.door{position:absolute;top:0;bottom:0;width:50%;background-image:url(assets/closed.jpg);
+  background-repeat:no-repeat;background-size:200% 100%;backface-visibility:hidden;
+  transition:transform 2.8s cubic-bezier(.62,.02,.28,1),opacity 2.6s var(--ease);will-change:transform,opacity}
+.door.l{left:0;background-position:0 0;transform-origin:0% 50%}
+.door.r{right:0;background-position:100% 0;transform-origin:100% 50%}
+.door::after{content:"";position:absolute;top:28%;bottom:30%;width:26px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.45))}
+.door.l::after{right:0}
+.door.r::after{left:0;transform:scaleX(-1)}
+.hero.play .door.l{transform:perspective(1800px) rotateY(-74deg) translateX(-8%);opacity:.12}
+.hero.play .door.r{transform:perspective(1800px) rotateY(74deg) translateX(8%);opacity:.12}
+.veil{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 42%,rgba(8,12,16,.55) 0%,rgba(8,12,16,.2) 55%,rgba(8,12,16,.82) 100%),
+    linear-gradient(180deg,rgba(8,12,16,.82) 0%,rgba(8,12,16,.32) 30%,rgba(8,12,16,.28) 58%,rgba(8,12,16,.86) 100%)}
+.hero-in{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:calc(var(--hdr-h) + 24px) 22px 60px}
 .kicker{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
   color:var(--accent);margin-bottom:18px;display:inline-flex;align-items:center;gap:14px;
-  background:rgba(8,12,16,.62);border:1px solid rgba(240,144,48,.3);border-radius:9px;padding:8px 14px;
-  backdrop-filter:blur(10px)}
+  background:rgba(8,12,16,.66);border:1px solid rgba(240,144,48,.32);border-radius:9px;padding:8px 14px;backdrop-filter:blur(10px)}
 .kicker::before{content:"";width:18px;height:1px;background:var(--accent);flex:none}
 .sec-head .kicker{background:transparent;border:0;padding:0;backdrop-filter:none}
 .sec-head .kicker::before{width:22px}
-.band h1,.band h2{font-size:clamp(26px,3.7vw,50px);color:#F4F7F9}
-.band .line{display:block}
-.band .p{margin-top:18px;font-size:clamp(15px,1.5vw,19px);color:#D3DBE1;max-width:46ch;margin-left:auto;margin-right:auto;
-  opacity:clamp(0,(var(--k,0) - .42)*2.9,1)}
-.band .cta{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
-  opacity:clamp(0,(var(--k,0) - .74)*4,1);transform:translateY(calc((1 - clamp(0,(var(--k,0) - .74)*4,1)) * 12px))}
-.w{display:inline-block;will-change:transform,opacity;--th:0;--kc:clamp(0,(var(--k,0) - var(--th))*2.7,1);opacity:var(--kc)}
-.b-rise .w{transform:translateY(calc((1 - var(--kc)) * 22px))}
-.b-punch .w{transform:scale(calc(.84 + .16*var(--kc)))}
-.b-settle .w{transform:translateY(calc((1 - var(--kc)) * 26px))}
-.b-settle .cta{opacity:clamp(0,(var(--k,0) - .8)*4.4,1)}
-.hero-static{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:calc(var(--hdr-h) + 20px) 22px 76px}
-.hero-static .in{width:min(780px,100%);text-align:center;text-shadow:var(--tshadow)}
-.hero-static h1{font-size:clamp(24px,6.4vw,42px)}
-.hero-static .p{margin-top:16px;color:#D3DBE1;font-size:clamp(15px,3.6vw,18px)}
-.hero-static .row{margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.hero-static .prices{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:13px;color:#D3DBE1}
-.hero-static .prices span{border:1px solid rgba(233,238,242,.22);border-radius:100px;padding:8px 13px;background:rgba(8,12,16,.5)}
-body.is-scrub .hero-static{display:none}
-body.is-scrub .bands{display:block}
-body:not(.is-scrub) .bands{display:none}
-body:not(.is-scrub) .hero{height:100vh;height:100svh}
-.cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:6;
-  font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.24em;color:rgba(233,238,242,.6);
-  display:flex;flex-direction:column;align-items:center;gap:9px;text-transform:uppercase}
-.cue i{display:block;width:1px;height:32px;background:linear-gradient(180deg,rgba(233,238,242,.5),rgba(233,238,242,0));animation:cueMove 2.4s var(--ease) infinite}
-@keyframes cueMove{0%,100%{transform:scaleY(.5);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+.hero h1{font-size:clamp(26px,3.9vw,54px);color:#F6F9FB;text-shadow:var(--tshadow);max-width:22ch}
+.hero h1 .line{display:block}
+.hero .sub{margin-top:18px;font-size:clamp(15px,1.5vw,19px);color:#DCE3E8;max-width:52ch;text-shadow:var(--tshadow)}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.pills span{font-family:"JetBrains Mono",monospace;font-size:13px;color:#E9EEF2;border:1px solid rgba(233,238,242,.24);
+  border-radius:100px;padding:9px 15px;background:rgba(8,12,16,.55);backdrop-filter:blur(6px)}
+.pills span b{color:var(--accent);font-weight:500}
+.hero .cta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.badge-low{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13.5px;color:#FBD9B4}
+.badge-low i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(240,144,48,.18);display:block}
+.hero-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:4;
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(233,238,242,.5)}
 
 /* секции */
 .wrap{width:min(1180px,100% - 44px);margin:0 auto}
@@ -155,6 +147,18 @@ section{position:relative}
 .rv.in .rv-i:nth-child(6){transition-delay:.4s}
 .rv.settled .rv-i{transition-delay:0s}
 
+/* кому подходит */
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,20px)}
+.who-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.2vw,28px);
+  display:flex;flex-direction:column;gap:12px;transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s var(--ease)}
+.who-card:hover{border-color:rgba(240,144,48,.45);transform:translateY(-3px);background:var(--panel-2)}
+.who-card .tag{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.who-card h3{font-family:"Unbounded",sans-serif;font-size:19px;line-height:1.2}
+.who-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.who-card li{font-size:14.5px;color:var(--text-dim);display:flex;gap:9px}
+.who-card li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:9px}
+.who-card .fit{margin-top:auto;font-size:13px;color:var(--text-mute);font-family:"JetBrains Mono",monospace}
+
 /* тарифы */
 .tariffs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
 .tariff{background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:20px;
@@ -166,6 +170,7 @@ section{position:relative}
 .tariff .price{font-family:"Unbounded",sans-serif;font-size:clamp(26px,3vw,38px);font-weight:700;color:var(--accent);line-height:1}
 .tariff .price small{font-family:"Golos Text",sans-serif;font-size:15px;color:var(--text-dim);font-weight:400;margin-left:6px}
 .tariff .per{font-size:13.5px;color:var(--text-mute);font-family:"JetBrains Mono",monospace}
+.tariff .off{font-size:13px;color:#9FD6A4;font-family:"JetBrains Mono",monospace}
 .tariff ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
 .tariff li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--text-dim)}
 .tariff li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:9px}
@@ -223,6 +228,9 @@ section{position:relative}
   font-size:14px;color:#E7D3BC;margin:22px 0 0;line-height:1.55}
 
 /* площадка */
+.site-photo{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-bottom:clamp(22px,3vw,34px)}
+.site-photo img{width:100%;height:auto}
+.site-photo figcaption{padding:12px 16px;font-size:12.5px;color:var(--text-mute);background:var(--panel)}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;
   transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s var(--ease)}
@@ -260,7 +268,6 @@ select{appearance:none;-webkit-appearance:none;
 .form input::placeholder{color:#63707B}
 select:focus,.form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-muted)}
 .form .full{margin-bottom:14px}
-.form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
 .form .btn{width:100%;margin-top:6px}
 .form .fine{font-size:12.5px;color:var(--text-mute);margin-top:14px;line-height:1.5}
 .form .fine a{color:var(--text-dim);text-decoration:underline;text-underline-offset:2px}
@@ -317,7 +324,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 @media (max-width:1080px){
   .nav{display:none}.hdr-tel{display:none}.burger{display:flex}.hdr-right{margin-left:auto}
   .picker-body,.cold,.map,.order-in{grid-template-columns:1fr}
-  .feats{grid-template-columns:repeat(2,1fr)}
+  .feats,.who{grid-template-columns:repeat(2,1fr)}
   .out{position:static}
   .foot{grid-template-columns:1fr 1fr}
 }
@@ -333,32 +340,21 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   .hdr-in{width:calc(100% - 32px);gap:12px}
   .brand-t{font-size:12.5px;letter-spacing:.1em}
   .mark{width:26px;height:26px}
-  .hero{--hero-h:100vh}
   .wrap{width:calc(100% - 36px)}
-  .feats,.steps,.cols2{grid-template-columns:1fr}
+  .feats,.steps,.cols2,.who{grid-template-columns:1fr}
   .foot{grid-template-columns:1fr}
-  .band-in{transform:translateY(-5vh)}
-  .band .p{max-width:32ch}
-  .cue{display:none}
-  .form .row{grid-template-columns:1fr}
+  .hero h1{max-width:16ch}
+  .hero-hint{display:none}
   .cmp{display:block;overflow-x:auto;white-space:nowrap}
 }
 @media (max-width:520px){.hdr-right .btn{display:none}}
-@media (max-height:560px){.cue{display:none}.band-in{transform:none}}
 @media (pointer:coarse){.btn{min-height:44px}.item{min-height:44px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;transition-delay:0s !important}
   .rv,.rv .rv-i{opacity:1;transform:none}
-  body:not(.is-scrub) .hero{height:100vh}
-}
-@media (max-width:720px),(orientation:portrait) and (max-width:1024px),
-       (orientation:portrait) and (pointer:coarse),
-       (orientation:landscape) and (pointer:coarse) and (max-height:560px),
-       (prefers-reduced-motion:reduce){
-  body.is-scrub .hero-static{display:grid}
-  body.is-scrub .bands{display:none}
-  body.is-scrub .hero{height:100vh;height:100svh}
+  .door{display:none}
+  .hero-bg{transform:scale(1)}
 }
 </style>
 </head>
@@ -377,10 +373,10 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     </a>
     <nav class="nav" aria-label="Основная навигация">
       <a href="#tariffs">Цены</a>
+      <a href="#who">Кому</a>
       <a href="#picker">Калькулятор</a>
       <a href="#cold">Холод</a>
       <a href="#site">Площадка</a>
-      <a href="#map">Проезд</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="hdr-right">
@@ -393,6 +389,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
 <div class="mnav" id="mnav">
   <a href="#tariffs">Цены</a>
+  <a href="#who">Кому подходит</a>
   <a href="#picker">Калькулятор</a>
   <a href="#cold">Холод</a>
   <a href="#site">Площадка</a>
@@ -403,62 +400,29 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
 <main id="main" tabindex="-1">
 
-<!-- ГЕРОЙ -->
+<!-- ГЕРОЙ: двери открываются -->
 <section class="hero" id="hero" aria-label="Контейнеры под склад в Зеленограде">
-  <div class="stage">
-    <div class="media"><img id="heroImg" src="assets/yard.jpg" width="1360" height="768" alt="" aria-hidden="true" fetchpriority="high" decoding="async"></div>
-    <div class="scrim" aria-hidden="true"></div>
-
-    <div class="bands" id="bands">
-      <div class="band b-rise" data-band="1" data-range="0,0.26">
-        <div class="band-in">
-          <span class="kicker">Зеленоград, 37 км Ленинградского шоссе</span>
-          <h1><span class="line"><span class="w">Контейнер</span> <span class="w">под</span> <span class="w">склад</span></span><span class="line"><span class="w">15</span> <span class="w">м²</span> <span class="w">—</span> <span class="w">12 900</span> <span class="w">₽</span></span><span class="line"><span class="w">30</span> <span class="w">м²</span> <span class="w">—</span> <span class="w">16 900</span> <span class="w">₽</span></span></h1>
-          <p class="p">Свободно 9 контейнеров по 15 м² и 7 по 30 м². Охрана, видеонаблюдение, свой замок, доступ круглосуточно.</p>
-        </div>
-      </div>
-      <div class="band b-punch" data-band="2" data-range="0.26,0.5">
-        <div class="band-in">
-          <span class="kicker">Два размера</span>
-          <h2><span class="w">15</span> <span class="w">м²</span> <span class="w">это</span> <span class="w">20-футовый</span> <span class="w">контейнер.</span> <span class="w">30</span> <span class="w">м²</span> <span class="w">—</span> <span class="w">40-футовый.</span></h2>
-          <p class="p">Около 11 и 22 европаллет в один ярус. Потолок 2,4 метра: стеллажи ставим в высоту, велосипеды подвешиваем.</p>
-        </div>
-      </div>
-      <div class="band b-punch" data-band="3" data-range="0.5,0.76">
-        <div class="band-in">
-          <span class="kicker">Что на площадке</span>
-          <h2><span class="w">Охрана,</span> <span class="w">камеры,</span> <span class="w">ваш</span> <span class="w">замок.</span></h2>
-          <p class="p">Ключи только у вас: мы не открываем контейнер без вас. Заезд с трассы, разворот для грузовика, парковка.</p>
-        </div>
-      </div>
-      <div class="band b-settle" data-band="4" data-range="0.76,1">
-        <div class="band-in">
-          <span class="kicker">Показываем до оплаты</span>
-          <h2><span class="w">Посмотрите</span> <span class="w">контейнер</span> <span class="w">до</span> <span class="w">договора.</span></h2>
-          <p class="p">Приезжайте на площадку, покажем контейнер, расскажем про зимнее хранение и посчитаем метраж под ваши вещи.</p>
-          <div class="cta">
-            <a class="btn" href="#order">Забронировать контейнер</a>
-            <a class="btn ghost" href="tel:+74957553015">Позвонить</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="cue" aria-hidden="true"><span>Листайте</span><i></i></div>
-
-    <div class="hero-static">
-      <div class="in">
-        <span class="kicker">Зеленоград, 37 км Ленинградского шоссе</span>
-        <h1>Контейнер под склад 15 и 30 м²</h1>
-        <p class="p">Охрана, свой замок, доступ круглосуточно. Контейнеры без отопления, поэтому дешевле отапливаемых складов.</p>
-        <div class="prices"><span>15 м² · 12 900 ₽ · 9 шт</span><span>30 м² · 16 900 ₽ · 7 шт</span></div>
-        <div class="row">
-          <a class="btn" href="#order">Забронировать</a>
-          <a class="btn ghost" href="tel:+74957553015">Позвонить</a>
-        </div>
-      </div>
-    </div>
+  <div class="hero-bg"><img src="assets/open.jpg" width="1360" height="768" alt="Открытый складской контейнер с аккуратно расставленными вещами" fetchpriority="high" decoding="async"></div>
+  <div class="doors" aria-hidden="true">
+    <div class="door l"></div>
+    <div class="door r"></div>
   </div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="hero-in">
+    <span class="kicker">Зеленоград, 37 км Ленинградского шоссе</span>
+    <h1><span class="line">Контейнер под склад</span><span class="line">15 м² — 12 900 ₽</span><span class="line">30 м² — 16 900 ₽</span></h1>
+    <p class="sub">Свободно 9 контейнеров по 15 м² и 7 по 30 м². Охрана, свой замок, доступ круглосуточно после договора.</p>
+    <div class="pills">
+      <span>15 м² <b>12 900 ₽</b> · 9 шт</span>
+      <span>30 м² <b>16 900 ₽</b> · 7 шт</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#order">Забронировать контейнер</a>
+      <a class="btn ghost" href="#tariffs">Смотреть тарифы</a>
+    </div>
+    <div class="badge-low"><i></i>Самая низкая цена в Зеленограде</div>
+  </div>
+  <div class="hero-hint" aria-hidden="true">Листайте вниз</div>
 </section>
 
 <!-- ТАРИФЫ -->
@@ -467,7 +431,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     <div class="sec-head rv">
       <span class="kicker">Два размера, всё в цене</span>
       <h2>Сколько стоит контейнер</h2>
-      <p class="lede">Цена за контейнер целиком, а не за метр. В стоимость входят охрана, видеонаблюдение, освещение площадки, место для машины и доступ к контейнеру.</p>
+      <p class="lede">Цена за контейнер целиком, а не за метр. В стоимость входят охрана, видеонаблюдение, освещение площадки, место для машины и доступ к контейнеру круглосуточно после оформления договора.</p>
     </div>
 
     <div class="tariffs rv">
@@ -515,6 +479,49 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
         <tr><td>Документы для юрлица</td><td>договор, счёт, закрывающие</td><td>договор, счёт, закрывающие</td></tr>
       </tbody>
     </table>
+  </div>
+</section>
+
+<!-- КОМУ ПОДХОДИТ -->
+<section class="sec" id="who">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Для дома, для бизнеса, для селлеров</span>
+      <h2>Кому подходит контейнер</h2>
+      <p class="lede">Один продукт закрывает три разных задачи. Выберите свою: подскажем размер и покажем контейнер до договора.</p>
+    </div>
+    <div class="who rv">
+      <div class="who-card rv-i">
+        <span class="tag">Для дома</span>
+        <h3>Освободить квартиру</h3>
+        <ul>
+          <li>Мебель на время ремонта или переезда</li>
+          <li>Сезонные вещи, лыжи, санки, велосипеды</li>
+          <li>Вещи родителей, которые жалко выбросить</li>
+        </ul>
+        <div class="fit">Обычно 15 м²</div>
+      </div>
+      <div class="who-card rv-i">
+        <span class="tag">Для бизнеса</span>
+        <h3>Разгрузить офис и цех</h3>
+        <ul>
+          <li>Офисная мебель и оргтехника</li>
+          <li>Торговое и производственное оборудование</li>
+          <li>Архив документов в коробах</li>
+        </ul>
+        <div class="fit">15 или 30 м², с документами для ИП и ООО</div>
+      </div>
+      <div class="who-card rv-i">
+        <span class="tag">Для селлеров</span>
+        <h3>Товар для маркетплейсов</h3>
+        <ul>
+          <li>Запас товара и паллеты</li>
+          <li>Упаковка и расходники</li>
+          <li>Ожидание отгрузки на склад маркетплейса</li>
+        </ul>
+        <div class="fit">Чаще 30 м², около 22 европаллет</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -619,6 +626,11 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
       <p class="lede">Одна площадка на Ленинградском шоссе, 37 км. Без соседей по коридору: контейнер стоит отдельно, подъезжаете и разгружаетесь у своих дверей.</p>
     </div>
 
+    <figure class="site-photo rv rv-i">
+      <img src="assets/real.jpg" width="1600" height="620" loading="lazy" alt="Площадка Чипсклад: синие складские контейнеры с открытыми дверями">
+      <figcaption>Наша площадка: контейнеры стоят отдельно, двери открываются наружу, подъезд прямо к контейнеру.</figcaption>
+    </figure>
+
     <div class="feats rv">
       <div class="feat rv-i">
         <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="15" height="11" rx="2"/><path d="M20 15l6-2.5v9L20 19"/><path d="M8 25h9"/></svg>
@@ -659,10 +671,10 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   <div class="wrap">
     <div class="sec-head rv">
       <span class="kicker">Про цену</span>
-      <h2>Почему у нас дешевле, чем на отапливаемых складах</h2>
+      <h2>Самая низкая цена в Зеленограде</h2>
     </div>
     <div class="rv" style="max-width:900px">
-      <p style="color:var(--text-dim);font-size:16px">В Зеленограде и рядом работают несколько площадок с похожими помещениями. Мы сравнили цены и держим их ниже: контейнеры стоят на своей территории и не отапливаются, поэтому нам не нужно закладывать обогрев в аренду. За счёт этого 30 м² у нас выходят дешевле, чем 28–30 м² у соседей.</p>
+      <p style="color:var(--text-dim);font-size:16px">В Зеленограде и рядом работают несколько площадок с похожими помещениями. У нас 30 м² выходят дешевле, чем 28–30 м² у соседей.</p>
       <div class="note">Если найдёте дешевле на такой же контейнер рядом с Зеленоградом, покажите ссылку: посмотрим и обсудим, что можно сделать по цене.</div>
       <div class="cta-row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
         <a class="btn" href="#order">Забронировать контейнер</a>
@@ -910,6 +922,15 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     if(e.target.tagName === 'A'){ mnav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
   });
 
+  /* ---------- открытие контейнера ---------- */
+  var hero = document.getElementById('hero');
+  if(hero){
+    if(reduceMQ.matches){ hero.classList.add('play'); }
+    else {
+      setTimeout(function(){ hero.classList.add('play'); }, 700);
+    }
+  }
+
   /* ---------- калькулятор ---------- */
   var itemsEl = document.getElementById('items');
   var oSize = document.getElementById('oSize');
@@ -919,7 +940,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   var oCap2 = document.getElementById('oCap2');
   var oBar = document.getElementById('oBar');
   var oHint = document.getElementById('oHint');
-  var oTel = document.getElementById('oTel');
   var fSize = document.getElementById('f-size');
   var total = 0, calcTracked = false;
   var nf = new Intl.NumberFormat('ru-RU');
@@ -943,10 +963,10 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
       oHint.textContent = 'Отметьте вещи выше, и я покажу, какой контейнер подойдёт.';
     } else if(size === 45){
       oHint.textContent = 'Вещей больше, чем в одном контейнере. Возьмём 30 м² плюс 15 м² рядом: 29 800 ₽ в месяц.';
+    } else if(pct > 90){
+      oHint.textContent = 'Подойдёт ' + size + ' м², но заполнение почти полное. Если вещей добавится, возьмём ' + size + ' плюс 15 м².';
     } else {
-      oHint.textContent = pct > 90
-        ? 'Подойдёт ' + size + ' м², но заполнение почти полное. Если вещей добавится, возьмём ' + size + ' плюс 15 м².'
-        : 'Подойдёт контейнер ' + size + ' м². Заполнение ' + Math.round(pct) + '%, останется место для проходов.';
+      oHint.textContent = 'Подойдёт контейнер ' + size + ' м². Заполнение ' + Math.round(pct) + '%, останется место для проходов.';
     }
     if(fSize){
       if(size === 15) fSize.value = '15';
@@ -967,7 +987,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   });
   recalc();
 
-  /* кнопки тарифов подставляют размер в форму */
   document.querySelectorAll('[data-size]').forEach(function(b){
     b.addEventListener('click', function(){
       var s = b.getAttribute('data-size');
@@ -1021,194 +1040,11 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     revs.forEach(function(el){ el.classList.add('in','settled'); });
   }
 
-  /* ---------- герой: пять гейтов ---------- */
-  var GATES = [
-    '(max-width: 720px)',
-    '(orientation: portrait) and (max-width: 1024px)',
-    '(orientation: portrait) and (pointer: coarse)',
-    '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
-    '(prefers-reduced-motion: reduce)'
-  ];
-  var MQS = GATES.map(function(q){ return matchMedia(q); });
-  var hero = document.getElementById('hero');
-  var img = document.getElementById('heroImg');
-  var bandEls = [].slice.call(document.querySelectorAll('.band'));
-  var bands = bandEls.map(function(el){
-    var r = (el.getAttribute('data-range') || '0,1').split(',');
-    return {el:el, a:parseFloat(r[0]), b:parseFloat(r[1]), op:-1, k:-1,
-            words:[].slice.call(el.querySelectorAll('.w'))};
-  });
-  bands.forEach(function(b){
-    var n = b.words.length;
-    b.words.forEach(function(w,i){
-      var th = n > 1 ? (i/(n-1)) * 0.34 : 0;
-      w.style.setProperty('--th', th.toFixed(3));
-    });
-  });
-
-  var scrubOn = false, rafId = null, lastTick = 0;
-  var target = 0, shown = 0, heroOnScreen = true;
-  var lastImg = -1, loadK = 0, lastCue = -1;
-  var cue = document.querySelector('.cue');
-
-  function clamp(v,a,b){ return v < a ? a : (v > b ? b : v); }
-  function smoothstep(p,e0,e1){
-    var t = clamp((p-e0)/(e1-e0),0,1);
-    return t*t*(3-2*t);
-  }
-  function heroProgress(){
-    var h = hero.offsetHeight - innerHeight;
-    if(h <= 0) return 0;
-    var y = scrollY - hero.offsetTop;
-    return clamp(y / h, 0, 1);
-  }
-
-  function paint(p){
-    var s = (1 + p * 0.1).toFixed(4);
-    if(Math.abs(p - lastImg) > 0.002){
-      lastImg = p;
-      img.style.transform = 'scale(' + s + ') translateY(' + (p * -1.4).toFixed(2) + '%)';
-      img.style.filter = 'brightness(' + (1.05 - p*0.14).toFixed(3) + ') saturate(' + (1 + p*0.05).toFixed(3) + ')';
-    }
-    if(cue){
-      var co = 1 - smoothstep(p, 0.01, 0.09);
-      if(Math.abs(co - lastCue) > 0.02){ lastCue = co; cue.style.opacity = co.toFixed(3); }
-    }
-    for(var i=0;i<bands.length;i++){
-      var b = bands[i];
-      var f = Math.min(0.02, (b.b - b.a) / 3);
-      var op;
-      if(i === 0) op = 1 - smoothstep(p, b.b - f, b.b);
-      else if(i === bands.length - 1) op = smoothstep(p, b.a, b.a + f);
-      else op = smoothstep(p, b.a, b.a + f) * (1 - smoothstep(p, b.b - f, b.b));
-      if(Math.abs(op - b.op) > 0.004){ b.op = op; b.el.style.opacity = op.toFixed(3); }
-      var k = clamp((p - b.a) / Math.min(0.025, (b.b - b.a) * 0.35), 0, 1);
-      if(i === 0 && loadK > k) k = loadK;
-      if(Math.abs(k - b.k) > 0.006){ b.k = k; b.el.style.setProperty('--k', k.toFixed(3)); }
-    }
-  }
-
-  function tick(now){
-    var dt = Math.min(100, now - (lastTick || now));
-    lastTick = now;
-    shown += (target - shown) * (1 - Math.pow(1 - 0.16, dt / 16.667));
-    if(Math.abs(target - shown) < 0.0006){ shown = target; rafId = null; lastTick = 0; }
-    else { rafId = requestAnimationFrame(tick); }
-    paint(shown);
-  }
-  function onScroll(){
-    target = heroProgress();
-    if(rafId === null && heroOnScreen){ lastTick = 0; rafId = requestAnimationFrame(tick); }
-  }
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(en){
-      heroOnScreen = en[0].isIntersecting;
-      if(heroOnScreen && scrubOn && rafId === null){ onScroll(); }
-    }, {threshold:0}).observe(hero);
-  }
-
-  var loadRampStarted = false;
-  function startLoadRamp(){
-    if(loadRampStarted || reduceMQ.matches) return;
-    loadRampStarted = true;
-    var t0 = performance.now();
-    function step(now){
-      var t = clamp((now - t0) / 900, 0, 1);
-      loadK = t*t*(3-2*t);
-      paint(shown);
-      if(t < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  function enableScrub(){
-    if(scrubOn) return;
-    scrubOn = true;
-    document.body.classList.add('is-scrub');
-    bands.forEach(function(b){ b.op = -1; b.k = -1; });
-    addEventListener('scroll', onScroll, {passive:true});
-    shown = target = heroProgress();
-    if(loadRampStarted){ loadK = 1; } else { startLoadRamp(); }
-    paint(shown);
-  }
-  function disableScrub(){
-    if(!scrubOn) return;
-    scrubOn = false;
-    document.body.classList.remove('is-scrub');
-    removeEventListener('scroll', onScroll);
-    if(rafId !== null){ cancelAnimationFrame(rafId); rafId = null; }
-  }
-  function applyHeroMode(){
-    if(MQS.some(function(m){ return m.matches; })) disableScrub();
-    else enableScrub();
-  }
-  MQS.forEach(function(m){ m.addEventListener('change', applyHeroMode); });
-  applyHeroMode();
-  if(scrubOn){ shown = target = heroProgress(); paint(shown); }
-
-  /* шаг по сценам */
-  var SCENES = [0, 0.38, 0.63, 0.88];
-  var lastWheelAt = 0, lastStepAt = 0;
-  function heroRangePx(){ return Math.max(0, hero.offsetHeight - innerHeight); }
-  function sceneTop(i){
-    var r = heroRangePx();
-    if(i < SCENES.length) return Math.round(r * SCENES[i]);
-    var p = document.getElementById('tariffs');
-    return p ? Math.round(p.offsetTop) : r;
-  }
-  function nearestScene(y){
-    var best = 0, dist = Infinity;
-    for(var i = 0; i < SCENES.length; i++){
-      var d = Math.abs(y - sceneTop(i));
-      if(d < dist){ dist = d; best = i; }
-    }
-    return best;
-  }
-  function snapActive(){ return scrubOn && !reduceMQ.matches && scrollY < heroRangePx() - 2; }
-  function stepScene(dir){
-    if(!scrubOn) return;
-    var y = scrollY, idx = nearestScene(y), t;
-    if(dir > 0){ t = idx >= SCENES.length - 1 ? sceneTop(SCENES.length) : sceneTop(idx + 1); }
-    else { t = sceneTop(Math.max(0, idx - 1)); }
-    if(Math.abs(t - y) < 2) return;
-    scrollTo({ top: t, behavior: 'smooth' });
-  }
-  function onWheel(e){
-    if(e.ctrlKey || e.metaKey) return;
-    var now = performance.now();
-    var gap = now - lastWheelAt;
-    lastWheelAt = now;
-    if(!snapActive()) return;
-    if(Math.abs(e.deltaY) < 1) return;
-    e.preventDefault();
-    if(now - lastStepAt < 620) return;
-    if(gap < 160) return;
-    lastStepAt = now;
-    stepScene(e.deltaY > 0 ? 1 : -1);
-  }
-  addEventListener('wheel', onWheel, {passive:false});
-  addEventListener('keydown', function(e){
-    if(e.altKey || e.ctrlKey || e.metaKey) return;
-    var tag = (e.target && e.target.tagName) || '';
-    if(/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(tag)) return;
-    if(!snapActive()) return;
-    var k = e.key;
-    if(k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Spacebar'){
-      e.preventDefault(); lastStepAt = performance.now(); stepScene(1);
-    } else if(k === 'ArrowUp' || k === 'PageUp'){
-      e.preventDefault(); lastStepAt = performance.now(); stepScene(-1);
-    }
-  });
-
-  /* уменьшенное движение */
-  function pinFinal(){
-    revs.forEach(function(el){ el.classList.add('in','settled'); });
-    bands.forEach(function(b, i){ b.el.style.opacity = i === 0 ? '1' : '0'; b.el.style.setProperty('--k','1'); });
-  }
-  function unpin(){ bands.forEach(function(b){ b.op = -1; b.k = -1; }); }
   reduceMQ.addEventListener('change', function(e){
-    if(e.matches){ pinFinal(); applyHeroMode(); if(rafId!==null){cancelAnimationFrame(rafId); rafId=null;} }
-    else { unpin(); applyHeroMode(); revs.forEach(function(el){ el.classList.add('in'); }); }
+    if(e.matches){
+      revs.forEach(function(el){ el.classList.add('in','settled'); });
+      if(hero) hero.classList.add('play');
+    }
   });
 
   document.addEventListener('visibilitychange', function(){
