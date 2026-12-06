@@ -11,11 +11,13 @@
 <meta property="og:description" content="15 м² — 12 900 ₽, 30 м² — 16 900 ₽ в месяц. Самая низкая цена в Зеленограде. Охрана, свой замок, доступ круглосуточно.">
 <!-- DEPLOY STEP: подставить живой адрес сайта перед публикацией -->
 <meta property="og:url" content="https://www.cheapsklad.ru/">
-<meta property="og:image" content="https://www.cheapsklad.ru/assets/closed.jpg">
+<meta property="og:image" content="https://www.cheapsklad.ru/assets/closed.webp">
+<link rel="preload" as="image" href="assets/open.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/closed.webp" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2310161B'/%3E%3Cpath d='M6 14h22v14H6z' fill='none' stroke='%23F09030' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M28 18h6v10h-6' fill='none' stroke='%23F09030' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M11 14v14M17 14v14M23 14v14' fill='none' stroke='%23F09030' stroke-width='1.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
   (function (m, e, t, r, i, k, a) {
     m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
@@ -92,9 +94,9 @@ p{margin:0}
 .hero.play .hero-bg{transform:scale(1)}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;
   filter:brightness(1.16) contrast(1.05) saturate(1.06);transition:filter 3s var(--ease)}
-.hero.play .hero-bg img{filter:brightness(1.04) contrast(1.04) saturate(1.04)}
+.hero.play .hero-bg img{filter:brightness(0.86) contrast(1.06) saturate(1.02)}
 .doors{position:absolute;inset:0;pointer-events:none;z-index:2}
-.door{position:absolute;top:0;bottom:0;width:50%;background-image:url(assets/closed.jpg);
+.door{position:absolute;top:0;bottom:0;width:50%;background-image:url(assets/closed.webp);
   background-repeat:no-repeat;background-size:200% 100%;backface-visibility:hidden;filter:brightness(1.1);
   transition:transform 2.7s cubic-bezier(.62,.02,.28,1), opacity 1.1s var(--ease) 1.5s;
   will-change:transform,opacity}
@@ -233,6 +235,17 @@ section{position:relative}
   padding:10px 14px;cursor:pointer}
 .add-form button:hover{background:var(--accent-hover)}
 .add-hint{font-size:12.5px;color:var(--text-mute);margin-top:10px;line-height:1.5}
+.picked{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02)}
+.picked[hidden]{display:none}
+.picked-head{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-mute);margin-bottom:10px}
+.picked-head b{color:var(--accent)}
+.picked-list{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel-2);border:1px solid var(--line);border-radius:100px;padding:5px 6px 5px 12px;font-size:13px}
+.chip-nm{color:var(--text-dim);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip-q{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent);min-width:14px;text-align:center}
+.qbtn{width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--line);background:#111A20;color:var(--text-dim);
+  font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:all .2s var(--ease);flex:none}
+.qbtn:hover{border-color:var(--accent);color:var(--accent)}
 @media (max-width:520px){
   .items{grid-template-columns:repeat(3,1fr)}
   .add-form input.nm-in{width:100%}
@@ -378,6 +391,13 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   .cmp th,.cmp td{padding:11px 10px}
   .cmp th:first-child,.cmp td:first-child{width:44%}
 }
+.ks-y{display:none}
+@media (max-width:600px){
+  .ks-x{display:none}
+  .ks-y{display:inline}
+  .hero .kicker{font-size:10.5px;letter-spacing:.14em;padding:7px 12px;gap:10px}
+  .msgr{display:none}
+}
 @media (max-width:720px){
   body{font-size:16px}
   :root{--hdr-h:60px}
@@ -441,6 +461,8 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   <a href="#site">Площадка</a>
   <a href="#map">Проезд</a>
   <a href="#faq">Вопросы</a>
+  <a href="https://wa.me/79037553015" target="_blank" rel="noopener" data-goal="messenger_click">WhatsApp</a>
+  <a href="https://t.me/+79037553015" target="_blank" rel="noopener" data-goal="messenger_click">Telegram</a>
   <a class="mnav-tel" href="tel:+74957553015">+7 495 755-30-15</a>
 </div>
 
@@ -448,14 +470,14 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
 <!-- ГЕРОЙ: двери открываются -->
 <section class="hero" id="hero" aria-label="Контейнеры под склад в Зеленограде">
-  <div class="hero-bg"><img src="assets/open.jpg" width="1360" height="768" alt="Открытый складской контейнер с аккуратно расставленными вещами" fetchpriority="high" decoding="async"></div>
+  <div class="hero-bg"><img src="assets/open.webp" width="1360" height="768" alt="Открытый складской контейнер с аккуратно расставленными вещами" fetchpriority="high" decoding="async"></div>
   <div class="doors" aria-hidden="true">
     <div class="door l"></div>
     <div class="door r"></div>
   </div>
   <div class="veil" aria-hidden="true"></div>
   <div class="hero-in">
-    <span class="kicker">Зеленоград, 37 км Ленинградского шоссе</span>
+    <span class="kicker"><span class="ks-x">Зеленоград, 37 км Ленинградского шоссе</span><span class="ks-y">Зеленоград, 37 км</span></span>
     <h1><span class="line">Контейнер под склад</span><span class="line">15 м² — 12 900 ₽</span><span class="line">30 м² — 16 900 ₽</span></h1>
     <p class="sub">Свободно 9 контейнеров по 15 м² и 7 по 30 м². Охрана, свой замок, доступ круглосуточно после договора.</p>
     <div class="pills">
@@ -481,7 +503,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
     <div class="tariffs rv">
       <div class="tariff">
-        <img class="tariff-img" src="assets/size-15.jpg" width="1000" height="1000" loading="lazy" alt="Контейнер 15 м²: двери по 1,2 м, высота 2,5 м, площадь 15 м², объём 35 м³">
+        <img class="tariff-img" src="assets/size-15.webp" width="1000" height="1000" loading="lazy" alt="Контейнер 15 м²: двери по 1,2 м, высота 2,5 м, площадь 15 м², объём 35 м³">
         <div class="size">15 м²</div>
         <div class="price num">12 900 ₽<small>в месяц</small></div>
         <div class="per num">860 ₽ за м² · 20-футовый контейнер 6,06 × 2,44 м</div>
@@ -497,7 +519,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
       <div class="tariff hot">
         <span class="tag">Выгоднее за метр</span>
-        <img class="tariff-img" src="assets/size-30.jpg" width="1000" height="1000" loading="lazy" alt="Контейнер 30 м²: длина 12 м, высота 2,7 м, площадь 30 м², объём 75 м³">
+        <img class="tariff-img" src="assets/size-30.webp" width="1000" height="1000" loading="lazy" alt="Контейнер 30 м²: длина 12 м, высота 2,7 м, площадь 30 м², объём 75 м³">
         <div class="size">30 м²</div>
         <div class="price num">16 900 ₽<small>в месяц</small></div>
         <div class="per num">563 ₽ за м² · 40-футовый контейнер 12,03 × 2,44 м</div>
@@ -541,7 +563,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
       <h2>Что это за контейнеры</h2>
     </div>
     <figure class="poster rv rv-i">
-      <img src="assets/containers-poster.jpg" width="1400" height="1050" loading="lazy" alt="Свободные контейнеры 15 и 30 м²: площадка с открытыми дверями и вид внутри">
+      <img src="assets/containers-poster.webp" width="1400" height="1050" loading="lazy" alt="Свободные контейнеры 15 и 30 м²: площадка с открытыми дверями и вид внутри">
     </figure>
   </div>
 </section>
@@ -555,7 +577,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     </div>
     <div class="who rv">
       <div class="who-card rv-i">
-        <img src="assets/who-home.jpg" width="1100" height="684" loading="lazy" alt="Диван и мебель в контейнере, коробки и тележка">
+        <img src="assets/who-home.webp" width="1100" height="684" loading="lazy" alt="Диван и мебель в контейнере, коробки и тележка">
         <span class="tag">Для дома</span>
         <h3>Освободить квартиру</h3>
         <ul>
@@ -566,7 +588,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
         <div class="fit">Обычно 15 м²</div>
       </div>
       <div class="who-card rv-i">
-        <img src="assets/who-biz.jpg" width="1000" height="730" loading="lazy" alt="Стройматериалы, лестницы, велосипед и коробки в контейнере">
+        <img src="assets/who-biz.webp" width="1000" height="730" loading="lazy" alt="Стройматериалы, лестницы, велосипед и коробки в контейнере">
         <span class="tag">Для бизнеса</span>
         <h3>Разгрузить офис и цех</h3>
         <ul>
@@ -577,7 +599,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
         <div class="fit">15 или 30 м², с документами для ИП и ООО</div>
       </div>
       <div class="who-card rv-i">
-        <img src="assets/who-sell.jpg" width="800" height="640" loading="lazy" alt="Плотно уложенные коробки с товаром в контейнере">
+        <img src="assets/who-sell.webp" width="800" height="640" loading="lazy" alt="Плотно уложенные коробки с товаром в контейнере">
         <span class="tag">Для селлеров</span>
         <h3>Товар для маркетплейсов</h3>
         <ul>
@@ -695,6 +717,10 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
             </form>
           </div>
         </div>
+        <div class="picked" id="picked" hidden>
+          <div class="picked-head">Выбрано предметов: <b id="pickedCount">0</b></div>
+          <div class="picked-list" id="pickedList"></div>
+        </div>
         <p class="add-hint">Размеры в метрах: длина × ширина × высота. Свой предмет считаем по тем же правилам.</p>
       </div>
 
@@ -753,7 +779,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
           </div>
         </div>
       </div>
-      <div class="ph rv-i"><img src="assets/cold-real.jpg" width="1000" height="750" loading="lazy" alt="Внутри контейнера: мешки стройматериалов, лестницы, велосипед"></div>
+      <div class="ph rv-i"><img src="assets/cold-real.webp" width="1000" height="750" loading="lazy" alt="Внутри контейнера: мешки стройматериалов, лестницы, велосипед"></div>
     </div>
   </div>
 </section>
@@ -1058,6 +1084,8 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
         doors.addEventListener('transitionend', function(e){
           if(e.propertyName === 'opacity'){ doors.style.display = 'none'; }
         });
+        /* страховка: убираем створки, даже если transitionend не пришёл */
+        setTimeout(function(){ doors.style.display = 'none'; }, 3800);
       }
     }
   }
@@ -1074,8 +1102,14 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   var oBarV = document.getElementById('oBarV');
   var oHint = document.getElementById('oHint');
   var fSize = document.getElementById('f-size');
+  var pickedWrap = document.getElementById('picked');
+  var pickedList = document.getElementById('pickedList');
+  var pickedCount = document.getElementById('pickedCount');
+
   var area = 0, volume = 0, calcTracked = false;
   var nf = new Intl.NumberFormat('ru-RU');
+  var picked = [];           // [{ el, qty }]
+  var uidSeq = 0;
 
   var CAP = {
     15: { a: 10.2, v: 24.5, price: 12900 },
@@ -1093,6 +1127,21 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   }
   function areaOf(el){ var d = dimsOf(el); return d[0] * d[1]; }
   function volOf(el){ var d = dimsOf(el); return d[0] * d[1] * d[2]; }
+  function uidOf(el){
+    if(!el.getAttribute('data-uid')){
+      uidSeq += 1;
+      el.setAttribute('data-uid', 'i' + uidSeq);
+    }
+    return el.getAttribute('data-uid');
+  }
+  function entryOf(el){
+    for(var i = 0; i < picked.length; i++){ if(picked[i].el === el) return picked[i]; }
+    return null;
+  }
+  function nameOf(el){
+    var n = el.querySelector('.nm');
+    return n ? n.textContent.trim() : 'Предмет';
+  }
 
   function recalc(){
     var size, cap;
@@ -1110,7 +1159,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     oBarA.style.width = Math.min(100, area / cap.a * 100).toFixed(1) + '%';
     oBarV.style.width = Math.min(100, volume / cap.v * 100).toFixed(1) + '%';
 
-    if(area === 0 && volume === 0){
+    if(picked.length === 0){
       oHint.textContent = 'Отметьте вещи выше, и я покажу, какой контейнер подойдёт.';
     } else if(size === 45){
       oHint.textContent = 'Вещей больше, чем в одном контейнере. Возьмём 30 м² плюс 15 м² рядом: 29 800 ₽ в месяц.';
@@ -1133,33 +1182,86 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     }
   }
 
+  function renderPicked(){
+    var total = 0, html = '';
+    for(var i = 0; i < picked.length; i++){
+      var p = picked[i], uid = uidOf(p.el);
+      total += p.qty;
+      html += '<span class="chip" data-uid="' + uid + '">' +
+        '<span class="chip-nm">' + nameOf(p.el) + '</span>' +
+        '<button class="qbtn" type="button" data-act="minus" aria-label="Меньше: ' + nameOf(p.el) + '">−</button>' +
+        '<span class="chip-q">' + p.qty + '</span>' +
+        '<button class="qbtn" type="button" data-act="plus" aria-label="Больше: ' + nameOf(p.el) + '">+</button>' +
+        '</span>';
+    }
+    if(pickedWrap){
+      pickedWrap.hidden = picked.length === 0;
+      pickedCount.textContent = total;
+      pickedList.innerHTML = html;
+    }
+  }
+
+  function recompute(){
+    area = 0; volume = 0;
+    for(var i = 0; i < picked.length; i++){
+      area += areaOf(picked[i].el) * picked[i].qty;
+      volume += volOf(picked[i].el) * picked[i].qty;
+    }
+    area = Math.round(area * 100) / 100;
+    volume = Math.round(volume * 100) / 100;
+    renderPicked();
+    recalc();
+  }
+
+  function setQty(el, qty){
+    var e = entryOf(el);
+    if(qty <= 0){
+      if(e) picked.splice(picked.indexOf(e), 1);
+      el.setAttribute('aria-pressed', 'false');
+    } else if(!e){
+      picked.push({ el: el, qty: qty });
+      el.setAttribute('aria-pressed', 'true');
+    } else {
+      e.qty = qty;
+    }
+    recompute();
+  }
+
   itemsEl.addEventListener('click', function(e){
     var del = e.target.closest('.del');
     if(del){
       e.stopPropagation();
-      var tile = del.closest('.item');
-      if(tile){
-        if(tile.getAttribute('aria-pressed') === 'true'){
-          area = Math.max(0, area - areaOf(tile));
-          volume = Math.max(0, volume - volOf(tile));
-        }
-        tile.remove();
-        recalc();
+      var tileDel = del.closest('.item');
+      if(tileDel){
+        var en = entryOf(tileDel);
+        if(en) picked.splice(picked.indexOf(en), 1);
+        tileDel.remove();
+        recompute();
       }
       return;
     }
     var b = e.target.closest('.item');
     if(!b) return;
-    var on = b.getAttribute('aria-pressed') === 'true';
-    b.setAttribute('aria-pressed', on ? 'false' : 'true');
-    if(on){ area -= areaOf(b); volume -= volOf(b); }
-    else { area += areaOf(b); volume += volOf(b); }
-    area = Math.max(0, area);
-    volume = Math.max(0, volume);
-    recalc();
+    var on = entryOf(b);
+    setQty(b, on ? 0 : 1);
     if(!calcTracked && window.csg){ calcTracked = true; window.csg.track('calc_use'); }
   });
-  recalc();
+
+  if(pickedList){
+    pickedList.addEventListener('click', function(e){
+      var btn = e.target.closest('.qbtn');
+      if(!btn) return;
+      var chip = btn.closest('.chip');
+      if(!chip) return;
+      var el = itemsEl.querySelector('[data-uid="' + chip.getAttribute('data-uid') + '"]');
+      if(!el) return;
+      var en = entryOf(el);
+      if(!en) return;
+      setQty(el, en.qty + (btn.getAttribute('data-act') === 'plus' ? 1 : -1));
+    });
+  }
+
+  recompute();
 
   /* свой предмет */
   var addToggle = document.getElementById('addToggle');
@@ -1202,9 +1304,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
         '<span class="v">' + fmtDim(l) + '×' + fmtDim(w) + '×' + fmtDim(h) + ' м</span>' +
         '<span class="del" role="button" tabindex="0" aria-label="Удалить предмет">×</span>';
       itemsEl.insertBefore(b, addRow);
-      area += l * w;
-      volume += l * w * h;
-      recalc();
+      setQty(b, 1);
       addForm.reset();
       addForm.classList.remove('open');
       addToggle.focus();
