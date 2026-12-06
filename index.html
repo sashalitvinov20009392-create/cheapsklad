@@ -308,9 +308,28 @@ section[id]{scroll-margin-top:calc(var(--hdr-h) + 10px)}
 .step p{font-size:14.5px;color:var(--text-dim)}
 
 /* карта */
-.map{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);align-items:start}
-.map-frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0C1216;min-height:420px}
-.map-frame iframe{display:block;width:100%;height:100%;min-height:420px;border:0}
+#map .map{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);align-items:stretch}
+.map-text{max-width:56ch}
+.map-text .kicker{margin-bottom:12px;background:transparent;border:0;padding:0;backdrop-filter:none}
+.map-text h2{font-size:clamp(24px,2.6vw,36px);margin-bottom:14px}
+.map-text p{font-size:14.5px;color:var(--text-dim);line-height:1.55;margin-bottom:10px}
+.map-text .addr{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--text-mute);line-height:1.5}
+.map-text .map-h{font-family:"Unbounded",sans-serif;font-weight:700;font-size:16px;color:var(--text);margin:14px 0 10px;letter-spacing:-.01em}
+.map-text .map-office{margin-top:12px;padding:11px 13px;border-radius:11px;background:rgba(240,144,48,.07);
+  border:1px solid rgba(240,144,48,.3);color:#E7D3BC;font-size:13.5px}
+#map .map-frame{min-height:clamp(360px,62vh,560px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0C1216}
+#map .map-frame iframe{display:block;width:100%;height:100%;min-height:0;border:0}
+@media (max-width:1080px){
+  #map .map{grid-template-columns:1fr;gap:12px}
+  #map .map-frame{min-height:270px;height:270px;order:-1}
+  .map-text{max-width:none}
+  .map-text h2{font-size:20px;margin-bottom:6px}
+  .map-text p{font-size:12.5px;line-height:1.45;margin-bottom:7px}
+  .map-text .addr{font-size:10px;line-height:1.45}
+  .map-text .map-h{font-size:13.5px;margin:8px 0 6px}
+  .map-text .map-office{font-size:11.5px;padding:8px 10px;margin-top:8px;line-height:1.4}
+  .map-text .kicker{margin-bottom:6px;font-size:9.5px}
+}
 
 .addr{margin:16px 0 0;font-size:15.5px;color:var(--text-dim);max-width:70ch;line-height:1.6}
 
@@ -558,6 +577,12 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 }
 
 @media (max-width:600px){
+  #map .map-frame{min-height:200px;height:200px}
+  .map-text .addr{display:none}
+  .map-text h2{font-size:18px}
+  .map-text p{font-size:11.5px;line-height:1.4;margin-bottom:6px}
+  .map-text .map-h{font-size:12.5px;margin:6px 0 5px}
+  .map-text .map-office{font-size:11px;padding:7px 9px;margin-top:6px}
   .sec{padding:28px 0}
   #site .feat{padding:12px}
   #site .feat p{font-size:12.5px}
@@ -985,7 +1010,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
     <div class="sec-head rv">
       <span class="kicker">Три шага</span>
       <h2>Как забронировать</h2>
-      <p class="lede">Договор можно подписать на месте, а можно удалённо: пришлём документы на почту, в социальные сети или по ЭДО (электронный документооборот для ИП и юридических лиц). Вы подпишете и оплатите по счёту или ссылке. Останется только получить ключи.</p>
+      <p class="lede">Договор можно подписать в офисе, а можно удалённо: пришлём документы на почту, в социальные сети или по ЭДО (электронный документооборот для ИП и юридических лиц). Вы подпишете и оплатите по счёту или ссылке. Останется только получить ключи.</p>
     </div>
     <div class="steps rv">
       <div class="step rv-i">
@@ -994,7 +1019,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
       </div>
       <div class="step rv-i">
         <h3>Подпишите договор</h3>
-        <p>На месте на площадке или удалённо. Комплект документов для физлица и для ИП или ООО.</p>
+        <p>В офисе или удалённо. Комплект документов для физлица и для ИП или ООО.</p>
       </div>
       <div class="step rv-i">
         <h3>Оплатите и привозите вещи</h3>
@@ -1007,15 +1032,21 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 <!-- КАРТА -->
 <section class="sec" id="map">
   <div class="wrap">
-    <div class="sec-head rv">
-      <span class="kicker">Проезд</span>
-      <h2>Как добраться</h2>
-    </div>
-    <div class="map rv" style="grid-template-columns:1fr">
+    <div class="map rv">
+      <div class="map-text rv-i">
+        <span class="kicker">Проезд и офис</span>
+        <h2>Как добраться</h2>
+        <p class="addr">Ленинградское шоссе, 37-й километр, посёлок городского типа Ржавки, городской округ Солнечногорск, Московская область</p>
+        <p class="map-h">Аренда склада 30 м² рядом с Зеленоградом, Ржавки</p>
+        <p>Складской комплекс в Ржавках, рядом с Зеленоградом, предлагает в аренду помещение площадью 30 м² для хранения личных вещей, мебели, оборудования и товаров.</p>
+        <p>На территории работают охрана и видеонаблюдение. Складские помещения чистые, сухие и защищены от насекомых и грызунов.</p>
+        <p>Арендовать склад могут юридические и физические лица. Предоставляем необходимые закрывающие документы. По предварительному согласованию можно организовать доставку, упаковку и погрузку-разгрузку вещей или товаров.</p>
+        <p>Цена аренды склада зависит от площади помещения и срока аренды. Условия и окончательная стоимость согласовываются при оформлении договора.</p>
+        <p class="map-office">Договор подписываем в офисе, а не на площадке. Офис работает по будням с 10 до 19, адрес и удобное время согласуем по телефону.</p>
+      </div>
       <div class="map-frame rv-i">
         <iframe src="https://yandex.ru/map-widget/v1/?text=%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C%2037-%D0%B9%20%D0%BA%D0%B8%D0%BB%D0%BE%D0%BC%D0%B5%D1%82%D1%80%2C%20%D0%BF%D0%BE%D1%81%D1%91%D0%BB%D0%BE%D0%BA%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D1%82%D0%B8%D0%BF%D0%B0%20%D0%A0%D0%B6%D0%B0%D0%B2%D0%BA%D0%B8%2C%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BE%D0%BA%D1%80%D1%83%D0%B3%20%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C&z=15" title="Площадка на карте: Ленинградское шоссе, 37-й километр, Ржавки" loading="lazy" allowfullscreen></iframe>
       </div>
-      <p class="addr rv-i">Ленинградское шоссе, 37-й километр, посёлок городского типа Ржавки, городской округ Солнечногорск, Московская область</p>
     </div>
   </div>
 </section>
@@ -1082,7 +1113,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
         </a>
         <div class="side-note">
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg> Покажем контейнер до оплаты</div>
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg> Договор на месте или удалённо</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg> Договор в офисе или удалённо</div>
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg> Документы для ИП и ООО</div>
         </div>
         <div class="msgr-row">
