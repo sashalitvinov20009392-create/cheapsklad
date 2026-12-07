@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -90,6 +90,20 @@ p{margin:0}
 .hdr-right{display:flex;align-items:center;gap:14px;flex:none}
 .hdr-tel{font-family:"JetBrains Mono",monospace;font-size:14px;white-space:nowrap}
 .hdr-tel:hover{color:var(--accent)}
+.hdr-rate{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:100px;text-decoration:none;
+  border:1px solid var(--line);background:rgba(233,238,242,.04);white-space:nowrap;
+  transition:border-color .25s var(--ease),background .25s var(--ease)}
+.hdr-rate:hover{border-color:rgba(240,144,48,.45);background:rgba(240,144,48,.07)}
+.hdr-rate .hr-stars{font-size:12px;letter-spacing:1.5px;background:linear-gradient(90deg,var(--accent) 0 88%,#39454F 88% 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hdr-rate .hr-star{display:none;font-size:12px;color:var(--accent)}
+.hdr-rate b{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500;color:var(--text)}
+.hdr-rate i{font-style:normal;font-size:11.5px;color:var(--text-mute);font-family:"JetBrains Mono",monospace}
+@media (max-width:1200px){.hdr-rate i{display:none}}
+@media (max-width:1100px){.hdr-rate{display:none}}
+@media (max-width:720px){.hdr-rate{padding:6px 9px;gap:5px}.hdr-rate .hr-stars{display:none}.hdr-rate .hr-star{display:inline}}
+.mnav-rate{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent) !important;
+  display:flex;align-items:center;gap:8px;padding:10px 0;border:0 !important}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:#12181D;
   font-weight:600;font-size:15px;line-height:1;padding:15px 22px;border:0;border-radius:12px;cursor:pointer;
   transition:background .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease);
@@ -156,6 +170,8 @@ p{margin:0}
 .hero h1 .line{display:block}
 .hero .sub{margin-top:14px;font-size:clamp(14.5px,1.35vw,17px);color:#DCE3E8;max-width:52ch;text-shadow:var(--tshadow)}
 .pills{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.dep-note{margin:clamp(16px,2vw,22px) 0 0;font-size:14px;line-height:1.5;color:var(--text-dim)}
+.dep-note b{color:var(--text)}
 .pills span{font-family:"JetBrains Mono",monospace;font-size:18px;color:#E9EEF2;border:1px solid rgba(233,238,242,.24);
   border-radius:100px;padding:13px 22px;background:rgba(8,12,16,.55);backdrop-filter:blur(6px)}
 .pills span b{color:var(--accent);font-weight:500}
@@ -243,10 +259,10 @@ section[id]{scroll-margin-top:calc(var(--hdr-h) + 10px)}
 .item .nm{font-size:12.5px;line-height:1.15;color:var(--text-dim);transition:color .2s var(--ease)}
 .item .v{font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--text-mute);letter-spacing:.02em}
 .item:hover{border-color:#3F4E5A;background:var(--panel-2);transform:translateY(-1px)}
-.item[aria-pressed="true"]{background:var(--accent-muted);border-color:rgba(240,144,48,.62);box-shadow:inset 0 0 0 1px rgba(240,144,48,.35)}
-.item[aria-pressed="true"] svg{stroke:var(--accent)}
-.item[aria-pressed="true"] .nm{color:#FBD9B4}
-.item[aria-pressed="true"] .v{color:var(--accent)}
+.item[aria-checked="true"]{background:var(--accent-muted);border-color:rgba(240,144,48,.62);box-shadow:inset 0 0 0 1px rgba(240,144,48,.35)}
+.item[aria-checked="true"] svg{stroke:var(--accent)}
+.item[aria-checked="true"] .nm{color:#FBD9B4}
+.item[aria-checked="true"] .v{color:var(--accent)}
 .item .del{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#2A353E;border:1px solid var(--line);
   color:var(--text-dim);font-size:12px;line-height:1;display:none;place-items:center;cursor:pointer}
 .item.custom{position:relative}
@@ -375,7 +391,7 @@ section[id]{scroll-margin-top:calc(var(--hdr-h) + 10px)}
 .form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,2.6vw,32px)}
 .field-lab{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;
   text-transform:uppercase;color:var(--text-mute);margin-bottom:8px}
-select,.form input[type=tel],.form input[type=text]{width:100%;background:#111A20;border:1px solid var(--line);border-radius:12px;
+select,.form input[type=tel],.form input[type=text],.form input[type=email]{width:100%;background:#111A20;border:1px solid var(--line);border-radius:12px;
   color:var(--text);font:inherit;font-size:15px;padding:14px 16px;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
 select{appearance:none;-webkit-appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239AA7B2' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -746,6 +762,39 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .cb-ok{margin:0;font-size:13px;color:var(--accent);flex:1 1 100%;line-height:1.45}
 .cb-note{margin:0;font-size:12px;color:var(--text-mute);flex:1 1 100%}
 .cb-note a{color:var(--text-dim);text-decoration:underline;text-underline-offset:2px}
+.cb.cb-solo{flex-direction:column;align-items:stretch;gap:14px}
+.cb.cb-solo .cb-text{flex:none}
+.cb.cb-solo .cb-form{flex:none}
+.cb.cb-solo .cb-form .btn{width:100%}
+
+
+/* cookie */
+.cookie{position:fixed;left:18px;bottom:18px;z-index:88;max-width:420px;display:flex;gap:12px;align-items:center;
+  background:rgba(23,31,38,.97);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  box-shadow:0 12px 40px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+.cookie[hidden]{display:none}
+.cookie p{margin:0;font-size:12.5px;line-height:1.45;color:var(--text-dim)}
+.cookie a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.cookie .btn{flex:0 0 auto;padding:10px 16px;font-size:13px}
+
+/* модальное окно брони */
+body.modal-open{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal[hidden]{display:none}
+.modal-ovl{position:absolute;inset:0;background:rgba(6,9,12,.78);backdrop-filter:blur(6px)}
+.modal-box{position:relative;z-index:1;width:min(480px,100%);max-height:calc(100vh - 36px);overflow:auto;
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,30px);
+  box-shadow:0 30px 80px rgba(0,0,0,.6);animation:modalIn .22s var(--ease-out)}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal-box h2{font-size:clamp(20px,2.2vw,26px);margin-bottom:8px}
+.modal-sub{margin:0 0 18px;font-size:13.5px;line-height:1.5;color:var(--text-dim)}
+.modal-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(233,238,242,.05);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+.modal-x:hover{border-color:var(--accent);color:var(--accent)}
+.modal .form{background:transparent;border:0;padding:0}
+.modal .note2{margin-top:12px}
+.modal-ok{margin:12px 0 0;font-size:13px;color:var(--accent);line-height:1.45}
+@media (max-width:520px){.modal{padding:10px;align-items:flex-end}.modal-box{max-height:92vh;border-radius:18px 18px 0 0}}
 
 @media (max-width:720px){
   .qbar{display:grid;grid-template-columns:1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:86;gap:8px;
@@ -765,6 +814,10 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .pills span{display:inline-flex;align-items:center;justify-content:center;width:min(100%,290px);text-align:center}
   .hero .cta{flex-direction:column;align-items:center;gap:10px}
   .hero .cta .btn{width:min(100%,290px)}
+  .cookie{left:0;right:0;bottom:0;max-width:none;border-radius:14px 14px 0 0;
+    padding:12px 14px calc(12px + env(safe-area-inset-bottom));gap:10px}
+  .cookie p{font-size:12px}
+  body.ck-open .qbar{display:none}
 }
 /* компактный обратный звонок */
 .cb-mini{margin-top:18px;padding:14px 16px;border-radius:14px;gap:12px;background:var(--panel);border:1px solid var(--line)}
@@ -848,15 +901,15 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       "paymentAccepted": "Наличные, банковская карта, безналичный расчёт",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Ленинградское шоссе, 37-й километр",
+        "streetAddress": "Ленинградское шоссе, 37-й километр, стр. 1",
         "addressLocality": "Ржавки",
         "addressRegion": "Московская область",
         "addressCountry": "RU"
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 56.001922,
-        "longitude": 37.24226
+        "latitude": 56.001449,
+        "longitude": 37.242292
       },
       "openingHoursSpecification": [
         {
@@ -1084,7 +1137,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           "name": "Нужен депозит?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Да, при заселении вносится первый месяц и депозит. Точные условия и размер, а также порядок возврата называем до подписания договора, всё прописано в договоре и оферте."
+            "text": "Да, при заселении вносится первый месяц и депозит от 10 000 ₽. Порядок возврата прописан в договоре и оферте."
           }
         },
         {
@@ -1140,6 +1193,12 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="hdr-right">
+      <a class="hdr-rate" href="#reviews" aria-label="Отзывы клиентов: 4,4 из 5, 35 оценок на Яндекс Картах">
+        <span class="hr-stars" aria-hidden="true">★★★★★</span>
+        <span class="hr-star" aria-hidden="true">★</span>
+        <b>4,4</b>
+        <i>35 отзывов</i>
+      </a>
       <a class="hdr-tel" href="tel:+74957553015">+7 495 755-30-15</a>
       <a class="btn btn-sm" href="#order">Забронировать</a>
       <button class="burger" type="button" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span></button>
@@ -1148,13 +1207,14 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 </header>
 
 <div class="mnav" id="mnav">
-  <a href="#who">Кому подходит</a>
+  <a href="#who">Кому</a>
   <a href="#tariffs">Цены</a>
   <a href="#picker">Калькулятор</a>
   <a href="#photos">Фото</a>
   <a href="#map">Проезд</a>
   <a href="#how">Бронь</a>
   <a href="#faq">Вопросы</a>
+  <a class="mnav-rate" href="#reviews"><span aria-hidden="true">★★★★★</span> 4,4 · 35 отзывов</a>
   <a href="https://wa.me/74957553015" target="_blank" rel="noopener" data-goal="messenger_click">WhatsApp</a>
   <a href="https://t.me/+79037553015" target="_blank" rel="noopener" data-goal="messenger_click">Telegram</a>
   <a class="mnav-tel" href="tel:+74957553015">+7 495 755-30-15</a>
@@ -1232,6 +1292,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       </div>
     </div>
 
+    <p class="dep-note rv">Депозит — от 10 000 ₽. Доставка — от 10 000 ₽, упаковка и грузчики — по согласованию.</p>
+
     
 
 
@@ -1295,82 +1357,82 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <div class="picker-body">
       <div class="rv">
         <div class="items" id="items" role="group" aria-label="Что будете хранить">
-          <button class="item" type="button" aria-pressed="false" data-l="1.9" data-w="0.9" data-h="0.9">
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="1.9" data-w="0.9" data-h="0.9">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="2"/><path d="M6 16v3M18 16v3"/><path d="M5 9V6h14v3"/></svg>
             <span class="nm">Диван</span><span class="v">1,9×0,9×0,9 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="0.9" data-w="0.9" data-h="1">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="0.9" data-w="0.9" data-h="1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="8" rx="2"/><path d="M6 12v4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/><path d="M8 21v-3M16 21v-3"/></svg>
             <span class="nm">Кресло</span><span class="v">0,9×0,9×1 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="1.8" data-w="0.6" data-h="2.2">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="1.8" data-w="0.6" data-h="2.2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 3v18"/><path d="M10 11v3M14 11v3"/></svg>
             <span class="nm">Шкаф</span><span class="v">1,8×0,6×2,2 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="1" data-w="0.5" data-h="0.9">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="1" data-w="0.5" data-h="0.9">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 10h16M4 14.5h16"/><path d="M10 7.5h4M10 12h4M10 16.5h4"/></svg>
             <span class="nm">Комод</span><span class="v">1×0,5×0,9 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="2" data-w="1.6" data-h="0.6">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="2" data-w="1.6" data-h="0.6">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="5" rx="1.5"/><path d="M3 11V7h6v4"/><path d="M20 16v3M4 16v3"/></svg>
             <span class="nm">Кровать</span><span class="v">2×1,6×0,6 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="2" data-w="0.25" data-h="1.6">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="2" data-w="0.25" data-h="1.6">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h6"/></svg>
             <span class="nm">Матрас</span><span class="v">2×0,25×1,6 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="0.6" data-w="0.6" data-h="0.85">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="0.6" data-w="0.6" data-h="0.85">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13.5" r="4.2"/><path d="M8 6.5h2"/></svg>
             <span class="nm">Стиральная</span><span class="v">0,6×0,6×0,85 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="0.6" data-w="0.65" data-h="1.8">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="0.6" data-w="0.65" data-h="1.8">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M7 10h10"/><path d="M9 6v2M9 13v2"/></svg>
             <span class="nm">Холодильник</span><span class="v">0,6×0,65×1,8 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="1.2" data-w="0.8" data-h="1.5">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="1.2" data-w="0.8" data-h="1.5">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-4 8 4-8 4-8-4Z"/><path d="M4 9v7l8 4 8-4V9"/><path d="M12 13v7"/></svg>
             <span class="nm">Коробки, 10 шт</span><span class="v">1,2×0,8×1,5 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="0.65" data-w="0.65" data-h="0.7">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="0.65" data-w="0.65" data-h="0.7">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2"/></svg>
             <span class="nm">Шины, 4 шт</span><span class="v">0,65×0,65×0,7 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="1.8" data-w="0.6" data-h="1.1">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="1.8" data-w="0.6" data-h="1.1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3.4"/><circle cx="18" cy="17" r="3.4"/><path d="M6 17l4-7h5l3 7"/><path d="M9.5 10h5"/></svg>
             <span class="nm">Велосипед</span><span class="v">1,8×0,6×1,1 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="2.1" data-w="0.8" data-h="1.2">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="2.1" data-w="0.8" data-h="1.2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="2.9"/><circle cx="18" cy="17" r="2.9"/><path d="M8.4 17h6.6l1.6-4.5h-4l-2.4-3"/><path d="M13.5 12.5h4.5"/></svg>
             <span class="nm">Мотоцикл</span><span class="v">2,1×0,8×1,2 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="1.2" data-w="0.8" data-h="1.5">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="1.2" data-w="0.8" data-h="1.5">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="3" rx=".8"/><rect x="3" y="14" width="18" height="3" rx=".8"/><path d="M7 10v4M12 10v4M17 10v4"/></svg>
             <span class="nm">Паллета</span><span class="v">1,2×0,8×1,5 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="1.2" data-w="0.8" data-h="1.2">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="1.2" data-w="0.8" data-h="1.2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M9 9V6h6v3"/><path d="M3 13h18"/></svg>
             <span class="nm">Инструмент</span><span class="v">1,2×0,8×1,2 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="1.2" data-w="0.8" data-h="1.2">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="1.2" data-w="0.8" data-h="1.2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="8" height="5" rx="1"/><rect x="13" y="6" width="8" height="5" rx="1"/><rect x="3" y="13" width="8" height="5" rx="1"/><rect x="13" y="13" width="8" height="5" rx="1"/></svg>
             <span class="nm">Стройматериалы</span><span class="v">1,2×0,8×1,2 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="1" data-w="0.45" data-h="2">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="1" data-w="0.45" data-h="2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M20 3v18"/><path d="M4 9h16M4 15h16"/></svg>
             <span class="nm">Стеллаж</span><span class="v">1×0,45×2 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="1.7" data-w="0.3" data-h="0.3">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="1.7" data-w="0.3" data-h="0.3">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l9 17M11 3l7 13"/><path d="M3 6h5M17 20h4"/></svg>
             <span class="nm">Лыжи, санки</span><span class="v">1,7×0,3×0,3 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="0.9" data-w="0.6" data-h="1">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="0.9" data-w="0.6" data-h="1">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2.5 8H17"/><circle cx="9" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M11 7a4.5 4.5 0 0 1 4.5 4.5"/></svg>
             <span class="nm">Коляска</span><span class="v">0,9×0,6×1 м</span>
-          </button>
-          <button class="item" type="button" aria-pressed="false" data-l="1.5" data-w="0.6" data-h="1.2">
+          </div>
+          <div class="item" role="checkbox" aria-checked="false" tabindex="0" data-l="1.5" data-w="0.6" data-h="1.2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M3 12h18"/><path d="M7 12v5M10.5 12v5M14 12v5M17.5 12v5"/></svg>
             <span class="nm">Пианино</span><span class="v">1,5×0,6×1,2 м</span>
-          </button>
+          </div>
           <div class="add-row" style="grid-column:1/-1">
             <button class="add-toggle" type="button" id="addToggle">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -1495,7 +1557,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <div class="feat rv-i">
         <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="13" width="13" height="10" rx="1.5"/><path d="M9 13V9h7v4"/><path d="M19 18h7M23 15l3 3-3 3"/></svg>
         <h3>Поможем с переездом</h3>
-        <p>Доставка, упаковка и погрузка по согласованию. Скажите, откуда везти.</p>
+        <p>Доставка от 10 000 ₽, упаковка и погрузка по согласованию. Скажите, откуда везти.</p>
       </div>
     </div>
   </div>
@@ -1602,7 +1664,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <b>4,4<span>/5</span></b>
         <span class="rev-stars" aria-hidden="true">★★★★★</span>
       </div>
-      <p>35 оценок и 25 отзывов на Яндекс Картах.<br><i>Карточка «ЧипСклад»</i></p>
+      <p>35 оценок и 25 отзывов на Яндекс Картах.<br><i>Карточка «ЧипСклад» на Борисовской, Москва</i></p>
       <a class="btn ghost" href="https://yandex.ru/maps/org/chipsklad/34440815685/reviews/" target="_blank" rel="noopener nofollow">Все отзывы <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -1687,16 +1749,17 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <div class="map-text rv-i">
         <span class="kicker">Проезд и офис</span>
         <h2>Как добраться</h2>
-        <p class="addr">Ленинградское шоссе, 37-й километр, посёлок городского типа Ржавки, городской округ Солнечногорск, Московская область</p>
+        <p class="addr">Ленинградское шоссе, 37-й километр, стр. 1, посёлок городского типа Ржавки, городской округ Солнечногорск, Московская область</p>
         <p class="map-h">Аренда склада 30 м² рядом с Зеленоградом, Ржавки</p>
         <p>Складской комплекс в Ржавках, рядом с Зеленоградом, предлагает в аренду помещение площадью 30 м² для хранения личных вещей, мебели, оборудования и товаров.</p>
         <p>На территории работают охрана и видеонаблюдение. Складские помещения чистые, сухие и защищены от насекомых и грызунов.</p>
         <p>Арендовать склад могут юридические и физические лица. Предоставляем необходимые закрывающие документы. По предварительному согласованию можно организовать доставку, упаковку и погрузку-разгрузку вещей или товаров.</p>
         <p>Цена аренды склада зависит от площади помещения и срока аренды. Условия и окончательная стоимость согласовываются при оформлении договора.</p>
-        <p class="map-office">Договор подписываем в офисе, а не на площадке. Офис работает по будням с 10 до 19, адрес и удобное время согласуем по телефону.</p>
+        <p class="map-office">Офис: 119048, Москва, ул. Усачёва, 19а, корп. 3, офис 135. Договор подписываем в офисе или удалённо, работаем по будням с 10 до 19 — время согласуем по телефону.</p>
+        <a class="btn ghost" style="margin-top:14px" href="https://yandex.ru/maps/?rtext=~56.001449%2C37.242292&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут</a>
       </div>
       <div class="map-frame rv-i">
-        <iframe src="https://yandex.ru/map-widget/v1/?ll=37.242260%2C56.001922&z=16&pt=37.242260%2C56.001922%2Cpm2rdm&l=map" title="Площадка на карте: Ленинградское шоссе, 37-й километр, Ржавки" loading="lazy" allowfullscreen></iframe>
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=37.242292%2C56.001449&z=17&pt=37.242292%2C56.001449%2Cpm2rdm&l=map" title="Площадка на карте: Ленинградское шоссе, 37-й километр, строение 1, Ржавки" loading="lazy" allowfullscreen></iframe>
       </div>
     </div>
   </div>
@@ -1732,7 +1795,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       </details>
       <details>
         <summary>Нужен депозит?</summary>
-        <p>Да, при заселении вносится первый месяц и депозит. Точные условия и размер, а также порядок возврата называем до подписания договора, всё прописано в договоре и оферте.</p>
+        <p>Да, при заселении вносится первый месяц и депозит от 10 000 ₽. Порядок возврата прописан в договоре и оферте.</p>
       </details>
       <details>
         <summary>Можно посмотреть контейнер до оплаты?</summary>
@@ -1767,7 +1830,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg> Договор в офисе или удалённо</div>
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg> Документы для ИП и ООО</div>
         </div>
-        <div class="msgr-row">
+        <a class="btn" href="#order" style="margin-top:20px">Забронировать контейнер</a>
+        <div class="msgr-row" style="margin-top:16px">
           <a href="https://wa.me/74957553015" target="_blank" rel="noopener" data-goal="messenger_click">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
             WhatsApp
@@ -1777,49 +1841,24 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
             Telegram
           </a>
         </div>
-        <div class="cb cb-mini rv">
+      </div>
+
+      <div class="cb cb-solo rv">
         <div class="cb-text">
-        <b>Перезвоним и подскажем размер</b>
-        <span>Оставьте номер — менеджер позвонит в рабочее время, с 10 до 19.</span>
+          <b>Проще по телефону?</b>
+          <span>Оставьте номер — менеджер перезвонит в рабочее время с 10 до 19 и подберёт размер.</span>
         </div>
         <form class="cb-form" novalidate>
-        <label class="sr" for="cb-phone-1">Телефон</label>
-        <input id="cb-phone-1" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
-        <label class="sr cb-name" for="cb-name-1">Имя</label>
-        <input class="cb-name" id="cb-name-1" type="text" autocomplete="name" placeholder="Имя, необязательно">
-        <button class="btn" type="submit">Перезвоните мне</button>
+          <label class="sr" for="cb-phone-1">Телефон</label>
+          <input id="cb-phone-1" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+          <label class="sr cb-name" for="cb-name-1">Имя</label>
+          <input class="cb-name" id="cb-name-1" type="text" autocomplete="name" placeholder="Имя, необязательно">
+          <button class="btn" type="submit">Перезвоните мне</button>
         </form>
         <p class="cb-ok" role="status" hidden>Открыли WhatsApp — отправьте сообщение, и мы перезвоним. Если не открылось: <a href="tel:+74957553015">+7 495 755-30-15</a>.</p>
         <p class="cb-note">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">обработкой персональных данных</a>.</p>
-        </div>
       </div>
-
-      <form class="form rv" id="orderForm" novalidate>
-        <div class="full">
-          <label class="field-lab" for="f-size">Контейнер</label>
-          <select id="f-size">
-            <option value="15">15 м², 12 900 ₽ в месяц</option>
-            <option value="30">30 м², 16 900 ₽ в месяц</option>
-            <option value="">Не знаю, подскажите</option>
-          </select>
-        </div>
-        <div class="full">
-          <label class="field-lab" for="f-phone">Телефон</label>
-          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
-        </div>
-        <div class="full">
-          <label class="field-lab" for="f-what">Что храните</label>
-          <input id="f-what" type="text" placeholder="Например, мебель на время ремонта" maxlength="120">
-        </div>
-        <button class="btn" type="submit">Забронировать контейнер</button>
-        <p class="note2" id="formNote">Откроется WhatsApp с готовым сообщением — останется нажать «Отправить». Ответим в рабочее время.</p>
-        <div class="ok" id="formOk" role="status">Открыли WhatsApp — отправьте сообщение, и мы перезвоним.</div>
-        <div class="no" id="formNo" role="alert">С этого устройства заявка не уйдёт: слишком много переходов по рекламе за короткое время. Позвоните по телефону, менеджер подберёт контейнер.</div>
-        <p class="fine">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">обработкой персональных данных</a>.</p>
-      </form>
     </div>
-
-
   </div>
 </section>
 </main>
@@ -1837,16 +1876,15 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           <span class="brand-t">ЧИП<b>СКЛАД</b></span>
         </a>
         <p>Аренда складских контейнеров под хранение вещей и товара.</p>
-        <p style="margin-top:10px">Московская область, Зеленоград,<br>Ленинградское шоссе, 37-й километр</p>
+        <p style="margin-top:10px">Московская область, Зеленоград,<br>Ленинградское шоссе, 37-й километр, стр. 1</p>
       </div>
       <div>
         <h3>Связаться</h3>
         <p><a href="tel:+74957553015">+7 495 755-30-15</a><br>
-        <a href="tel:+79856107511">+7 985 610-75-11</a>,
         <a href="https://wa.me/74957553015" target="_blank" rel="noopener" data-goal="messenger_click">WhatsApp</a>,
         <a href="https://t.me/+79037553015" target="_blank" rel="noopener" data-goal="messenger_click">Telegram</a><br>
         <a href="mailto:info@cheapsklad.ru">info@cheapsklad.ru</a></p>
-        <p style="margin-top:10px">Офис: пн-пт, 10:00-19:00.<br>Доступ к контейнерам круглосуточно после договора.</p>
+        <p style="margin-top:10px">Офис: Москва, ул. Усачёва, 19а, корп. 3, оф. 135.<br>Пн-пт, 10:00-19:00. Доступ к контейнерам круглосуточно после договора.</p>
       </div>
       <div>
         <h3>Разделы</h3>
@@ -1871,7 +1909,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <div class="foot-links">
           <a href="oferta.html">Оферта</a>
           <a href="privacy.html">Персональные данные</a>
-          <a href="#faq">Вопросы и ответы</a>
+          <a href="#faq">Вопросы</a>
         </div>
         <p style="margin-top:14px;font-size:12.5px;color:var(--text-mute)">Сайт использует cookie и Яндекс Метрику.</p>
         <p style="margin-top:10px;font-size:13px">ИП Виноградов Дмитрий Александрович<br>ИНН 772875757429<br>ОГРНИП 320774600432813</p>
@@ -1899,6 +1937,46 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   <a href="https://t.me/+79037553015" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram" data-goal="messenger_click">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
   </a>
+</div>
+
+<div class="cookie" id="cookie" role="region" aria-label="Уведомление о cookie" hidden>
+  <p>Сайт использует cookie и Яндекс Метрику. Нажимая «Принять», вы соглашаетесь с <a href="privacy.html">политикой обработки данных</a>.</p>
+  <button class="btn" type="button" id="cookieOk">Принять</button>
+</div>
+
+<div class="modal" id="bookModal" hidden>
+  <div class="modal-ovl" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+    <button class="modal-x" type="button" data-close aria-label="Закрыть форму">×</button>
+    <h2 id="bookTitle">Забронировать контейнер</h2>
+    <p class="modal-sub">Подтвердим наличие, пришлём договор и посчитаем итог. Ответим в рабочее время.</p>
+    <form class="form" id="bookForm" novalidate>
+      <div class="full">
+        <label class="field-lab" for="b-size">Контейнер</label>
+        <select id="b-size">
+          <option value="15">15 м², 12 900 ₽ в месяц</option>
+          <option value="30">30 м², 16 900 ₽ в месяц</option>
+          <option value="">Не знаю, подскажите</option>
+        </select>
+      </div>
+      <div class="full">
+        <label class="field-lab" for="b-phone">Телефон</label>
+        <input id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+      </div>
+      <div class="full">
+        <label class="field-lab" for="b-email">E-mail</label>
+        <input id="b-email" name="email" type="email" autocomplete="email" placeholder="name@example.ru — необязательно" maxlength="80">
+      </div>
+      <div class="full">
+        <label class="field-lab" for="b-what">Что храните</label>
+        <input id="b-what" type="text" placeholder="Например, мебель на время ремонта" maxlength="120">
+      </div>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="note2">Откроется WhatsApp с готовым сообщением — останется нажать «Отправить».</p>
+      <p class="modal-ok" id="bookOk" role="status" hidden>Открыли WhatsApp — отправьте сообщение, и мы перезвоним.</p>
+      <p class="fine">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">обработкой персональных данных</a>.</p>
+    </form>
+  </div>
 </div>
 
 <script src="assets/click-guard.js"></script>
@@ -2355,8 +2433,21 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''))) return true;
       return false;
     })();
+    /* программный WebGL (SwiftShader и подобные) тоже считаем слабым: 3D на нём тормозит */
+    var heroSoftwareGL = (function(){
+      try {
+        var c = document.createElement('canvas');
+        var g = c.getContext('webgl') || c.getContext('experimental-webgl');
+        if (!g) return true;
+        var ext = g.getExtension('WEBGL_debug_renderer_info');
+        var name = ext ? String(g.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+        var lose = g.getExtension('WEBGL_lose_context');
+        if (lose) { lose.loseContext(); }
+        return /swiftshader|llvmpipe|softwarerasterizer|basic render|mesa offscreen/i.test(name);
+      } catch (e) { return false; }
+    })();
     var beginHero = function(){
-      if(!heroWeak && window.HeroGate && window.HeroGate.start()){
+      if(!heroWeak && !heroSoftwareGL && window.HeroGate && window.HeroGate.start()){
       /* герой на WebGL: пластина, створки на петлях, наезд камеры */
     } else if(reduceMQ.matches){
       hero.classList.add('play');
@@ -2413,7 +2504,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   var oBarA = document.getElementById('oBarA');
   var oBarV = document.getElementById('oBarV');
   var oHint = document.getElementById('oHint');
-  var fSize = document.getElementById('f-size');
   var pickedWrap = document.getElementById('picked');
   var pickedList = document.getElementById('pickedList');
   var pickedCount = document.getElementById('pickedCount');
@@ -2486,12 +2576,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           : 'Подойдёт ' + size + ' м². Упирается в объём: ' + fmt(volume) + ' из ' + fmt(cap.v) + ' м³.';
       }
     }
-
-    if(fSize){
-      if(size === 15) fSize.value = '15';
-      else if(size === 30) fSize.value = '30';
-      else fSize.value = '';
-    }
   }
 
   function renderPicked(){
@@ -2529,16 +2613,23 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     var e = entryOf(el);
     if(qty <= 0){
       if(e) picked.splice(picked.indexOf(e), 1);
-      el.setAttribute('aria-pressed', 'false');
+      el.setAttribute('aria-checked', 'false');
     } else if(!e){
       picked.push({ el: el, qty: qty });
-      el.setAttribute('aria-pressed', 'true');
+      el.setAttribute('aria-checked', 'true');
     } else {
       e.qty = qty;
     }
     recompute();
   }
 
+  itemsEl.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var tile = e.target.closest('.item');
+    if(!tile) return;
+    e.preventDefault();
+    tile.click();
+  });
   itemsEl.addEventListener('click', function(e){
     var del = e.target.closest('.del');
     if(del){
@@ -2604,10 +2695,11 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       var w = parseFloat(addW.value);
       var h = parseFloat(addH.value);
       if(!(l > 0) || !(w > 0) || !(h > 0)){ return; }
-      var b = document.createElement('button');
+      var b = document.createElement('div');
       b.className = 'item custom';
-      b.type = 'button';
-      b.setAttribute('aria-pressed', 'true');
+      b.setAttribute('role', 'checkbox');
+      b.setAttribute('tabindex', '0');
+      b.setAttribute('aria-checked', 'true');
       b.setAttribute('data-l', String(l));
       b.setAttribute('data-w', String(w));
       b.setAttribute('data-h', String(h));
@@ -2621,45 +2713,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       addForm.classList.remove('open');
       addToggle.focus();
       if(!calcTracked && window.csg){ calcTracked = true; window.csg.track('calc_use'); }
-    });
-  }
-
-  /* ---------- заявка ---------- */
-  var orderForm = document.getElementById('orderForm');
-  if(orderForm){
-    orderForm.addEventListener('submit', function(e){
-      e.preventDefault();
-      var phone = document.getElementById('f-phone');
-      var digits = (phone.value || '').replace(/\D/g, '');
-      if(digits.length < 10){
-        phone.style.borderColor = '#E05A4A';
-        phone.focus();
-        return;
-      }
-      phone.style.borderColor = '';
-      if(window.csg && !window.csg.canConvert()){
-        orderForm.classList.add('refused');
-        return;
-      }
-      orderForm.classList.remove('refused');
-      var sizeSel = document.getElementById('f-size');
-      var sizeText = sizeSel.options[sizeSel.selectedIndex].text;
-      var body = [
-        'Заявка с сайта Чипсклад',
-        'Контейнер: ' + sizeText,
-        'Телефон: ' + phone.value,
-        'Что хранит: ' + (document.getElementById('f-what').value || 'не указано')
-      ].join('\n');
-      var href = 'https://wa.me/74957553015?text=' + encodeURIComponent(body);
-      orderForm.classList.add('sent');
-      if(window.csg){ window.csg.track('order_send'); }
-      var a = document.createElement('a');
-      a.href = href;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
     });
   }
 
@@ -2767,6 +2820,117 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     });
   });
 })();
+
+/* баннер cookie: показываем один раз, выбор храним локально */
+(function () {
+  var box = document.getElementById('cookie');
+  if (!box) { return; }
+  var accepted = false;
+  try { accepted = localStorage.getItem('ck_ok') === '1'; } catch (e) {}
+  if (accepted) { return; }
+  box.hidden = false;
+  document.body.classList.add('ck-open');
+  var btn = document.getElementById('cookieOk');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      try { localStorage.setItem('ck_ok', '1'); } catch (e) {}
+      box.hidden = true;
+      document.body.classList.remove('ck-open');
+    });
+  }
+})();
+
+/* рейтинг: один источник правды — блок отзывов, шапка подтягивает значения */
+(function () {
+  var score = document.querySelector('.rev-rate-score b');
+  var chip = document.querySelector('.hdr-rate');
+  if (!score || !chip) { return; }
+  var val = score.textContent.replace('/5', '').trim();
+  var chipB = chip.querySelector('b');
+  if (chipB && val) { chipB.textContent = val; }
+  var text = (document.querySelector('.rev-rate p') || {}).textContent || '';
+  var m = text.match(/(\d+)\s*оцен/);
+  var chipI = chip.querySelector('i');
+  if (chipI && m) { chipI.textContent = m[1] + ' отзывов'; }
+})();
+
+/* бронь: кнопки открывают модальное окно вместо перехода к форме внизу */
+(function () {
+  var modal = document.getElementById('bookModal');
+  if (!modal) { return; }
+  var form = document.getElementById('bookForm');
+  var sizeSel = document.getElementById('b-size');
+  var phone = document.getElementById('b-phone');
+  var ok = document.getElementById('bookOk');
+  var lastFocus = null;
+
+  function open(size) {
+    lastFocus = document.activeElement;
+    if (size) { sizeSel.value = size; }
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    setTimeout(function () { phone.focus(); }, 80);
+  }
+  function close() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    ok.hidden = true;
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+  }
+
+  document.addEventListener('click', function (e) {
+    var opener = e.target.closest('a[href="#order"]');
+    if (opener) {
+      e.preventDefault();
+      open(opener.getAttribute('data-size') || '');
+      return;
+    }
+    if (e.target.closest('[data-close]')) { close(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) { close(); }
+    if (e.key !== 'Tab' || modal.hidden) { return; }
+    var nodes = modal.querySelectorAll('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    var list = Array.prototype.filter.call(nodes, function (el) {
+      return !el.disabled && el.offsetParent !== null;
+    });
+    if (!list.length) { return; }
+    var first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var digits = (phone.value || '').replace(/\D/g, '');
+    if (digits.length < 10) {
+      phone.style.borderColor = '#E05A4A';
+      phone.focus();
+      return;
+    }
+    phone.style.borderColor = '';
+    var text = [
+      'Заявка с сайта Чипсклад',
+      'Контейнер: ' + sizeSel.options[sizeSel.selectedIndex].text,
+      'Телефон: ' + phone.value,
+      'E-mail: ' + (document.getElementById('b-email').value || 'не указан'),
+      'Что хранит: ' + (document.getElementById('b-what').value || 'не указано')
+    ].join('\n');
+    var url = 'https://wa.me/74957553015?text=' + encodeURIComponent(text);
+    var a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    ok.hidden = false;
+    if (window.csg) { window.csg.track('order_send'); }
+    setTimeout(close, 1800);
+  });
+})();
 </script>
+<script src="assets/cookie.js" defer></script>
 </body>
 </html>
