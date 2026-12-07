@@ -143,14 +143,16 @@ p{margin:0}
 .kicker::before{content:"";width:18px;height:1px;background:var(--accent);flex:none}
 .sec-head .kicker{background:transparent;border:0;padding:0;backdrop-filter:none}
 .sec-head .kicker::before{width:22px}
-.hero h1{font-size:clamp(23px,2.62vw,38px);color:#F6F9FB;text-shadow:var(--tshadow);max-width:26ch}
+.hero h1{font-size:clamp(27px,3.4vw,48px);color:#F6F9FB;text-shadow:var(--tshadow);max-width:26ch}
 .hero h1 .line{display:block}
 .hero .sub{margin-top:14px;font-size:clamp(14.5px,1.35vw,17px);color:#DCE3E8;max-width:52ch;text-shadow:var(--tshadow)}
-.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.pills span{font-family:"JetBrains Mono",monospace;font-size:13px;color:#E9EEF2;border:1px solid rgba(233,238,242,.24);
-  border-radius:100px;padding:9px 15px;background:rgba(8,12,16,.55);backdrop-filter:blur(6px)}
+.pills{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.pills span{font-family:"JetBrains Mono",monospace;font-size:19.5px;color:#E9EEF2;border:1px solid rgba(233,238,242,.24);
+  border-radius:100px;padding:13px 22px;background:rgba(8,12,16,.55);backdrop-filter:blur(6px)}
 .pills span b{color:var(--accent);font-weight:500}
+@media (max-width:360px){.pills span{font-size:17px;padding:11px 18px}}
 .hero .cta{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .cta .btn{font-size:17px;padding:16px 28px}
 .badge-low{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;color:#FBD9B4}
 .badge-low i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(240,144,48,.18);display:block}
 .hero-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:4;
@@ -488,7 +490,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   .wrap{width:calc(100% - 36px)}
   .feats,.steps,.cols2,.who{grid-template-columns:1fr}
   .foot{grid-template-columns:1fr}
-  .hero h1{max-width:16ch}
+  .hero h1{max-width:22ch}
   .hero-hint{display:none}
   .cmp{display:block;overflow-x:auto;white-space:nowrap}
 }
@@ -1102,10 +1104,10 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   <div class="hero-in">
     <div class="hero-top">
       <span class="kicker"><span class="ks-x">Зеленоград, 37 км Ленинградского шоссе</span><span class="ks-y">Зеленоград, 37 км</span></span>
-      <h1><span class="line">Контейнер под склад</span><span class="line">15 м² — 12 900 ₽</span><span class="line">30 м² — 16 900 ₽</span></h1>
+      <h1>Контейнер под склад</h1>
     </div>
     <div class="hero-bottom">
-      <p class="sub">Свободно 9 контейнеров по 15 м² и 7 по 30 м². Охрана, свой замок, доступ круглосуточно после договора.</p>
+      <p class="sub">Охрана, свой замок, доступ круглосуточно после договора.</p>
       <div class="pills">
         <span>15 м² <b>12 900 ₽</b> · 9 шт</span>
         <span>30 м² <b>16 900 ₽</b> · 7 шт</span>
@@ -1746,22 +1748,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <p class="fine">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">обработкой персональных данных</a>.</p>
       </form>
     </div>
-
-    <div class="cb rv">
-      <div class="cb-text">
-        <b>Проще по телефону?</b>
-        <span>Оставьте номер — перезвоним, подберём контейнер и посчитаем итог.</span>
-      </div>
-      <form class="cb-form" novalidate>
-        <label class="sr" for="cb-phone-2">Телефон</label>
-        <input id="cb-phone-2" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
-        <label class="sr" for="cb-name-2">Имя</label>
-        <input id="cb-name-2" type="text" autocomplete="name" placeholder="Имя, необязательно">
-        <button class="btn" type="submit">Перезвоните мне</button>
-      </form>
-      <p class="cb-ok" role="status" hidden>Открыли WhatsApp — отправьте сообщение, и мы перезвоним. Если не открылось: <a href="tel:+74957553015">+7 495 755-30-15</a>.</p>
-      <p class="cb-note">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">обработкой персональных данных</a>.</p>
-    </div>
+
   </div>
 </section>
 </main>
