@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -14,12 +14,15 @@
 <link rel="canonical" href="https://sashalitvinov20009392-create.github.io/cheapsklad/">
 <!-- DEPLOY STEP: og:image указывает на текущее размещение — там файл реально отдаётся.
      Если появится свой домен, заменить хост здесь, в og:url и canonical. -->
-<meta property="og:image" content="https://sashalitvinov20009392-create.github.io/cheapsklad/assets/brand/og-image-1200x630.png">
+<meta property="og:image" content="https://sashalitvinov20009392-create.github.io/cheapsklad/assets/brand/og-container-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Контейнер под склад 15 и 30 м² в Зеленограде">
-<link rel="preload" as="image" href="assets/open.webp" fetchpriority="low">
-<link rel="preload" as="image" href="assets/closed.webp" fetchpriority="high">
+<meta property="og:image:alt" content="Контейнер под склад Чипсклад с логотипом на борту">
+<link rel="modulepreload" href="assets/hero3d/hero3d.js">
+<link rel="modulepreload" href="assets/hero3d/three.module.min.js">
+<link rel="preload" as="image" href="assets/hero3d/poster-closed-1440.webp"
+      imagesrcset="assets/hero3d/poster-closed-390.webp 390w, assets/hero3d/poster-closed-1440.webp 1440w"
+      imagesizes="100vw" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Crect%20width%3D%2740%27%20height%3D%2740%27%20fill%3D%27%2310161B%27%2F%3E%3Cpath%20d%3D%27M6%2014h22v14H6z%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M28%2018h6v10h-6%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M11%2014v14M17%2014v14M23%2014v14%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%271.4%27%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://mc.yandex.ru" crossorigin>
 <link rel="dns-prefetch" href="https://mc.yandex.ru">
@@ -127,33 +130,21 @@ p{margin:0}
   .mnav .mnav-tel{font-size:15px;margin-top:8px}
 }
 
-/* герой: двери открываются */
+/* герой: 3D-контейнер, ворота распахиваются */
 .hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#0B1116;isolation:isolate}
-.hero-bg{position:absolute;inset:0;transform:scale(1.08);transition:transform 3.4s var(--ease-out)}
-.hero.play .hero-bg{transform:scale(1)}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;
-  filter:brightness(1.16) contrast(1.05) saturate(1.06);transition:filter 3s var(--ease)}
-.hero.play .hero-bg img{filter:brightness(0.86) contrast(1.06) saturate(1.02)}
-.hero-3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;pointer-events:none;filter:brightness(.96) saturate(1.02)}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.hero-3d{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
 .hero-3d.on{opacity:1}
-.doors{position:absolute;inset:0;pointer-events:none;z-index:2}
-.door{position:absolute;inset:0;background-image:url(assets/closed.webp);
-  background-repeat:no-repeat;background-size:cover;background-position:50% 50%;
-  backface-visibility:hidden;filter:brightness(1.1);
-  transition:transform 2.7s cubic-bezier(.62,.02,.28,1), opacity 1.1s var(--ease) 1.5s;
-  will-change:transform,opacity}
-.door.l{clip-path:inset(0 50% 0 0);transform-origin:0% 50%}
-.door.r{clip-path:inset(0 0 0 50%);transform-origin:100% 50%}
-.door::after{content:"";position:absolute;top:28%;bottom:30%;width:26px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.35))}
-.door.l::after{left:50%;margin-left:-26px}
-.door.r::after{right:50%;margin-right:-26px;transform:scaleX(-1)}
-.hero.play .door.l{transform:perspective(2000px) rotateY(-94deg) translateX(-10%);opacity:0}
-.hero.play .door.r{transform:perspective(2000px) rotateY(94deg) translateX(10%);opacity:0}
+.hero-3d canvas{display:block;width:100%;height:100%}
 .veil{position:absolute;inset:0;z-index:3;pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(8,12,16,.72) 0%,rgba(8,12,16,.5) 16%,rgba(8,12,16,.22) 28%,rgba(8,12,16,0) 38%,rgba(8,12,16,.12) 54%,rgba(8,12,16,.72) 76%,rgba(8,12,16,.93) 100%)}
-.veil-b{display:none;position:absolute;left:0;right:0;bottom:0;height:60%;z-index:3;pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,12,16,0) 0%,rgba(8,12,16,.5) 28%,rgba(8,12,16,.68) 58%,rgba(8,12,16,.9) 100%)}
+    linear-gradient(180deg,rgba(8,12,16,.86) 0%,rgba(8,12,16,.74) 9%,rgba(8,12,16,.52) 19%,rgba(8,12,16,.2) 28%,rgba(8,12,16,0) 35%,rgba(8,12,16,0) 55%,rgba(8,12,16,.34) 66%,rgba(8,12,16,.8) 75%,rgba(8,12,16,.94) 100%)}
+.veil-b{display:none}
+@media (max-width:900px){
+  .veil-b{display:block;position:absolute;left:0;right:0;bottom:0;height:64%;z-index:3;pointer-events:none;
+    background:linear-gradient(180deg,rgba(8,12,16,0) 0%,rgba(8,12,16,.26) 16%,rgba(8,12,16,.56) 36%,rgba(8,12,16,.8) 62%,rgba(8,12,16,.95) 100%)}
+}
 .hero-in{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
   text-align:center;padding:calc(var(--hdr-h) + 14px) 22px clamp(22px,4.6vh,54px)}
 .hero-top,.hero-bottom{display:flex;flex-direction:column;align-items:center;width:100%}
@@ -695,7 +686,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;transition-delay:0s !important}
   .rv,.rv .rv-i{opacity:1;transform:none}
-  .hero-bg{transform:scale(1)}
+  .hero-bg img{transform:none}
 }
 /* пауза анимаций (используется скриптом для отключения движения) */
 body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused !important}
@@ -1224,12 +1215,16 @@ body.modal-open{overflow:hidden}
 
 <!-- ГЕРОЙ: двери открываются -->
 <section class="hero" id="hero" aria-label="Контейнеры под склад в Зеленограде">
-  <div class="hero-bg"><img src="assets/open.webp" width="1360" height="768" alt="Открытый складской контейнер с аккуратно расставленными вещами" fetchpriority="high" decoding="async"></div>
-  <canvas class="hero-3d" id="hero3d" aria-hidden="true"></canvas>
-  <div class="doors" aria-hidden="true">
-    <div class="door l"></div>
-    <div class="door r"></div>
+  <div class="hero-bg">
+    <img id="heroPoster" width="1440" height="900"
+         src="assets/hero3d/poster-closed-1440.webp"
+         srcset="assets/hero3d/poster-closed-390.webp 390w, assets/hero3d/poster-closed-1440.webp 1440w"
+         sizes="100vw" fetchpriority="high" decoding="async"
+         alt="Контейнер Чипсклад под склад: оранжевые ворота и борт с логотипом"
+         data-open-src="assets/hero3d/poster-open-1440.webp"
+         data-open-srcset="assets/hero3d/poster-open-390.webp 390w, assets/hero3d/poster-open-1440.webp 1440w">
   </div>
+  <div class="hero-3d" id="hero3d" aria-hidden="true"></div>
   <div class="veil" aria-hidden="true"></div>
   <div class="veil-b" aria-hidden="true"></div>
   <div class="hero-in">
@@ -1980,418 +1975,6 @@ body.modal-open{overflow:hidden}
 </div>
 
 <script src="assets/click-guard.js"></script>
-<script>
-/* ---------- герой: настоящие 3D-ворота контейнера (WebGL, без библиотек) ----------
-   Та же сцена, что в ролике: пластина closed.webp с настоящей дыркой проёма,
-   створки на петлях, нутро из open.webp, длиннофокусный наезд 22°.
-   Если WebGL нет или включён prefers-reduced-motion — молча уходим, и герой
-   остаётся на прежнем CSS-эффекте. */
-(function () {
-  "use strict";
-
-  var canvas = document.getElementById("hero3d");
-  if (!canvas || !window.WebGLRenderingContext) return;
-  var hero = document.getElementById("hero");
-  var doorsEl = document.querySelector(".doors");
-  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  var IMG_W = 1360, IMG_H = 768, S = 0.0084;
-  var LO = 512, RO = 847, TOP = 240, BOT = 525, MID = 680;
-  var PW = IMG_W * S, PH = IMG_H * S, OVERSCAN = 1.03;
-  var FOVY = 22 * Math.PI / 180;
-  var DUR = 7.0, THICK = 0.05;
-  // запас неба и гравия: крайние строки пластины растягиваются, чтобы
-  // портретный кадр мог отъехать и показать ворота целиком со стенами
-  var EXT = 1.0, EXT_PX = EXT / S;
-  var W_L = (MID - LO) * S, W_R = (RO - MID) * S;
-  var Y_TOP = (IMG_H * 0.5 - TOP) * S, Y_BOT = (IMG_H * 0.5 - BOT) * S;
-  var U_L0 = LO / IMG_W, U_L1 = MID / IMG_W, U_R1 = RO / IMG_W;
-  var V_T = 1 - TOP / IMG_H, V_B = 1 - BOT / IMG_H;
-
-  var gl = null, prog = null, A = {}, U = {}, M = {}, TEX = {}, REDUCE = false;
-  var heroVisible = true, lastFrame = 0;
-  var raf = 0, t0 = 0, running = false, time = 0;
-
-  /* ---------- мелкая математика ---------- */
-  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function step01(x) { var p = clamp01(x); return p * p * (3 - 2 * p); }
-  function settle(t, at, amp, w, dec) {
-    if (t <= at) return 0;
-    var s = t - at;
-    return amp * Math.exp(-dec * s) * Math.sin(w * s);
-  }
-  function perspective(fovy, aspect, near, far) {
-    var f = 1 / Math.tan(fovy * 0.5), nf = 1 / (near - far);
-    return new Float32Array([
-      f / aspect, 0, 0, 0,
-      0, f, 0, 0,
-      0, 0, (far + near) * nf, -1,
-      0, 0, 2 * far * near * nf, 0
-    ]);
-  }
-  function translate(x, y, z) {
-    return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]);
-  }
-  function mul(a, b) {
-    var o = new Float32Array(16);
-    for (var c = 0; c < 4; c++) {
-      for (var r = 0; r < 4; r++) {
-        o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] +
-                       a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
-      }
-    }
-    return o;
-  }
-
-  /* ---------- шейдеры ---------- */
-  var VS = [
-    "attribute vec3 aPos;",
-    "attribute vec2 aUV;",
-    "uniform mat4 uVP;",
-    "varying vec2 vUV;",
-    "void main(){ vUV = aUV; gl_Position = uVP * vec4(aPos, 1.0); }"
-  ].join("\n");
-  var FS = [
-    "precision mediump float;",
-    "uniform sampler2D uTex;",
-    "uniform vec3 uTint;",
-    "uniform float uUseTex;",
-    "varying vec2 vUV;",
-    "void main(){",
-    "  vec3 c = texture2D(uTex, vUV).rgb;",
-    "  gl_FragColor = vec4(mix(uTint, c * uTint, uUseTex), 1.0);",
-    "}"
-  ].join("\n");
-
-  function compile(type, src) {
-    var sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      throw new Error(gl.getShaderInfoLog(sh) || "shader");
-    }
-    return sh;
-  }
-
-  function initGL() {
-    prog = gl.createProgram();
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("link");
-    gl.useProgram(prog);
-    A.pos = gl.getAttribLocation(prog, "aPos");
-    A.uv = gl.getAttribLocation(prog, "aUV");
-    U.vp = gl.getUniformLocation(prog, "uVP");
-    U.tex = gl.getUniformLocation(prog, "uTex");
-    U.tint = gl.getUniformLocation(prog, "uTint");
-    U.useTex = gl.getUniformLocation(prog, "uUseTex");
-    gl.enable(gl.DEPTH_TEST);
-    gl.disable(gl.CULL_FACE);
-    gl.clearColor(0.043, 0.055, 0.062, 1);
-  }
-
-  /* ---------- геометрия ---------- */
-  function mesh(verts) {
-    var nq = verts.length / 20;
-    var m = { vbo: gl.createBuffer(), ibo: gl.createBuffer(), count: nq * 6 };
-    gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.DYNAMIC_DRAW);
-    var idx = new Uint16Array(nq * 6);
-    for (var q = 0; q < nq; q++) {
-      var o = q * 4;
-      idx[q * 6] = o; idx[q * 6 + 1] = o + 1; idx[q * 6 + 2] = o + 2;
-      idx[q * 6 + 3] = o; idx[q * 6 + 4] = o + 2; idx[q * 6 + 5] = o + 3;
-    }
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
-    return m;
-  }
-
-  function quad(out, p0, p1, p2, p3, uL, vT, uR, vB) {
-    out.push(p0[0], p0[1], p0[2], uL, vT);
-    out.push(p1[0], p1[1], p1[2], uR, vT);
-    out.push(p2[0], p2[1], p2[2], uR, vB);
-    out.push(p3[0], p3[1], p3[2], uL, vB);
-  }
-
-  function X(px) { return (px - IMG_W * 0.5) * S; }
-  function Y(py) { return (IMG_H * 0.5 - py) * S; }
-  function P(px, py, z) { return [X(px), Y(py), z]; }
-
-  function buildStatic() {
-    var v = [];
-    // пластина вокруг проёма, UV — по всей closed.webp
-    var vExt = 1 + EXT / PH, vBot = -EXT / PH;
-    quad(v, P(0, -EXT_PX, 0), P(IMG_W, -EXT_PX, 0), P(IMG_W, TOP, 0), P(0, TOP, 0), 0, vExt, 1, V_T);
-    quad(v, P(0, BOT, 0), P(IMG_W, BOT, 0), P(IMG_W, IMG_H + EXT_PX, 0), P(0, IMG_H + EXT_PX, 0), 0, V_B, 1, vBot);
-    quad(v, P(0, TOP, 0), P(LO, TOP, 0), P(LO, BOT, 0), P(0, BOT, 0), 0, V_T, LO / IMG_W, V_B);
-    quad(v, P(RO, TOP, 0), P(IMG_W, TOP, 0), P(IMG_W, BOT, 0), P(RO, BOT, 0), RO / IMG_W, V_T, 1, V_B);
-    M.plate = mesh(v);
-
-    // нутро из open.webp, на 2 px больше проёма, чтобы не было щели
-    // open.webp целиком, поэтому UV — это доля кадра, а не 0..1
-    var u0 = (LO - 2) / IMG_W, u1 = (RO + 2) / IMG_W;
-    var v0 = 1 - (TOP - 2) / IMG_H, v1 = 1 - (BOT + 2) / IMG_H;
-    var w = [];
-    quad(w, P(LO - 2, TOP - 2, -0.02), P(RO + 2, TOP - 2, -0.02),
-            P(RO + 2, BOT + 2, -0.02), P(LO - 2, BOT + 2, -0.02), u0, v0, u1, v1);
-    M.inner = mesh(w);
-
-    M.dl = mesh(new Array(20).fill(0));
-    M.dr = mesh(new Array(20).fill(0));
-    M.bl = mesh(new Array(20).fill(0));
-    M.br = mesh(new Array(20).fill(0));
-    M.ed = mesh(new Array(8 * 20).fill(0));
-  }
-
-  function doorPt(side, ang, u, y, z) {
-    var px = side < 0 ? X(LO) : X(RO);
-    var lx = side < 0 ? u : -u;
-    var c = Math.cos(ang), s = Math.sin(ang);
-    return [px + lx * c + z * s, y, -lx * s + z * c];
-  }
-
-  function face(out, side, ang, W, uL, uR, zoff) {
-    quad(out,
-      doorPt(side, ang, 0, Y_TOP, zoff), doorPt(side, ang, W, Y_TOP, zoff),
-      doorPt(side, ang, W, Y_BOT, zoff), doorPt(side, ang, 0, Y_BOT, zoff),
-      uL, V_T, uR, V_B);
-  }
-
-  function back(out, side, ang, W, zoff) {
-    quad(out,
-      doorPt(side, ang, 0, Y_TOP, zoff), doorPt(side, ang, W, Y_TOP, zoff),
-      doorPt(side, ang, W, Y_BOT, zoff), doorPt(side, ang, 0, Y_BOT, zoff),
-      0, 1, 1, 0);
-  }
-
-  function edges(out, side, ang, W) {
-    var h = THICK * 0.5;
-    quad(out, doorPt(side, ang, 0, Y_TOP, h), doorPt(side, ang, W, Y_TOP, h),
-              doorPt(side, ang, W, Y_TOP, -h), doorPt(side, ang, 0, Y_TOP, -h), 0, 0, 0, 0);
-    quad(out, doorPt(side, ang, 0, Y_BOT, h), doorPt(side, ang, W, Y_BOT, h),
-              doorPt(side, ang, W, Y_BOT, -h), doorPt(side, ang, 0, Y_BOT, -h), 0, 0, 0, 0);
-    quad(out, doorPt(side, ang, 0, Y_TOP, h), doorPt(side, ang, 0, Y_BOT, h),
-              doorPt(side, ang, 0, Y_BOT, -h), doorPt(side, ang, 0, Y_TOP, -h), 0, 0, 0, 0);
-    quad(out, doorPt(side, ang, W, Y_TOP, h), doorPt(side, ang, W, Y_BOT, h),
-              doorPt(side, ang, W, Y_BOT, -h), doorPt(side, ang, W, Y_TOP, -h), 0, 0, 0, 0);
-  }
-
-  /* ---------- текстуры ---------- */
-  function image(url) {
-    return new Promise(function (res, rej) {
-      var im = new Image();
-      im.decoding = "async";
-      im.onload = function () { res(im); };
-      im.onerror = function () { rej(new Error(url)); };
-      im.src = url;
-    });
-  }
-
-  function steelTexture() {
-    var c = document.createElement("canvas");
-    c.width = 128; c.height = 192;
-    var x = c.getContext("2d");
-    var g = x.createLinearGradient(0, 0, 0, 192);
-    g.addColorStop(0, "#6b737a");
-    g.addColorStop(1, "#4a5158");
-    x.fillStyle = g;
-    x.fillRect(0, 0, 128, 192);
-    x.fillStyle = "rgba(0,0,0,.22)";
-    for (var i = 0; i < 192; i += 38) x.fillRect(0, i, 128, 6);
-    x.fillStyle = "rgba(255,255,255,.05)";
-    for (var j = 6; j < 192; j += 38) x.fillRect(0, j, 128, 3);
-    return texture(c);
-  }
-
-  function texture(img) {
-    var t = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, t);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    return t;
-  }
-
-  /* ---------- кадр ---------- */
-  function drawM(m, texObj, tint, useTex) {
-    gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo);
-    gl.enableVertexAttribArray(A.pos);
-    gl.enableVertexAttribArray(A.uv);
-    gl.vertexAttribPointer(A.pos, 3, gl.FLOAT, false, 20, 0);
-    gl.vertexAttribPointer(A.uv, 2, gl.FLOAT, false, 20, 12);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
-    gl.bindTexture(gl.TEXTURE_2D, texObj);
-    gl.uniform3f(U.tint, tint, tint, tint);
-    gl.uniform1f(U.useTex, useTex);
-    gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
-  }
-
-  function cvsW() { return canvas.clientWidth || canvas.offsetWidth || 0; }
-
-  if ("IntersectionObserver" in window && hero) {
-    new IntersectionObserver(function (entries) {
-      heroVisible = entries[0].isIntersecting;
-    }, { threshold: 0.35 }).observe(hero);
-  }
-
-  function showImgs() {
-    if (cvsW() < 8) { setTimeout(showImgs, 150); return; }
-    // сначала рисуем закрытый кадр и включаем canvas, только потом убираем
-    // створки — иначе между ними на кадр проступает открытая фотография
-    resize();
-    render(0);
-    canvas.classList.add("on");
-    if (doorsEl) doorsEl.style.display = "none";
-    t0 = performance.now();
-    time = 0;
-    lastFrame = 0;
-    running = true;
-    raf = requestAnimationFrame(loop);
-    window.addEventListener("resize", function () {
-      resize();
-      render(running ? time : DUR);
-    }, { passive: true });
-    // возврат со страницы из кэша браузера: кадр мог потеряться
-    window.addEventListener("pageshow", function (e) {
-      if (!e.persisted) return;
-      lastFrame = 0;
-      if (running) return;
-      resize();
-      render(DUR);
-    });
-  }
-
-  function resize() {
-    var w = canvas.clientWidth || canvas.offsetWidth || 1;
-    var h = canvas.clientHeight || canvas.offsetHeight || 1;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (w * dpr > 2400) dpr = 2400 / w;
-    var cw = Math.max(2, Math.round(w * dpr));
-    var ch = Math.max(2, Math.round(h * dpr));
-    if (canvas.width !== cw || canvas.height !== ch) {
-      canvas.width = cw;
-      canvas.height = ch;
-    }
-    gl.viewport(0, 0, canvas.width, canvas.height);
-  }
-
-  function render(t) {
-    var aspect = canvas.width / canvas.height;
-    var Hf = Math.min((PH + 2 * EXT) / OVERSCAN, (PW / OVERSCAN) / aspect);
-    var D = (Hf * 0.5) / Math.tan(FOVY * 0.5);
-
-    var u = clamp01(t / DUR);
-    var zoom = REDUCE ? 1 : 1 + 0.10 * u * u * (3 - 2 * u);
-    var sx = REDUCE ? 0 : 0.012 * Math.sin(t * 1.7) + 0.006 * Math.sin(t * 3.1 + 1.2);
-    var sy = REDUCE ? 0 : 0.009 * Math.sin(t * 1.3 + 0.7) + 0.004 * Math.sin(t * 2.9 + 2.1);
-    var camZ = D / zoom + (REDUCE ? 0 : 0.010 * Math.sin(t * 0.9));
-
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniformMatrix4fv(U.vp, false, mul(perspective(FOVY, aspect, 0.5, 60), translate(-sx, -sy, -camZ)));
-
-    var aL = 101 * step01((t - 0.95) / 3.25) + settle(t, 4.2, 1.6, 8.0, 4.2);
-    var aR = 101 * step01((t - 1.15) / 3.25) + settle(t, 4.4, 1.6, 8.0, 4.2);
-    var angL = -aL * Math.PI / 180, angR = aR * Math.PI / 180;
-    var dL = 0.62 + 0.38 * Math.abs(Math.cos(aL * Math.PI / 180));
-    var dR = 0.62 + 0.38 * Math.abs(Math.cos(aR * Math.PI / 180));
-
-    var v;
-    v = []; face(v, -1, angL, W_L, U_L0, U_L1, THICK * 0.5); gl.bindBuffer(gl.ARRAY_BUFFER, M.dl.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(v));
-    v = []; face(v, 1, angR, W_R, U_R1, U_L1, THICK * 0.5); gl.bindBuffer(gl.ARRAY_BUFFER, M.dr.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(v));
-    v = []; back(v, -1, angL, W_L, -THICK * 0.5); gl.bindBuffer(gl.ARRAY_BUFFER, M.bl.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(v));
-    v = []; back(v, 1, angR, W_R, -THICK * 0.5); gl.bindBuffer(gl.ARRAY_BUFFER, M.br.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(v));
-    v = []; edges(v, -1, angL, W_L); edges(v, 1, angR, W_R); gl.bindBuffer(gl.ARRAY_BUFFER, M.ed.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(v));
-
-    drawM(M.plate, TEX.closed, 1.0, 1.0);
-    drawM(M.inner, TEX.open, 1.0, 1.0);
-    drawM(M.dl, TEX.closed, dL, 1.0);
-    drawM(M.dr, TEX.closed, dR, 1.0);
-    drawM(M.bl, TEX.innerL, dL * 0.92, 1.0);
-    drawM(M.br, TEX.innerR, dR * 0.92, 1.0);
-    drawM(M.ed, TEX.closed, 0.30, 0.0);
-  }
-
-  /* ---------- запуск ---------- */
-  function cssFallback() {
-    canvas.style.display = "none";
-    if (!hero) return;
-    // прежний эффект: половинки картинки уезжают в перспективе
-    hero.classList.add("play");
-    if (doorsEl) {
-      doorsEl.style.display = "";
-      setTimeout(function () { doorsEl.style.display = "none"; }, 3800);
-    }
-  }
-
-  function loop(now) {
-    if (!running) return;
-    if (!lastFrame) lastFrame = now;
-    var dt = (now - lastFrame) / 1000;
-    lastFrame = now;
-    if (dt > 0.25) dt = 0.25;              // вкладка была свёрнута — не прыгаем
-    // сцена идёт только когда герой на экране: если человек пришёл по ссылке
-    // на середину страницы, ворота откроются, когда он до них доскроллит
-    if (heroVisible && !document.hidden) {
-      time = Math.min(time + dt, DUR);
-      render(time);
-    }
-    if (time < DUR) raf = requestAnimationFrame(loop);
-    else running = false;
-  }
-
-  function start() {
-    // reduce-motion: сцену оставляем (створки — это и есть весь смысл героя),
-    // но убираем наезд камеры и дрожание
-    REDUCE = reduceMQ.matches;
-    try {
-      gl = canvas.getContext("webgl", { antialias: true, alpha: false, depth: true, powerPreference: "high-performance" }) ||
-           canvas.getContext("experimental-webgl");
-    } catch (e) { gl = null; }
-    if (!gl) return false;
-    canvas.classList.remove("on");
-
-    try {
-      initGL();
-      buildStatic();
-    } catch (e) {
-      gl = null;
-      return false;
-    }
-
-    Promise.all([
-      image("assets/closed.webp"),
-      image("assets/open.webp"),
-      image("assets/gate-inner-l.webp").catch(function () { return null; }),
-      image("assets/gate-inner-r.webp").catch(function () { return null; })
-    ]).then(function (imgs) {
-      TEX.closed = texture(imgs[0]);
-      TEX.open = texture(imgs[1]);
-      TEX.innerL = imgs[2] ? texture(imgs[2]) : steelTexture();
-      TEX.innerR = imgs[3] ? texture(imgs[3]) : steelTexture();
-
-      if (cvsW() < 8) { setTimeout(showImgs, 120); return; }
-      showImgs();
-    }).catch(function () {
-      if (raf) cancelAnimationFrame(raf);
-      running = false;
-      cssFallback();
-    });
-
-    return true;
-  }
-
-  window.HeroGate = {
-    start: start,
-    debug: function () { return { t: time, running: running, t0: t0, now: performance.now() }; },
-    renderAt: function (x) { running = false; if (raf) cancelAnimationFrame(raf); time = x; render(x); }
-  };
-})();
-</script>
 
 
 
@@ -2419,12 +2002,23 @@ body.modal-open{overflow:hidden}
     if(e.target.tagName === 'A'){ mnav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
   });
 
-  /* ---------- открытие контейнера ---------- */
+  /* ---------- открытие контейнера: сцену собирает модуль hero3d ---------- */
   var hero = document.getElementById('hero');
-  var doors = document.querySelector('.doors');
-  if(hero){
-    /* на слабых устройствах сцену не запускаем: остаётся лёгкий CSS-кадр */
-    var heroWeak = (function(){
+  var heroPoster = document.getElementById('heroPoster');
+  var heroRequested = false;
+
+  window.__hero3dFallback = function () {
+    if (!heroPoster || heroPoster.dataset.opened === '1') return;
+    heroPoster.dataset.opened = '1';
+    var openSrc = heroPoster.getAttribute('data-open-src');
+    var openSet = heroPoster.getAttribute('data-open-srcset');
+    if (openSet) heroPoster.setAttribute('srcset', openSet);
+    if (openSrc) heroPoster.setAttribute('src', openSrc);
+  };
+
+  if (hero) {
+    /* на слабых устройствах сцену не запускаем: остаётся кадр */
+    var heroWeak = (function () {
       var mem = navigator.deviceMemory;
       var cpu = navigator.hardwareConcurrency;
       var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -2433,8 +2027,9 @@ body.modal-open{overflow:hidden}
       if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''))) return true;
       return false;
     })();
-    /* программный WebGL (SwiftShader и подобные) тоже считаем слабым: 3D на нём тормозит */
-    var heroSoftwareGL = (function(){
+
+    /* программный WebGL (SwiftShader и подобные) тоже считаем слабым */
+    window.__hero3dSoftwareGL = (function () {
       try {
         var c = document.createElement('canvas');
         var g = c.getContext('webgl') || c.getContext('experimental-webgl');
@@ -2446,50 +2041,43 @@ body.modal-open{overflow:hidden}
         return /swiftshader|llvmpipe|softwarerasterizer|basic render|mesa offscreen/i.test(name);
       } catch (e) { return false; }
     })();
-    var beginHero = function(){
-      if(!heroWeak && !heroSoftwareGL && window.HeroGate && window.HeroGate.start()){
-      /* герой на WebGL: пластина, створки на петлях, наезд камеры */
-    } else if(reduceMQ.matches){
-      hero.classList.add('play');
-      if(doors) doors.style.display = 'none';
-    } else {
-      setTimeout(function(){ hero.classList.add('play'); }, 700);
-      if(doors){
-        doors.addEventListener('transitionend', function(e){
-          if(e.propertyName === 'opacity'){ doors.style.display = 'none'; }
-        });
-        /* страховка: убираем створки, даже если transitionend не пришёл */
-        setTimeout(function(){ doors.style.display = 'none'; }, 3800);
-      }
-    }
-    };
 
-    /* сцену запускаем после первого кадра (LCP) и в свободный момент */
-    var heroScheduled = false;
-    var runHero = function(){ if(heroScheduled) return; heroScheduled = true; beginHero(); };
-    var runWhenIdle = function(){
-      if('requestIdleCallback' in window){ requestIdleCallback(runHero, { timeout: 1800 }); }
-      else { setTimeout(runHero, 500); }
-    };
-    var supportsLCP = window.PerformanceObserver && PerformanceObserver.supportedEntryTypes &&
-      PerformanceObserver.supportedEntryTypes.indexOf('largest-contentful-paint') !== -1;
-    if(supportsLCP){
-      var lcpSeen = false;
-      var lcpPO = null;
-      var lcpTimer = setTimeout(function(){
-        if(lcpSeen) return; lcpSeen = true;
-        if(lcpPO){ try { lcpPO.disconnect(); } catch(e){} }
-        runWhenIdle();
-      }, 2500);
-      lcpPO = new PerformanceObserver(function(list){
-        if(lcpSeen || !list.getEntries().length) return;
-        lcpSeen = true; clearTimeout(lcpTimer);
-        try { lcpPO.disconnect(); } catch(e){}
-        runWhenIdle();
-      });
-      lcpPO.observe({ type: 'largest-contentful-paint', buffered: true });
+    if (heroWeak || window.__hero3dSoftwareGL) {
+      window.__hero3dFallback();
     } else {
-      runWhenIdle();
+      var startHero = function () {
+        if (heroRequested) return;
+        heroRequested = true;
+        window.__hero3dWanted = true;
+        if (typeof window.__hero3dBoot === 'function') window.__hero3dBoot();
+        /* если модуль не поднялся за 5 с — остаётся открытый кадр */
+        setTimeout(function () {
+          if (!window.__hero3dReady) window.__hero3dFallback();
+        }, 5000);
+      };
+      var runWhenIdle = function () { setTimeout(startHero, 250); };
+      var supportsLCP = window.PerformanceObserver && PerformanceObserver.supportedEntryTypes &&
+        PerformanceObserver.supportedEntryTypes.indexOf('largest-contentful-paint') !== -1;
+      if (supportsLCP) {
+        var lcpSeen = false;
+        var lcpPO = null;
+        var lcpTimer = setTimeout(function () {
+          if (lcpSeen) return;
+          lcpSeen = true;
+          if (lcpPO) { try { lcpPO.disconnect(); } catch (e) {} }
+          runWhenIdle();
+        }, 1200);
+        lcpPO = new PerformanceObserver(function (list) {
+          if (lcpSeen || !list.getEntries().length) return;
+          lcpSeen = true;
+          clearTimeout(lcpTimer);
+          try { lcpPO.disconnect(); } catch (e) {}
+          runWhenIdle();
+        });
+        lcpPO.observe({ type: 'largest-contentful-paint', buffered: true });
+      } else {
+        runWhenIdle();
+      }
     }
   }
 
@@ -2736,7 +2324,7 @@ body.modal-open{overflow:hidden}
   reduceMQ.addEventListener('change', function(e){
     if(e.matches){
       revs.forEach(function(el){ el.classList.add('in','settled'); });
-      if(hero) hero.classList.add('play');
+
     }
   });
 
@@ -2932,5 +2520,6 @@ body.modal-open{overflow:hidden}
 })();
 </script>
 <script src="assets/cookie.js" defer></script>
+<script type="module" src="assets/hero3d/hero3d.js"></script>
 </body>
 </html>
