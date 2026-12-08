@@ -18,11 +18,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Контейнер под склад Чипсклад с логотипом на борту">
-<link rel="modulepreload" href="assets/hero3d/hero3d.js">
-<link rel="modulepreload" href="assets/hero3d/three.module.min.js">
-<link rel="preload" as="image" href="assets/hero3d/poster-new-1440.webp"
-      imagesrcset="assets/hero3d/poster-new-390.webp 390w, assets/hero3d/poster-new-1440.webp 1440w"
-      imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-container-cut-1370.webp" imagesrcset="assets/hero-container-cut-960.webp 960w, assets/hero-container-cut-1100.webp 1100w, assets/hero-container-cut-1370.webp 1370w" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Crect%20width%3D%2740%27%20height%3D%2740%27%20fill%3D%27%2310161B%27%2F%3E%3Cpath%20d%3D%27M6%2014h22v14H6z%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M28%2018h6v10h-6%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M11%2014v14M17%2014v14M23%2014v14%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%271.4%27%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://mc.yandex.ru" crossorigin>
 <link rel="dns-prefetch" href="https://mc.yandex.ru">
@@ -132,11 +128,12 @@ p{margin:0}
 
 /* герой: 3D-контейнер, ворота распахиваются */
 .hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#0B1116;isolation:isolate}
-.hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
 .hero-3d{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
 .hero-3d.on{opacity:1}
 .hero-3d canvas{display:block;width:100%;height:100%}
+.hero-shot{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+  height:auto;width:min(92vw,1320px);z-index:1;pointer-events:none;
+  filter:drop-shadow(0 34px 54px rgba(0,0,0,.62)) brightness(1.15) contrast(1.08) saturate(1.06)}
 .veil{position:absolute;inset:0;z-index:3;pointer-events:none;
   background:
     linear-gradient(180deg,rgba(8,12,16,.86) 0%,rgba(8,12,16,.74) 9%,rgba(8,12,16,.52) 19%,rgba(8,12,16,.2) 28%,rgba(8,12,16,0) 35%,rgba(8,12,16,0) 55%,rgba(8,12,16,.34) 66%,rgba(8,12,16,.8) 75%,rgba(8,12,16,.94) 100%)}
@@ -686,7 +683,6 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;transition-delay:0s !important}
   .rv,.rv .rv-i{opacity:1;transform:none}
-  .hero-bg img{transform:none}
 }
 /* пауза анимаций (используется скриптом для отключения движения) */
 body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused !important}
@@ -870,10 +866,7 @@ body.modal-open{overflow:hidden}
   .cb-mini{display:none}
 }
 @media (max-width:600px){.rev-rate p{display:none}.rev-rate-score{margin-right:auto}}@media (max-width:720px){
-  .hero-bg{inset:0 0 auto 0;height:min(56vh,460px)}
-  .hero-bg img{object-position:50% 44%}
-  .hero-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;
-    background:linear-gradient(180deg,rgba(11,17,22,0) 0%,rgba(11,17,22,.55) 45%,rgba(11,17,22,.92) 78%,#0B1116 100%)}
+  .hero-shot{top:31%;width:116vw;max-width:none}
 }</style>
 
 <!-- DEPLOY STEP: после переезда на домен заменить хост в image/url на https://sashalitvinov20009392-create.github.io/cheapsklad/ -->
@@ -1225,16 +1218,13 @@ body.modal-open{overflow:hidden}
 
 <!-- ГЕРОЙ: двери открываются -->
 <section class="hero" id="hero" aria-label="Контейнеры под склад в Зеленограде">
-  <div class="hero-bg">
-    <img id="heroPoster" width="1440" height="900"
-         src="assets/hero3d/poster-new-1440.webp"
-         srcset="assets/hero3d/poster-new-390.webp 390w, assets/hero3d/poster-new-1440.webp 1440w"
-         sizes="100vw" fetchpriority="high" decoding="async"
-         alt="Синий контейнер с открытой дверью на площадке под склад в Зеленограде"
-         data-open-src="assets/hero3d/poster-new-1440.webp"
-         data-open-srcset="assets/hero3d/poster-new-390.webp 390w, assets/hero3d/poster-new-1440.webp 1440w">
-  </div>
-  <div class="hero-3d" id="hero3d" aria-hidden="true"></div>
+  <picture>
+    <source srcset="assets/hero-container-cut-960.webp 960w, assets/hero-container-cut-1100.webp 1100w, assets/hero-container-cut-1370.webp 1370w"
+            sizes="(min-width:1200px) 1320px, 94vw">
+    <img class="hero-shot" src="assets/hero-container-cut-1370.webp" width="1370" height="391"
+         alt="Контейнер «Чипсклад» цвета сланец с охристой полосой на площадке в Зеленограде"
+         fetchpriority="high" decoding="async">
+  </picture>
   <div class="veil" aria-hidden="true"></div>
   <div class="veil-b" aria-hidden="true"></div>
   <div class="hero-in">
@@ -2020,85 +2010,6 @@ body.modal-open{overflow:hidden}
     if(e.target.tagName === 'A'){ mnav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
   });
 
-  /* ---------- открытие контейнера: сцену собирает модуль hero3d ---------- */
-  var hero = document.getElementById('hero');
-  var heroPoster = document.getElementById('heroPoster');
-  var heroRequested = false;
-
-  window.__hero3dFallback = function () {
-    if (!heroPoster || heroPoster.dataset.opened === '1') return;
-    heroPoster.dataset.opened = '1';
-    var openSrc = heroPoster.getAttribute('data-open-src');
-    var openSet = heroPoster.getAttribute('data-open-srcset');
-    if (openSet) heroPoster.setAttribute('srcset', openSet);
-    if (openSrc) heroPoster.setAttribute('src', openSrc);
-  };
-
-  if (hero) {
-    /* на слабых устройствах сцену не запускаем: остаётся кадр */
-    var heroWeak = (function () {
-      var mem = navigator.deviceMemory;
-      var cpu = navigator.hardwareConcurrency;
-      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      if (mem && mem <= 2) return true;
-      if (cpu && cpu <= 2) return true;
-      if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''))) return true;
-      return false;
-    })();
-
-    /* программный WebGL (SwiftShader и подобные) тоже считаем слабым */
-    window.__hero3dSoftwareGL = (function () {
-      try {
-        var c = document.createElement('canvas');
-        var g = c.getContext('webgl') || c.getContext('experimental-webgl');
-        if (!g) return true;
-        var ext = g.getExtension('WEBGL_debug_renderer_info');
-        var name = ext ? String(g.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
-        var lose = g.getExtension('WEBGL_lose_context');
-        if (lose) { lose.loseContext(); }
-        return /swiftshader|llvmpipe|softwarerasterizer|basic render|mesa offscreen/i.test(name);
-      } catch (e) { return false; }
-    })();
-
-    if (heroWeak || window.__hero3dSoftwareGL) {
-      window.__hero3dFallback();
-    } else {
-      var startHero = function () {
-        if (heroRequested) return;
-        heroRequested = true;
-        window.__hero3dWanted = true;
-        if (typeof window.__hero3dBoot === 'function') window.__hero3dBoot();
-        /* если модуль не поднялся за 5 с — остаётся открытый кадр */
-        setTimeout(function () {
-          if (!window.__hero3dReady) window.__hero3dFallback();
-        }, 5000);
-      };
-      var runWhenIdle = function () { setTimeout(startHero, 250); };
-      var supportsLCP = window.PerformanceObserver && PerformanceObserver.supportedEntryTypes &&
-        PerformanceObserver.supportedEntryTypes.indexOf('largest-contentful-paint') !== -1;
-      if (supportsLCP) {
-        var lcpSeen = false;
-        var lcpPO = null;
-        var lcpTimer = setTimeout(function () {
-          if (lcpSeen) return;
-          lcpSeen = true;
-          if (lcpPO) { try { lcpPO.disconnect(); } catch (e) {} }
-          runWhenIdle();
-        }, 1200);
-        lcpPO = new PerformanceObserver(function (list) {
-          if (lcpSeen || !list.getEntries().length) return;
-          lcpSeen = true;
-          clearTimeout(lcpTimer);
-          try { lcpPO.disconnect(); } catch (e) {}
-          runWhenIdle();
-        });
-        lcpPO.observe({ type: 'largest-contentful-paint', buffered: true });
-      } else {
-        runWhenIdle();
-      }
-    }
-  }
-
   /* ---------- калькулятор ---------- */
   var itemsEl = document.getElementById('items');
   var oSize = document.getElementById('oSize');
@@ -2538,6 +2449,5 @@ body.modal-open{overflow:hidden}
 })();
 </script>
 <script src="assets/cookie.js" defer></script>
-<script type="module" src="assets/hero3d/hero3d.js"></script>
 </body>
 </html>
