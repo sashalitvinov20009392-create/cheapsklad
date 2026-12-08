@@ -698,16 +698,18 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 #photos figure{margin:0;position:relative;overflow:hidden;
   border-radius:16px;border:1px solid var(--line);background:var(--panel)}
 #photos img{display:block;width:100%;height:clamp(150px,19vh,215px);object-fit:cover}
-#photos .g-lead img{height:100%;object-position:50% 42%}
 #photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 13px 10px;font-size:12.5px;
   color:#EAF0F4;background:linear-gradient(180deg,rgba(8,12,16,0),rgba(8,12,16,.86));text-shadow:0 1px 2px rgba(0,0,0,.6)}
+/* крупная карточка: снимок заполняет две строки сетки */
+@media (min-width:901px){
+  #photos .g-lead img{position:absolute;inset:0;width:100%;height:100%;object-position:50% 42%}
+}
 @media (max-width:900px){
   #photos .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;
     scrollbar-width:none;-ms-overflow-style:none}
   #photos .gallery::-webkit-scrollbar{display:none}
   #photos figure{flex:0 0 auto;scroll-snap-align:start}
   #photos img{width:auto;height:clamp(150px,22vh,200px)}
-  #photos .g-lead img{width:auto;height:clamp(150px,22vh,200px);object-position:50% 45%}
   #photos figcaption{font-size:11px;padding:14px 10px 8px}
 }
 /* отзывы */
