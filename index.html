@@ -400,6 +400,9 @@ section[id]{scroll-margin-top:calc(var(--hdr-h) + 10px)}
 .feat .ico{width:30px;height:30px;color:var(--accent);margin-bottom:12px}
 .feat h3{font-family:"Golos Text",sans-serif;font-weight:600;font-size:16px;letter-spacing:0;margin-bottom:6px}
 .feat p{font-size:14px;color:var(--text-dim)}
+.site-shot{margin-top:18px;border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative;background:#fff}
+.site-shot img{display:block;width:100%;height:clamp(240px,26vw,390px);object-fit:cover;object-position:center 58%}
+.site-shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;font-size:12px;color:#fff;background:linear-gradient(180deg,transparent,rgba(6,10,13,.86))}
 
 /* шаги */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,26px);counter-reset:s}
@@ -1668,6 +1671,14 @@ body.modal-open{overflow:hidden}
         <p>Доставка от 10 000 ₽, упаковка и погрузка по согласованию. Скажите, откуда везти.</p>
       </div>
     </div>
+    <figure class="site-shot rv-i">
+      <img src="assets/g-livery-1400.webp"
+           srcset="assets/g-livery-560.webp 560w, assets/g-livery-800.webp 800w, assets/g-livery-1400.webp 1400w"
+           sizes="(max-width:900px) 100vw, 1200px"
+           width="1400" height="933" loading="lazy" decoding="async"
+           alt="Оранжевый контейнер «Чипсклад» с логотипом на площадке в Ржавках">
+      <figcaption>Контейнеры с логотипом на охраняемой площадке</figcaption>
+    </figure>
   </div>
 </section>
 
