@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /assets/click-guard.js
+Disallow: /spasibo.html
 
 Sitemap: https://sashalitvinov20009392-create.github.io/cheapsklad/sitemap.xml

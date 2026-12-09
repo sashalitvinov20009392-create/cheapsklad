@@ -18,7 +18,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Контейнер под склад Чипсклад с логотипом на борту">
-<link rel="preload" as="image" href="assets/hero-container-cut-1370.webp" imagesrcset="assets/hero-container-cut-960.webp 960w, assets/hero-container-cut-1100.webp 1100w, assets/hero-container-cut-1370.webp 1370w" imagesizes="(min-width:1200px) 1320px, (max-width:480px) 200vw, (max-width:720px) 190vw, 94vw" fetchpriority="high">
+<!-- preload ровно того кадра, который выберет <img> на десктопе: без srcset у preload,
+     чтобы не ловить в консоли «preloaded but not used». На мобильных preload не нужен. -->
+<link rel="preload" as="image" href="assets/hero-container-cut-1370.webp" media="(min-width:1200px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero-interior.webp" fetchpriority="low">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Crect%20width%3D%2740%27%20height%3D%2740%27%20fill%3D%27%2310161B%27%2F%3E%3Cpath%20d%3D%27M6%2014h22v14H6z%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M28%2018h6v10h-6%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M11%2014v14M17%2014v14M23%2014v14%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%271.4%27%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" href="assets/fonts/unbounded-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -225,6 +227,34 @@ p{margin:0}
 .pills{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .dep-note{margin:clamp(16px,2vw,22px) 0 0;font-size:14px;line-height:1.5;color:var(--text-dim)}
 .dep-note b{color:var(--text)}
+
+/* ── наличие, допуслуги, время в пути ── */
+.avail{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:clamp(18px,2.4vw,26px) 0 0;padding:13px 15px;border:1px solid rgba(240,144,48,.28);border-radius:14px;background:linear-gradient(90deg,rgba(240,144,48,.09),rgba(240,144,48,.015))}
+.avail i{width:7px;height:7px;border-radius:50%;background:#5CD08A;box-shadow:0 0 0 3px rgba(92,208,138,.16);flex:0 0 auto}
+.avail b{font-family:"Unbounded",sans-serif;font-weight:700;font-size:13.5px;letter-spacing:-.01em}
+.avail span{font-size:12.5px;line-height:1.45;color:var(--text-dim)}
+.avail a{margin-left:auto;font-size:12.5px;color:var(--accent-h);white-space:nowrap;text-decoration:none}
+.avail a:hover{text-decoration:underline}
+
+.xtab-wrap{overflow-x:auto;margin:clamp(14px,2vw,20px) 0 0;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.012)}
+.xtab{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px}
+.xtab th,.xtab td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-weight:400;color:var(--text-dim)}
+.xtab tr:last-child td{border-bottom:0}
+.xtab thead th{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-mute);border-bottom:1px solid rgba(240,144,48,.32)}
+.xtab th:first-child,.xtab td:first-child{color:var(--text);position:sticky;left:0;background:#131A20}
+.xtab b{color:var(--gold,#E9EEF2)}
+.xtab small{display:block;margin-top:3px;font-size:11.5px;color:var(--text-mute);line-height:1.4}
+.xtab-note{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--text-mute)}
+.sub-h{margin:clamp(28px,3.6vw,40px) 0 0;font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(19px,2.2vw,24px);letter-spacing:-.015em}
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.trip{display:grid;margin:clamp(14px,2vw,18px) 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.012)}
+.trip div{display:grid;grid-template-columns:minmax(160px,.95fr) 1.45fr auto;gap:12px;align-items:baseline;padding:11px 14px;border-top:1px solid var(--line);font-size:13px}
+.trip div:first-child{border-top:0}
+.trip b{font-weight:500;color:var(--text);font-size:13px}
+.trip span{color:var(--text-dim);line-height:1.45}
+.trip em{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:11.5px;color:var(--accent-h);white-space:nowrap}
+@media (max-width:720px){.trip div{grid-template-columns:1fr auto;row-gap:2px}.trip div span{grid-column:1/-1}.avail a{margin-left:0}}
 .pills span{font-family:"JetBrains Mono",monospace;font-size:18px;color:#E9EEF2;border:1px solid rgba(233,238,242,.24);
   border-radius:100px;padding:13px 22px;background:rgba(8,12,16,.55);backdrop-filter:blur(6px)}
 .pills span b{color:var(--accent);font-weight:500}
@@ -829,20 +859,20 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .cb.cb-solo .cb-form .btn{width:100%}
 
 
-/* cookie */
-.cookie{position:relative;z-index:88;display:none;gap:14px;align-items:center;justify-content:space-between;
-  margin:calc(var(--hdr-h) + 8px) auto 0;width:min(1320px,100% - 36px);
-  background:rgba(23,31,38,.97);border:1px solid var(--line);border-radius:14px;padding:12px 16px;
-  box-shadow:0 12px 40px rgba(0,0,0,.35);backdrop-filter:blur(12px)}
+/* cookie — компактная полоса, ~58 px на десктопе и ~112 px на мобильном */
+.cookie{position:relative;z-index:88;display:none;gap:10px;align-items:center;justify-content:space-between;
+  margin:calc(var(--hdr-h) + 6px) auto 0;width:min(1320px,100% - 36px);
+  background:rgba(23,31,38,.97);border:1px solid var(--line);border-radius:12px;padding:8px 12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);backdrop-filter:blur(12px)}
 .cookie[hidden]{display:none}
 html.ck-pending .cookie{display:flex}
-.cookie p{margin:0;font-size:12.5px;line-height:1.45;color:var(--text-dim);max-width:78ch}
+.cookie p{margin:0;font-size:11.5px;line-height:1.4;color:var(--text-dim);max-width:84ch}
 .cookie a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
-.cookie-actions{display:flex;gap:8px;flex:0 0 auto;align-items:center}
-.cookie .btn{flex:0 0 auto;padding:10px 16px;font-size:13px;box-shadow:none}
-.cookie .btn.ghost{padding:9px 14px}
-html.ck-pending .hero{height:calc(100svh - 76px)}
-@media (max-width:720px){html.ck-pending .hero{height:calc(100svh - 142px)}}
+.cookie-actions{display:flex;gap:6px;flex:0 0 auto;align-items:center}
+.cookie .btn{flex:0 0 auto;padding:7px 12px;font-size:12px;box-shadow:none;border-radius:8px}
+.cookie .btn.ghost{padding:6px 11px}
+html.ck-pending .hero{height:calc(100svh - 58px)}
+@media (max-width:720px){html.ck-pending .hero{height:calc(100svh - 112px)}}
 
 /* модальное окно брони */
 body.modal-open{overflow:hidden}
@@ -881,10 +911,10 @@ body.modal-open{overflow:hidden}
   .pills span{display:inline-flex;align-items:center;justify-content:center;width:min(100%,290px);text-align:center}
   .hero .cta{flex-direction:column;align-items:center;gap:10px}
   .hero .cta .btn{width:min(100%,290px)}
-  .cookie{margin-top:calc(var(--hdr-h) + 8px);width:calc(100% - 20px);flex-wrap:wrap;gap:10px;padding:12px 14px}
-  .cookie p{font-size:12px;max-width:none}
+  .cookie{margin-top:calc(var(--hdr-h) + 6px);width:calc(100% - 16px);flex-wrap:wrap;gap:8px;padding:8px 10px}
+  .cookie p{font-size:11px;max-width:none}
   .cookie-actions{width:100%}
-  .cookie-actions .btn{flex:1}
+  .cookie-actions .btn{flex:1;padding:6px 8px;font-size:11.5px}
 }
 /* компактный обратный звонок */
 .cb-mini{margin-top:18px;padding:14px 16px;border-radius:14px;gap:12px;background:var(--panel);border:1px solid var(--line)}
@@ -1284,13 +1314,13 @@ body.modal-open{overflow:hidden}
       <span class="brand-t">ЧИП<b>СКЛАД</b></span>
     </a>
     <nav class="nav" aria-label="Основная навигация">
-      <a href="#who">Кому</a>
-      <a href="#tariffs">Цены</a>
+      <a href="uslugi.html">Услуги</a>
+      <a href="tarify.html">Цены</a>
       <a href="#picker">Калькулятор</a>
-      <a href="#photos">Фото</a>
-      <a href="#map">Проезд</a>
-      <a href="#how">Бронь</a>
-      <a href="#faq">Вопросы</a>
+      <a href="proezd.html">Проезд</a>
+      <a href="otzyvy.html">Отзывы</a>
+      <a href="voprosy.html">Вопросы</a>
+      <a href="o-kompanii.html">О нас</a>
     </nav>
     <div class="hdr-right">
       <a class="hdr-rate" href="#reviews" aria-label="Отзывы клиентов: 4,4 из 5, 35 оценок на Яндекс Картах">
@@ -1299,25 +1329,25 @@ body.modal-open{overflow:hidden}
         <b>4,4</b>
         <i>35 отзывов</i>
       </a>
-      <a class="hdr-tel" href="tel:+74957553015">+7 495 755-30-15</a>
-      <a class="btn btn-sm" href="#order">Забронировать</a>
+      <a class="hdr-tel" href="tel:+74957553015" data-goal="phone_click">+7 495 755-30-15</a>
+      <a class="btn btn-sm" href="#order" data-goal="book_click">Забронировать</a>
       <button class="burger" type="button" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><span></span></button>
     </div>
   </div>
 </header>
 
 <nav class="mnav" id="mnav" aria-label="Мобильное меню">
-  <a href="#who">Кому</a>
-  <a href="#tariffs">Цены</a>
+  <a href="uslugi.html">Услуги</a>
+  <a href="tarify.html">Цены</a>
   <a href="#picker">Калькулятор</a>
-  <a href="#photos">Фото</a>
-  <a href="#map">Проезд</a>
-  <a href="#how">Бронь</a>
-  <a href="#faq">Вопросы</a>
+  <a href="proezd.html">Проезд</a>
+  <a href="otzyvy.html">Отзывы</a>
+  <a href="voprosy.html">Вопросы</a>
+  <a href="o-kompanii.html">О нас</a>
   <a class="mnav-rate" href="#reviews"><span aria-hidden="true">★★★★★</span> 4,4 · 35 отзывов</a>
   <a href="https://wa.me/74957553015" target="_blank" rel="noopener" data-goal="messenger_click">WhatsApp</a>
   <a href="https://t.me/+79037553015" target="_blank" rel="noopener" data-goal="messenger_click">Telegram</a>
-  <a class="mnav-tel" href="tel:+74957553015">+7 495 755-30-15</a>
+  <a class="mnav-tel" href="tel:+74957553015" data-goal="phone_click">+7 495 755-30-15</a>
 </nav>
 
 <div class="cookie" id="cookie" role="region" aria-label="Настройки cookie" hidden>
@@ -1362,10 +1392,10 @@ body.modal-open{overflow:hidden}
         <span>30 м² <b>16 900 ₽</b> <i>в месяц</i></span>
       </div>
       <div class="cta">
-        <a class="btn" href="#order">Забронировать контейнер</a>
+        <a class="btn" href="#order" data-goal="book_click">Забронировать контейнер</a>
         <a class="btn ghost" href="#tariffs">Смотреть тарифы</a>
       </div>
-      <div class="badge-low"><i></i>Своя площадка с 2012 года</div>
+      <div class="badge-low"><i></i>Своя площадка в Ржавках — с 2020 года</div>
     </div>
   </div>
 </section>
@@ -1391,7 +1421,7 @@ body.modal-open{overflow:hidden}
           <li>Около 11 европаллет или две «Газели» груза</li>
           <li>Мебель, техника, шины, велосипеды, инструмент</li>
         </ul>
-        <a class="btn" href="#order" data-size="15">Забронировать контейнер</a>
+        <a class="btn" href="#order" data-goal="book_click" data-size="15">Забронировать контейнер</a>
       </div>
 
       <div class="tariff hot">
@@ -1406,11 +1436,35 @@ body.modal-open{overflow:hidden}
           <li>Мебель из трёхкомнатной квартиры, оборудование</li>
           <li>Стройматериалы, стеллажи, торговое оборудование</li>
         </ul>
-        <a class="btn" href="#order" data-size="30">Забронировать контейнер</a>
+        <a class="btn" href="#order" data-goal="book_click" data-size="30">Забронировать контейнер</a>
       </div>
     </div>
 
     <p class="dep-note rv">Депозит — от 10 000 ₽. Доставка — от 10 000 ₽, упаковка и грузчики — по согласованию.</p>
+
+    <div class="avail rv">
+      <i aria-hidden="true"></i>
+      <b>Свободно 8 из 24 контейнеров</b>
+      <span>5 × 15 м² и 3 × 30 м² · данные на 10 декабря 2025 · бронь без предоплаты держим 7 дней</span>
+      <a href="#order">Забронировать →</a>
+    </div>
+
+    <h3 class="sub-h">Что оплачивается отдельно</h3>
+    <div class="xtab-wrap rv">
+      <table class="xtab">
+        <caption class="vh">Дополнительные услуги и их стоимость</caption>
+        <thead><tr><th scope="col">Услуга</th><th scope="col">Цена</th><th scope="col">Что входит и когда нужно</th></tr></thead>
+        <tbody>
+          <tr><td>Доставка контейнера</td><td><b>10 000 ₽</b><small>до 30 км от площадки</small></td><td>Москва в пределах МКАД, Химки, Зеленоград, Солнечногорск. Дальше — +45 ₽ за км в одну сторону. Если свой транспорт — платите только за место.</td></tr>
+          <tr><td>Замок навесной</td><td><b>1 500 ₽</b><small>или свой</small></td><td>Два ключа, ключи остаются только у арендатора. Свой замок — без доплаты.</td></tr>
+          <tr><td>Погрузка и разгрузка</td><td><b>2 500 ₽ / час</b><small>два грузчика, минимум 1 час</small></td><td>Считаем по факту на месте. Этажность и лифт уточняем заранее, чтобы не пересчитывать.</td></tr>
+          <tr><td>Страхование имущества</td><td><b>0,5 % в месяц</b><small>от оценки, минимум 500 ₽</small></td><td>По желанию: мебель, техника, товарный запас. Оценку фиксируем в описи при заезде.</td></tr>
+          <tr><td>Уборка после выезда</td><td><b>2 000 ₽</b></td><td>Только если бокс сдан неубранным — предупреждаем заранее и не списываем из депозита молча.</td></tr>
+          <tr><td>Свет, доступ 24/7, парковка</td><td><b>0 ₽</b><small>входит в аренду</small></td><td>Без счётчиков и «сервисных сборов».</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="xtab-note">Цены действуют с 1 декабря 2025 года. В счёт попадает только то, что согласовали до начала работ: сумму допуслуг называем письменно в заявке.</p>
 
     
 
@@ -1592,7 +1646,7 @@ body.modal-open{overflow:hidden}
         </div>
         <hr>
         <p class="micro" id="oHint">Отметьте вещи выше, и я покажу, какой контейнер подойдёт.</p>
-        <a class="btn" id="oTel" href="#order">Забронировать контейнер</a>
+        <a class="btn" id="oTel" href="#order" data-goal="book_click">Забронировать контейнер</a>
         <p class="micro">Площадь и объём считаем с запасом на проходы: около 70% от размеров контейнера. Точный размер подтвердим на площадке.</p>
       </div>
     </div>
@@ -1802,13 +1856,13 @@ body.modal-open{overflow:hidden}
     <div class="about rv">
       <div class="about-text rv-i">
         <span class="kicker">О нас</span>
-        <h2>Контейнерный склад в Зеленограде с 2012 года</h2>
-        <p>«Чипсклад» занимается хранением с 2012 года. У нас своя площадка на Ленинградском шоссе, 37-м километре: контейнеры на 15 и 30 м², охрана, видеонаблюдение и доступ круглосуточно после договора.</p>
+        <h2>Контейнерный склад рядом с Зеленоградом</h2>
+        <p>«Чипсклад» сдаёт контейнеры под хранение с 2020 года — с этой даты работает ИП Виноградов Д. А. Площадка своя, на Ленинградском шоссе, 37-м километре: контейнеры на 15 и 30 м², охрана, видеонаблюдение и доступ круглосуточно после договора.</p>
         <p>Контейнеры без отопления, поэтому аренда дешевле отапливаемых складов. Работаем с физлицами, ИП и ООО, выдаём закрывающие документы. Показываем контейнер до оплаты и ключи оставляем только вам.</p>
         <a class="btn ghost" href="o-kompanii.html">Подробнее о компании</a>
       </div>
       <div class="about-facts rv-i">
-        <div><b>2012</b><span>год основания</span></div>
+        <div><b>2020</b><span>год регистрации ИП</span></div>
         <div><b>15 и 30</b><span>метров, два размера</span></div>
         <div><b>24/7</b><span>доступ после договора</span></div>
         <div><b>37 км</b><span>Ленинградского шоссе</span></div>
@@ -1888,6 +1942,15 @@ body.modal-open{overflow:hidden}
         <iframe src="https://yandex.ru/map-widget/v1/?ll=37.242292%2C56.001449&z=17&pt=37.242292%2C56.001449%2Cpm2rdm&l=map" title="Площадка на карте: Ленинградское шоссе, 37-й километр, строение 1, Ржавки" loading="lazy" allowfullscreen></iframe>
       </div>
     </div>
+
+    <div class="trip rv" aria-label="Сколько ехать до площадки">
+      <div><b>МКАД → площадка</b><span>37 км по Ленинградскому шоссе (М-10) в сторону Солнечногорска, поворот на Ржавки</span><em>35–45 мин</em></div>
+      <div><b>То же в час пик</b><span>Будни 7:30–10:00 и 17:00–20:00 — пробка на выезде из Москвы</span><em>1,5–2 часа</em></div>
+      <div><b>Метро «Ховрино»</b><span>На машине или такси: М-11 / М-10, 30 км. Это ближайшая станция метро</span><em>35–50 мин</em></div>
+      <div><b>Электричка / МЦД-3</b><span>С Ленинградского вокзала или от Ховрино до ст. «Подрезково», далее 4 км на такси</span><em>40–55 мин всего</em></div>
+      <div><b>Метро «Речной вокзал»</b><span>Автобус до Химок, далее такси. Дешевле, но дольше — считайте 1,5 часа</span><em>~1,5 часа</em></div>
+    </div>
+    <p class="xtab-note">Время — по Яндекс Картам в обычный день, без учёта ремонта и снегопада. Если едете за 100 км, позвоните: подскажем, когда выезжать, чтобы не стоять в пробке.</p>
   </div>
 </section>
 
@@ -1947,7 +2010,7 @@ body.modal-open{overflow:hidden}
         <span class="kicker">Заявка</span>
         <h2 style="font-size:clamp(24px,3.2vw,40px)">Забронируйте контейнер</h2>
         <p style="margin-top:16px;color:var(--text-dim);max-width:44ch">Скажите размер и когда планируете заехать. Подтвердим наличие, пришлём договор и посчитаем итог, без навязывания лишнего.</p>
-        <a class="tel-big" href="tel:+74957553015">
+        <a class="tel-big" href="tel:+74957553015" data-goal="phone_click">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg>
           +7 495 755-30-15
         </a>
@@ -1956,7 +2019,7 @@ body.modal-open{overflow:hidden}
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg> Договор в офисе или удалённо</div>
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg> Документы для ИП и ООО</div>
         </div>
-        <a class="btn" href="#order" style="margin-top:20px">Забронировать контейнер</a>
+        <a class="btn" href="#order" data-goal="book_click" style="margin-top:20px">Забронировать контейнер</a>
         <div class="msgr-row" style="margin-top:16px">
           <a href="https://wa.me/74957553015" target="_blank" rel="noopener" data-goal="messenger_click">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
@@ -1983,7 +2046,7 @@ body.modal-open{overflow:hidden}
           <p class="form-err" id="cbErr" hidden>Укажите телефон полностью и отметьте согласие.</p>
           <button class="btn ghost" type="submit">Написать в WhatsApp</button>
         </form>
-        <p class="cb-ok" role="status" hidden>Открыли WhatsApp — отправьте сообщение, и мы ответим. Если не открылось: <a href="tel:+74957553015">+7 495 755-30-15</a>.</p>
+        <p class="cb-ok" role="status" hidden>Открыли WhatsApp — отправьте сообщение, и мы ответим. Если не открылось: <a href="tel:+74957553015" data-goal="phone_click">+7 495 755-30-15</a>.</p>
         <p class="cb-note">Откроется WhatsApp. Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
       </div>
     </div>
@@ -2008,7 +2071,7 @@ body.modal-open{overflow:hidden}
       </div>
       <div>
         <h3>Связаться</h3>
-        <p><a href="tel:+74957553015">+7 495 755-30-15</a><br>
+        <p><a href="tel:+74957553015" data-goal="phone_click">+7 495 755-30-15</a><br>
         <a href="https://wa.me/74957553015" target="_blank" rel="noopener" data-goal="messenger_click">WhatsApp</a>,
         <a href="https://t.me/+79037553015" target="_blank" rel="noopener" data-goal="messenger_click">Telegram</a><br>
         <a href="mailto:info@cheapsklad.ru">info@cheapsklad.ru</a></p>
@@ -2017,17 +2080,20 @@ body.modal-open{overflow:hidden}
       <div>
         <h3>Разделы</h3>
         <div class="foot-links">
-          <a href="#cold">Холод</a>
-          <a href="#site">Площадка</a>
-          <a href="#about">О нас</a>
-          <a href="#reviews">Отзывы</a>
-          <a href="#online">Договор онлайн</a>
+          <a href="uslugi.html">Услуги</a>
+          <a href="tarify.html">Цены и тарифы</a>
+          <a href="podbor-konteynera.html">Подбор размера</a>
+          <a href="proezd.html">Проезд</a>
+          <a href="#reviews">Отзывы на странице</a>
         </div>
       </div>
       <div>
         <h3>Компания</h3>
         <div class="foot-links">
           <a href="o-kompanii.html">О компании</a>
+          <a href="otzyvy.html">Отзывы</a>
+          <a href="voprosy.html">Вопросы и ответы</a>
+          <a href="kontakty.html">Контакты</a>
           <a href="franshiza.html">Инвесторам</a>
           <a href="stati/index.html">Статьи</a>
         </div>
@@ -2037,7 +2103,7 @@ body.modal-open{overflow:hidden}
         <div class="foot-links">
           <a href="oferta.html">Оферта</a>
           <a href="privacy.html">Персональные данные</a>
-          <a href="#faq">Вопросы</a>
+          <a href="karta-sajta.html">Карта сайта</a>
           <a href="#" id="cookieSettings">Настройки cookie</a>
         </div>
         <p style="margin-top:14px;font-size:12.5px;color:var(--text-mute)">Cookie и Яндекс Метрика — только с вашего согласия.</p>
@@ -2045,18 +2111,18 @@ body.modal-open{overflow:hidden}
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2012-2026 Чипсклад. Все права защищены.</span>
+      <span>© 2020–2026 Чипсклад. Все права защищены.</span>
       <span>Некоторые изображения на сайте сгенерированы для оформления.</span>
     </div>
   </div>
 </footer>
 
 <div class="qbar" role="region" aria-label="Быстрая связь">
-  <a class="qbar-tel" href="tel:+74957553015">
+  <a class="qbar-tel" href="tel:+74957553015" data-goal="phone_click">
     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg>
     Позвонить
   </a>
-  <a class="qbar-book" href="#order">Забронировать</a>
+  <a class="qbar-book" href="#order" data-goal="book_click">Забронировать</a>
 </div>
 
 <nav class="msgr" aria-label="Написать в мессенджер">
@@ -2104,6 +2170,7 @@ body.modal-open{overflow:hidden}
   </div>
 </div>
 
+<script src="assets/site.js" defer></script>
 <script src="assets/click-guard.js"></script>
 
 
@@ -2519,7 +2586,7 @@ body.modal-open{overflow:hidden}
   }
 
   document.addEventListener('click', function (e) {
-    var opener = e.target.closest('a[href="#order"]');
+    var opener = e.target.closest('a[href="#order" data-goal="book_click"]');
     if (opener) {
       e.preventDefault();
       open(opener.getAttribute('data-size') || '');
@@ -2632,6 +2699,26 @@ body.modal-open{overflow:hidden}
     }
   }, { threshold: [0, 0.35, 0.6] });
   io.observe(hero);
+})();
+</script>
+<script>
+/* Цели Метрики для рекламы: отправка формы и параметры заявки.
+   Слушатель в фазе перехвата — срабатывает раньше отправителя формы. */
+(function () {
+  var MID = 22301821;
+  function goal(name, params) {
+    try { if (typeof window.ym === 'function') { window.ym(MID, 'reachGoal', name, params || {}); } } catch (e) {}
+  }
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.tagName !== 'FORM') { return; }
+    var size = '';
+    var sel = f.querySelector('[name="size"],[name="b-size"]');
+    if (sel) { size = sel.value || (sel.options && sel.selectedIndex > -1 ? sel.options[sel.selectedIndex].text : ''); }
+    var q = '';
+    try { q = new URLSearchParams(location.search).get('utm_source') || ''; } catch (err) {}
+    goal('form_submit', { form: f.id || 'form', size: size, utm_source: q });
+  }, true);
 })();
 </script>
 <script src="assets/cookie.js" defer></script>
