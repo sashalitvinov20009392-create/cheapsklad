@@ -762,22 +762,15 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 /* фото */
 #photos .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
-#photos .g-lead{grid-column:span 2;grid-row:span 2}
 #photos figure{margin:0;position:relative;overflow:hidden;
   border-radius:16px;border:1px solid var(--line);background:var(--panel)}
 #photos img{display:block;width:100%;height:clamp(150px,19vh,215px);object-fit:cover}
 #photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 13px 10px;font-size:12.5px;
   color:#EAF0F4;background:linear-gradient(180deg,rgba(8,12,16,0),rgba(8,12,16,.86));text-shadow:0 1px 2px rgba(0,0,0,.6)}
-/* крупная карточка: снимок заполняет две строки сетки */
-@media (min-width:901px){
-  #photos .g-lead img{position:absolute;inset:0;width:100%;height:100%;object-position:50% 42%}
-}
 @media (max-width:900px){
   #photos .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:0}
-  #photos .g-lead{grid-column:span 2}
   #photos figure{min-width:0}
   #photos img{width:100%;height:150px}
-  #photos .g-lead img{height:200px}
   #photos figcaption{font-size:11px;padding:14px 10px 8px}
 }
 /* отзывы */
@@ -1699,14 +1692,6 @@ body.modal-open{overflow:hidden}
       <h2>Как выглядит площадка</h2>
     </div>
     <div class="gallery rv">
-      <figure class="g-lead">
-        <img src="assets/g-livery-1400.webp"
-             srcset="assets/g-livery-560.webp 560w, assets/g-livery-800.webp 800w, assets/g-livery-1400.webp 1400w"
-             sizes="(max-width:900px) 300px, (min-width:1224px) 600px, 46vw"
-             width="1400" height="933" loading="lazy" decoding="async"
-             alt="Оранжевый контейнер «Чипсклад» с логотипом на борту на площадке в Зеленограде">
-        <figcaption>Контейнер с логотипом</figcaption>
-      </figure>
       <figure>
         <img src="assets/g-row.webp" width="800" height="600" loading="lazy" decoding="async" alt="Ряды контейнеров на площадке в Зеленограде">
         <figcaption>Ряды контейнеров</figcaption>
