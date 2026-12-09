@@ -129,10 +129,27 @@ p{margin:0}
 
 /* герой: контейнер, ворота распахиваются, внутри аккуратный склад */
 .hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#0B1116;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(ellipse 58% 40% at 50% 41%,rgba(108,124,130,.20),rgba(108,124,130,0) 70%),
+    radial-gradient(ellipse 26% 22% at 50% 45%,rgba(240,144,48,.10),rgba(240,144,48,0) 72%),
+    radial-gradient(ellipse 54% 12% at 50% 64%,rgba(189,108,52,.10),rgba(189,108,52,0) 72%),
+    radial-gradient(ellipse 90% 30% at 50% 100%,rgba(120,140,148,.05),transparent 70%),
+    linear-gradient(180deg,#090e12 0%,#0e1519 40%,#0b1115 72%,#080c0f 100%)}
+.hero-bg::before{content:"";position:absolute;inset:0;opacity:.055;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 82% 74% at 50% 44%,transparent 48%,rgba(4,7,9,.52) 100%)}
+.hero-halo{position:absolute;left:50%;top:45%;width:44%;height:32%;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,176,102,.32),rgba(255,176,102,0) 68%);
+  filter:blur(52px);opacity:0;transition:opacity 2.4s var(--ease);will-change:opacity}
+.hero.is-open .hero-halo{opacity:.65}
 .hero-scene{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
   width:min(92vw,1320px);aspect-ratio:1370/391;z-index:1;pointer-events:none;
   perspective:calc(min(92vw,1320px) * 1.15);perspective-origin:49.8% 52%}
 .scene-body{position:absolute;inset:0;display:block;width:100%;height:100%;
+  background:url("data:image/webp;base64,UklGRuoAAABXRUJQVlA4WAoAAAAQAAAAJwAACgAAQUxQSGYAAAAFcFzbtprcd2O4lcAwI9IIrVHazygzanCXi9urICImYNK9tuNrbIQu581gH+HZrsg2dYp41na1Gw/hczorxCe7/sKudjXgCjHwzZ/FAEeXyMElCjYSHYjltXAS/NRy+KzK/EIHiipWUDggXgAAADAEAJ0BKigACwA+wValTaeko6IqqADwGAlnAMssFm1p6KCtN73EUacEaAD+3FccT/2fIX6nqkeahnHCR3bJ8CNC8PClxPh7v/uyhgJ1LGWTeqG9TdLVu0FzadHQAAA=") center/100% 100% no-repeat;
   filter:drop-shadow(0 34px 54px rgba(0,0,0,.62)) brightness(1.15) contrast(1.08) saturate(1.12) sepia(.05)}
 /* z-index 9/10/12: иначе фильтр .scene-body во время распахивания перекрывает интерьер */
 .scene-interior{position:absolute;left:35.04%;top:4.6%;width:29.56%;height:89.51%;z-index:9;overflow:hidden;background:#070b0d}
@@ -162,7 +179,7 @@ p{margin:0}
   filter:blur(16px);opacity:0;transition:opacity 2.2s var(--ease);mix-blend-mode:screen}
 .hero-scene.is-open .scene-spill{opacity:1}
 @media (prefers-reduced-motion: reduce){
-  .door,.hero-scene.is-open .door,.scene-interior-img,.scene-interior::before,.scene-spill{transition:none !important}
+  .door,.hero-scene.is-open .door,.scene-interior-img,.scene-interior::before,.scene-spill,.hero-halo{transition:none !important}
 }
 .veil{position:absolute;inset:0;z-index:3;pointer-events:none;
   background:
@@ -897,9 +914,11 @@ body.modal-open{overflow:hidden}
 }
 @media (max-width:600px){.rev-rate p{display:none}.rev-rate-score{margin-right:auto}}@media (max-width:720px){
   .hero-scene{top:31%;width:116vw;max-width:none;perspective:calc(116vw * 1.15)}
+  .hero-halo{top:40%;width:62%;height:26%}
 }
 @media (max-width:480px){
   .hero-scene{top:38%;width:140vw;perspective:calc(140vw * 1.15)}
+  .hero-halo{top:38%;width:84%;height:18%}
 }
 /* короткий экран: контейнер не должен залезать на подзаголовок и тарифы */
 @media (min-width:721px) and (max-height:780px){
@@ -1259,6 +1278,7 @@ body.modal-open{overflow:hidden}
 
 <!-- ГЕРОЙ: двери открываются -->
 <section class="hero" id="hero" aria-label="Контейнеры под склад в Зеленограде">
+  <div class="hero-bg" aria-hidden="true"><span class="hero-halo"></span></div>
   <div class="hero-scene" id="heroScene">
     <img class="scene-body" src="assets/hero-container-cut-1370.webp"
          srcset="assets/hero-container-cut-960.webp 960w, assets/hero-container-cut-1100.webp 1100w, assets/hero-container-cut-1370.webp 1370w"
@@ -2504,19 +2524,39 @@ body.modal-open{overflow:hidden}
   var hero = document.getElementById('hero');
   if (!scene || !hero) { return; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function open() { scene.classList.add('is-open'); }
-  function shut() { scene.classList.remove('is-open'); }
-  if (reduce.matches || !('IntersectionObserver' in window)) { open(); return; }
+  function open() { scene.classList.add('is-open'); hero.classList.add('is-open'); }
+  function shut() { scene.classList.remove('is-open'); hero.classList.remove('is-open'); }
+  /* не начинаем распахивать, пока не загрузились сам контейнер и интерьер */
+  function ready() {
+    var imgs = [scene.querySelector('.scene-body'), scene.querySelector('.scene-interior-img')];
+    var waits = [];
+    imgs.forEach(function (img) {
+      if (!img) { return; }
+      waits.push(new Promise(function (resolve) {
+        var finish = function () { resolve(); };
+        if (img.complete && img.naturalWidth) { finish(); return; }
+        img.addEventListener('load', finish, { once: true });
+        img.addEventListener('error', finish, { once: true });
+      }));
+    });
+    return Promise.all(waits);
+  }
+  if (reduce.matches || !('IntersectionObserver' in window)) { ready().then(open); return; }
   var timer = 0;
   var inView = false;
+  function schedule() {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () {
+      ready().then(function () { if (inView) { open(); } });
+    }, 700);
+  }
   var io = new IntersectionObserver(function (entries) {
     var e = entries[0];
     if (!e) { return; }
     if (e.isIntersecting && e.intersectionRatio >= 0.35) {
       if (!inView) {
         inView = true;
-        window.clearTimeout(timer);
-        timer = window.setTimeout(open, 700);
+        schedule();
       }
     } else if (!e.isIntersecting && inView) {
       inView = false;
