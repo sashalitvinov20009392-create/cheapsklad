@@ -50,5 +50,8 @@
     }
   };
 
+  if (stored() !== '1' && stored() !== '0') {
+    document.documentElement.classList.add('ck-pending');
+  }
   if (stored() === '1') { load(); }
 })();

@@ -18,7 +18,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Контейнер под склад Чипсклад с логотипом на борту">
-<link rel="preload" as="image" href="assets/hero-container-cut-1370.webp" imagesrcset="assets/hero-container-cut-960.webp 960w, assets/hero-container-cut-1100.webp 1100w, assets/hero-container-cut-1370.webp 1370w" imagesizes="(min-width:1200px) 1320px, (max-width:480px) 140vw, (max-width:720px) 116vw, 94vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-container-cut-1370.webp" imagesrcset="assets/hero-container-cut-960.webp 960w, assets/hero-container-cut-1100.webp 1100w, assets/hero-container-cut-1370.webp 1370w" imagesizes="(min-width:1200px) 1320px, (max-width:480px) 200vw, (max-width:720px) 190vw, 94vw" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero-interior.webp" fetchpriority="low">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Crect%20width%3D%2740%27%20height%3D%2740%27%20fill%3D%27%2310161B%27%2F%3E%3Cpath%20d%3D%27M6%2014h22v14H6z%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M28%2018h6v10h-6%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M11%2014v14M17%2014v14M23%2014v14%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%271.4%27%2F%3E%3C%2Fsvg%3E">
 <link rel="preload" href="assets/fonts/unbounded-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -826,18 +826,19 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 
 
 /* cookie */
-.cookie{position:relative;z-index:88;display:flex;gap:14px;align-items:center;justify-content:space-between;
+.cookie{position:relative;z-index:88;display:none;gap:14px;align-items:center;justify-content:space-between;
   margin:calc(var(--hdr-h) + 8px) auto 0;width:min(1320px,100% - 36px);
   background:rgba(23,31,38,.97);border:1px solid var(--line);border-radius:14px;padding:12px 16px;
   box-shadow:0 12px 40px rgba(0,0,0,.35);backdrop-filter:blur(12px)}
 .cookie[hidden]{display:none}
+html.ck-pending .cookie{display:flex}
 .cookie p{margin:0;font-size:12.5px;line-height:1.45;color:var(--text-dim);max-width:78ch}
 .cookie a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
 .cookie-actions{display:flex;gap:8px;flex:0 0 auto;align-items:center}
 .cookie .btn{flex:0 0 auto;padding:10px 16px;font-size:13px;box-shadow:none}
 .cookie .btn.ghost{padding:9px 14px}
-body.ck-open .hero{height:calc(100svh - 76px)}
-@media (max-width:720px){body.ck-open .hero{height:calc(100svh - 142px)}}
+html.ck-pending .hero{height:calc(100svh - 76px)}
+@media (max-width:720px){html.ck-pending .hero{height:calc(100svh - 142px)}}
 
 /* модальное окно брони */
 body.modal-open{overflow:hidden}
@@ -944,7 +945,7 @@ body.modal-open{overflow:hidden}
   .hero .cta{margin-top:12px;gap:10px}
   .hero .cta .btn{font-size:15px;padding:13px 18px}
   .hero .sub{margin-top:8px}
-  body.ck-open .hero-scene{top:40%;width:min(170vw,700px);perspective:calc(min(170vw,700px) * 1.15)}
+  html.ck-pending .hero-scene{top:40%;width:min(170vw,700px);perspective:calc(min(170vw,700px) * 1.15)}
 }
 @media (max-width:480px){
   .hero-scene{top:42%;width:min(200vw,800px);perspective:calc(min(200vw,800px) * 1.15)}
@@ -965,8 +966,8 @@ body.modal-open{overflow:hidden}
 }
 @media (max-width:720px) and (max-height:740px){
   .hero-scene{top:43%;width:min(130vw,520px);max-width:none;perspective:calc(min(130vw,520px) * 1.15)}
-  body.ck-open .hero{height:calc(100svh - 142px + 170px)}
-  body.ck-open .hero-scene{top:44%;width:min(130vw,520px);perspective:calc(min(130vw,520px) * 1.15)}
+  html.ck-pending .hero{height:calc(100svh - 142px + 170px)}
+  html.ck-pending .hero-scene{top:44%;width:min(130vw,520px);perspective:calc(min(130vw,520px) * 1.15)}
   .hero .veil{background:linear-gradient(180deg,rgba(8,12,16,.9) 0%,rgba(8,12,16,.56) 22%,rgba(8,12,16,.38) 34%,rgba(8,12,16,.58) 50%,rgba(8,12,16,.9) 70%,#080c10 100%)}
 }</style>
 
@@ -1331,11 +1332,11 @@ body.modal-open{overflow:hidden}
   <div class="hero-scene" id="heroScene">
     <img class="scene-body" src="assets/hero-container-cut-1370.webp"
          srcset="assets/hero-container-cut-960.webp 960w, assets/hero-container-cut-1100.webp 1100w, assets/hero-container-cut-1370.webp 1370w"
-         sizes="(min-width:1200px) 1320px, (max-width:480px) 140vw, (max-width:720px) 116vw, 94vw" width="1370" height="391"
+         sizes="(min-width:1200px) 1320px, (max-width:480px) 200vw, (max-width:720px) 190vw, 94vw" width="1370" height="391"
          alt="Контейнер «Чипсклад» цвета сланец с охристой полосой на площадке в Зеленограде"
          fetchpriority="high" decoding="async">
     <div class="scene-interior" aria-hidden="true">
-      <img class="scene-interior-img" src="assets/hero-interior.webp" width="600" height="600" alt="" loading="eager" decoding="async">
+      <img class="scene-interior-img" src="assets/hero-interior.webp" width="540" height="540" alt="" loading="eager" decoding="async">
     </div>
     <div class="scene-doors" aria-hidden="true">
       <div class="door door-l"><img src="assets/hero-door-left.webp" width="200" height="342" alt="" decoding="async"></div>
@@ -1376,7 +1377,7 @@ body.modal-open{overflow:hidden}
 
     <div class="tariffs rv">
       <div class="tariff">
-<img class="tariff-img" src="assets/box-15m2.webp" width="1000" height="1000" loading="lazy" fetchpriority="low" alt="Схема контейнера 15 м²: двери 1,20 м, площадь 15 м², объём 35 м³">
+<img class="tariff-img" src="assets/box-15m2.webp" width="720" height="720" loading="lazy" fetchpriority="low" alt="Схема контейнера 15 м²: двери 1,20 м, площадь 15 м², объём 35 м³">
         <div class="size">15 м²</div>
         <div class="price num">12 900 ₽<small>в месяц</small></div>
         <div class="per num">860 ₽ за м² · 20-футовый контейнер 6,06 × 2,44 м</div>
@@ -1391,7 +1392,7 @@ body.modal-open{overflow:hidden}
 
       <div class="tariff hot">
         <span class="tag">Выгоднее за метр</span>
-<img class="tariff-img" src="assets/box-30m2.webp" width="1000" height="1000" loading="lazy" fetchpriority="low" alt="Схема контейнера 30 м²: длина 12 м, высота 2,7 м, площадь 30 м², объём 75 м³">
+<img class="tariff-img" src="assets/box-30m2.webp" width="720" height="720" loading="lazy" fetchpriority="low" alt="Схема контейнера 30 м²: длина 12 м, высота 2,7 м, площадь 30 м², объём 75 м³">
         <div class="size">30 м²</div>
         <div class="price num">16 900 ₽<small>в месяц</small></div>
         <div class="per num">563 ₽ за м² · 40-футовый контейнер 12,03 × 2,44 м</div>
@@ -1628,7 +1629,7 @@ body.modal-open{overflow:hidden}
           </div>
         </div>
       </div>
-      <div class="ph rv-i"><img src="assets/cold-storage.webp" width="1200" height="800" loading="lazy" fetchpriority="low" alt="Внутри контейнера: ровные стеллажи с коробками, проход и доступ 24/7"></div>
+      <div class="ph rv-i"><img src="assets/cold-storage.webp" width="900" height="600" loading="lazy" fetchpriority="low" alt="Внутри контейнера: ровные стеллажи с коробками, проход и доступ 24/7"></div>
     </div>
   </div>
 </section>

@@ -43,13 +43,15 @@
 
   var saved = choice();
   box.hidden = (saved === '1' || saved === '0');
-  if (!box.hidden) { document.body.classList.add('ck-open'); }
+  if (!box.hidden && !document.documentElement.classList.contains('ck-pending')) {
+    document.documentElement.classList.add('ck-pending');
+  }
 
   function choose(value) {
     if (window.ckConsent) { window.ckConsent.set(value); }
     else { try { localStorage.setItem(KEY, value); } catch (e) {} }
     box.hidden = true;
-    document.body.classList.remove('ck-open');
+    document.documentElement.classList.remove('ck-pending');
   }
 
   var accept = box.querySelector('[data-ck-accept]');
