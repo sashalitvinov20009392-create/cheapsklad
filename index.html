@@ -18,22 +18,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Контейнер под склад Чипсклад с логотипом на борту">
-<link rel="preload" as="image" href="assets/hero-container-cut-1370.webp" imagesrcset="assets/hero-container-cut-960.webp 960w, assets/hero-container-cut-1100.webp 1100w, assets/hero-container-cut-1370.webp 1370w" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-container-cut-1370.webp" imagesrcset="assets/hero-container-cut-960.webp 960w, assets/hero-container-cut-1100.webp 1100w, assets/hero-container-cut-1370.webp 1370w" imagesizes="(min-width:1200px) 1320px, (max-width:480px) 140vw, (max-width:720px) 116vw, 94vw" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero-interior.webp" fetchpriority="low">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Crect%20width%3D%2740%27%20height%3D%2740%27%20fill%3D%27%2310161B%27%2F%3E%3Cpath%20d%3D%27M6%2014h22v14H6z%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M28%2018h6v10h-6%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%272.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M11%2014v14M17%2014v14M23%2014v14%27%20fill%3D%27none%27%20stroke%3D%27%23F09030%27%20stroke-width%3D%271.4%27%2F%3E%3C%2Fsvg%3E">
-<link rel="preconnect" href="https://mc.yandex.ru" crossorigin>
-<link rel="dns-prefetch" href="https://mc.yandex.ru">
 <link rel="preload" href="assets/fonts/unbounded-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/golos-text-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/consent.js"></script>
 <script>
-  (function (m, e, t, r, i, k, a) {
-    m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
-    m[i].l = 1 * new Date();
-    for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
-    k = e.createElement(t); a = e.getElementsByTagName(t)[0];
-    k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
-  })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
-  ym(22301821, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
   /* при обновлении страницы всегда открываем первый экран */
   if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
   window.addEventListener('load', function () {
@@ -46,13 +37,12 @@
 @font-face{font-family:"Golos Text";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/golos-text-600.woff2") format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/jetbrains-mono-400.woff2") format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/jetbrains-mono-500.woff2") format("woff2")}
-@font-face{font-family:"Unbounded";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/unbounded-500.woff2") format("woff2")}
 @font-face{font-family:"Unbounded";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/unbounded-700.woff2") format("woff2")}
 
 :root{
   --canvas:#10161B;--panel:#171F26;--panel-2:#1D262E;--line:#2A353E;--line-soft:rgba(233,238,242,.08);
   --accent:#F09030;--accent-hover:#FFAB55;--accent-muted:rgba(240,144,48,.16);
-  --text:#E9EEF2;--text-dim:#9AA7B2;--text-mute:#6F7C87;
+  --text:#E9EEF2;--text-dim:#9AA7B2;--text-mute:#7C8A95;
   --ease:cubic-bezier(.22,.61,.36,1);--ease-out:cubic-bezier(.16,1,.3,1);
   --tshadow:0 1px 2px rgba(5,8,10,.95),0 3px 12px rgba(5,8,10,.78),0 10px 44px rgba(5,8,10,.75);
   --hdr-h:68px;
@@ -172,6 +162,8 @@ p{margin:0}
   perspective:calc(min(92vw,1320px) * 1.15);perspective-origin:49.8% 52%}
 .scene-body{position:absolute;inset:0;display:block;width:100%;height:100%;
   background:url("data:image/webp;base64,UklGRuoAAABXRUJQVlA4WAoAAAAQAAAAJwAACgAAQUxQSGYAAAAFcFzbtprcd2O4lcAwI9IIrVHazygzanCXi9urICImYNK9tuNrbIQu581gH+HZrsg2dYp41na1Gw/hczorxCe7/sKudjXgCjHwzZ/FAEeXyMElCjYSHYjltXAS/NRy+KzK/EIHiipWUDggXgAAADAEAJ0BKigACwA+wValTaeko6IqqADwGAlnAMssFm1p6KCtN73EUacEaAD+3FccT/2fIX6nqkeahnHCR3bJ8CNC8PClxPh7v/uyhgJ1LGWTeqG9TdLVu0FzadHQAAA=") center/100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2.4%,#000 97.6%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 2.4%,#000 97.6%,transparent 100%);
   filter:drop-shadow(0 34px 54px rgba(0,0,0,.62)) brightness(1.15) contrast(1.08) saturate(1.12) sepia(.05)}
 /* z-index 9/10/12: иначе фильтр .scene-body во время распахивания перекрывает интерьер */
 .scene-interior{position:absolute;left:35.04%;top:4.6%;width:29.56%;height:89.51%;z-index:9;overflow:hidden;background:#070b0d}
@@ -459,6 +451,13 @@ select:focus,.form input:focus{outline:none;border-color:var(--accent);box-shado
 .form .btn{width:100%;margin-top:6px}
 .form .fine{font-size:12.5px;color:var(--text-mute);margin-top:14px;line-height:1.5}
 .form .fine a{color:var(--text-dim);text-decoration:underline;text-underline-offset:2px}
+.consent{display:flex;align-items:flex-start;gap:9px;margin:12px 0 2px;font-size:12.5px;line-height:1.45;color:var(--text-dim)}
+.consent input{flex:0 0 auto;width:16px;height:16px;margin:2px 0 0;accent-color:var(--accent)}
+.consent a{color:var(--text-dim);text-decoration:underline;text-underline-offset:2px}
+.form-err{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#F08A7A}
+.cb-form .consent,.cb-form .form-err{flex:1 1 100%}
+.cb-form .consent input{flex:0 0 auto;width:16px;height:16px;min-width:16px;padding:0;border:0;background:none;box-shadow:none}
+.cb-form .consent span{flex:1 1 auto;min-width:0}
 .form .note2{font-size:12.5px;color:#8695A1;margin-top:10px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);line-height:1.5}
 .form .ok{display:none;margin-top:14px;padding:13px 15px;border-radius:11px;background:rgba(240,144,48,.1);
   border:1px solid rgba(240,144,48,.4);color:#FBD9B4;font-size:14px}
@@ -663,9 +662,9 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 
 @media (max-width:900px){
   .faq{columns:1}
-  #who .who{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
-  #who .who-card{min-width:78%;scroll-snap-align:start;display:block}
-  #who .who-card img{width:100%;height:110px;margin:0 0 6px}
+  #who .who{display:grid;grid-template-columns:1fr;gap:12px}
+  #who .who-card{min-width:0;display:block}
+  #who .who-card img{width:100%;height:150px;margin:0 0 6px}
   #site .feats{grid-template-columns:1fr 1fr}
   #cold .cols2{grid-template-columns:1fr 1fr}
   #cold .col-card{padding:11px}
@@ -675,14 +674,15 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   #cold .cold p{font-size:14px;line-height:1.45}
   #tariffs .cmp{display:none}
   #tariffs .sec-head .lede{display:none}
-  #tariffs .tariff{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;padding:11px 13px;align-items:start}
-  #tariffs .tariff-img{max-height:92px;grid-column:1;grid-row:1 / span 3;margin:0;align-self:center}
-  #tariffs .tariff > .size{grid-column:2;grid-row:1}
-  #tariffs .tariff > .price{grid-column:2;grid-row:2}
-  #tariffs .tariff > .per{grid-column:2;grid-row:3}
-  #tariffs .tariff > .stock{grid-column:2;grid-row:4}
-  #tariffs .tariff > ul{grid-column:1 / -1;grid-row:5;gap:4px}
-  #tariffs .tariff > .btn{grid-column:1 / -1;grid-row:6;margin-top:4px;padding:11px}
+  #tariffs .tariff{display:grid;grid-template-columns:1fr;gap:6px;padding:12px 13px;align-items:start}
+  #tariffs .tariff-img{width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:cover;
+    grid-column:1;grid-row:1;margin:0 0 6px;align-self:stretch}
+  #tariffs .tariff > .size{grid-column:1;grid-row:2}
+  #tariffs .tariff > .price{grid-column:1;grid-row:3}
+  #tariffs .tariff > .per{grid-column:1;grid-row:4}
+  #tariffs .tariff > .stock{grid-column:1;grid-row:5}
+  #tariffs .tariff > ul{grid-column:1;grid-row:6;gap:4px}
+  #tariffs .tariff > .btn{grid-column:1;grid-row:7;margin-top:4px;padding:11px}
   #tariffs .tariff .tag{font-size:9px;padding:6px 10px}
   #order .side-note{display:none}
   #order .form .note2{display:none}
@@ -692,8 +692,8 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 }
 @media (max-width:400px){
   .sec{padding:20px 0}
-  #tariffs .tariff{grid-template-columns:76px 1fr;padding:9px 11px;gap:8px}
-  #tariffs .tariff-img{max-height:76px}
+  #tariffs .tariff{grid-template-columns:1fr;padding:9px 11px;gap:8px}
+  #tariffs .tariff-img{max-height:none}
 
   #tariffs .sec-head h2{font-size:20px}
 
@@ -732,7 +732,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
 }
 
 @media (max-width:380px){
-  #tariffs .tariff{grid-template-columns:74px 1fr}
+  #tariffs .tariff{grid-template-columns:1fr}
   #tariffs .tariff > .size{font-size:19px}
   #tariffs .tariff > .price{font-size:17px}
   #tariffs .tariff > .per{display:none}
@@ -741,7 +741,7 @@ footer{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 30px;back
   #tariffs .tariff > .btn{grid-row:5}
   #tariffs .tariff li{font-size:12px}
   #tariffs .tariff li:nth-child(2){display:none}
-  #tariffs .tariff-img{grid-row:1 / span 2;max-height:74px}
+  #tariffs .tariff-img{grid-row:1;max-height:none}
 }
 
 @media (max-width:720px){
@@ -770,11 +770,11 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   #photos .g-lead img{position:absolute;inset:0;width:100%;height:100%;object-position:50% 42%}
 }
 @media (max-width:900px){
-  #photos .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;
-    scrollbar-width:none;-ms-overflow-style:none}
-  #photos .gallery::-webkit-scrollbar{display:none}
-  #photos figure{flex:0 0 auto;scroll-snap-align:start}
-  #photos img{width:auto;height:clamp(150px,22vh,200px)}
+  #photos .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:0}
+  #photos .g-lead{grid-column:span 2}
+  #photos figure{min-width:0}
+  #photos img{width:100%;height:150px}
+  #photos .g-lead img{height:200px}
   #photos figcaption{font-size:11px;padding:14px 10px 8px}
 }
 /* отзывы */
@@ -801,7 +801,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .rev-rate p i{font-style:normal;color:var(--text-mute);font-size:12.5px}
 .rev-rate .btn{margin-left:auto}
 @media (max-width:1100px){.revs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.revs{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.revs .rev{min-width:86%;scroll-snap-align:start}}
+@media (max-width:900px){.revs{display:grid;grid-template-columns:1fr;gap:12px}.revs .rev{min-width:0}}
 @media (max-width:720px){.rev-rate{gap:14px}.rev-rate .btn{margin-left:0;width:100%}}
 
 /* мобильная панель связи */
@@ -830,13 +830,18 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 
 
 /* cookie */
-.cookie{position:fixed;left:18px;bottom:18px;z-index:88;max-width:420px;display:flex;gap:12px;align-items:center;
-  background:rgba(23,31,38,.97);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
-  box-shadow:0 12px 40px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+.cookie{position:relative;z-index:88;display:flex;gap:14px;align-items:center;justify-content:space-between;
+  margin:calc(var(--hdr-h) + 8px) auto 0;width:min(1320px,100% - 36px);
+  background:rgba(23,31,38,.97);border:1px solid var(--line);border-radius:14px;padding:12px 16px;
+  box-shadow:0 12px 40px rgba(0,0,0,.35);backdrop-filter:blur(12px)}
 .cookie[hidden]{display:none}
-.cookie p{margin:0;font-size:12.5px;line-height:1.45;color:var(--text-dim)}
+.cookie p{margin:0;font-size:12.5px;line-height:1.45;color:var(--text-dim);max-width:78ch}
 .cookie a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
-.cookie .btn{flex:0 0 auto;padding:10px 16px;font-size:13px}
+.cookie-actions{display:flex;gap:8px;flex:0 0 auto;align-items:center}
+.cookie .btn{flex:0 0 auto;padding:10px 16px;font-size:13px;box-shadow:none}
+.cookie .btn.ghost{padding:9px 14px}
+body.ck-open .hero{height:calc(100svh - 76px)}
+@media (max-width:720px){body.ck-open .hero{height:calc(100svh - 142px)}}
 
 /* модальное окно брони */
 body.modal-open{overflow:hidden}
@@ -875,10 +880,10 @@ body.modal-open{overflow:hidden}
   .pills span{display:inline-flex;align-items:center;justify-content:center;width:min(100%,290px);text-align:center}
   .hero .cta{flex-direction:column;align-items:center;gap:10px}
   .hero .cta .btn{width:min(100%,290px)}
-  .cookie{left:0;right:0;bottom:0;max-width:none;border-radius:14px 14px 0 0;
-    padding:12px 14px calc(12px + env(safe-area-inset-bottom));gap:10px}
-  .cookie p{font-size:12px}
-  body.ck-open .qbar{display:none}
+  .cookie{margin-top:calc(var(--hdr-h) + 8px);width:calc(100% - 20px);flex-wrap:wrap;gap:10px;padding:12px 14px}
+  .cookie p{font-size:12px;max-width:none}
+  .cookie-actions{width:100%}
+  .cookie-actions .btn{flex:1}
 }
 /* компактный обратный звонок */
 .cb-mini{margin-top:18px;padding:14px 16px;border-radius:14px;gap:12px;background:var(--panel);border:1px solid var(--line)}
@@ -1120,7 +1125,7 @@ body.modal-open{overflow:hidden}
       "@id": "https://sashalitvinov20009392-create.github.io/cheapsklad/#container-15",
       "name": "Складской контейнер 15 м²",
       "description": "20-футовый контейнер 6,06 × 2,44 м, объём 35 м³. Охрана, видеонаблюдение, освещение площадки, доступ круглосуточно после договора.",
-      "image": "https://sashalitvinov20009392-create.github.io/cheapsklad/assets/size-15.webp",
+      "image": "https://sashalitvinov20009392-create.github.io/cheapsklad/assets/hero-interior.webp",
       "brand": {
         "@type": "Brand",
         "name": "Чипсклад"
@@ -1149,7 +1154,7 @@ body.modal-open{overflow:hidden}
       "@id": "https://sashalitvinov20009392-create.github.io/cheapsklad/#container-30",
       "name": "Складской контейнер 30 м²",
       "description": "40-футовый контейнер 12,03 × 2,44 м, объём 75 м³, до 22 европаллет. Охрана, видеонаблюдение, освещение площадки, доступ круглосуточно после договора.",
-      "image": "https://sashalitvinov20009392-create.github.io/cheapsklad/assets/size-30.webp",
+      "image": "https://sashalitvinov20009392-create.github.io/cheapsklad/assets/hero-interior.webp",
       "brand": {
         "@type": "Brand",
         "name": "Чипсклад"
@@ -1291,7 +1296,7 @@ body.modal-open{overflow:hidden}
   </div>
 </header>
 
-<div class="mnav" id="mnav">
+<nav class="mnav" id="mnav" aria-label="Мобильное меню">
   <a href="#who">Кому</a>
   <a href="#tariffs">Цены</a>
   <a href="#picker">Калькулятор</a>
@@ -1303,6 +1308,14 @@ body.modal-open{overflow:hidden}
   <a href="https://wa.me/74957553015" target="_blank" rel="noopener" data-goal="messenger_click">WhatsApp</a>
   <a href="https://t.me/+79037553015" target="_blank" rel="noopener" data-goal="messenger_click">Telegram</a>
   <a class="mnav-tel" href="tel:+74957553015">+7 495 755-30-15</a>
+</nav>
+
+<div class="cookie" id="cookie" role="region" aria-label="Настройки cookie" hidden>
+  <p>Cookie и Яндекс Метрика — для аналитики. Можно принять или отклонить. <a href="privacy.html">Политика</a>.</p>
+  <div class="cookie-actions">
+    <button class="btn" type="button" data-ck-accept>Принять</button>
+    <button class="btn ghost" type="button" data-ck-reject>Отклонить</button>
+  </div>
 </div>
 
 <main id="main" tabindex="-1">
@@ -1358,7 +1371,7 @@ body.modal-open{overflow:hidden}
 
     <div class="tariffs rv">
       <div class="tariff">
-        <img class="tariff-img" src="assets/size-15.webp" width="700" height="700" loading="lazy" fetchpriority="low" alt="Контейнер 15 м²: двери по 1,2 м, высота 2,5 м, площадь 15 м², объём 35 м³">
+        <img class="tariff-img" src="assets/hero-interior.webp" width="600" height="600" loading="lazy" fetchpriority="low" alt="Внутри контейнера 15 м²: стеллажи, коробки и проход">
         <div class="size">15 м²</div>
         <div class="price num">12 900 ₽<small>в месяц</small></div>
         <div class="per num">860 ₽ за м² · 20-футовый контейнер 6,06 × 2,44 м</div>
@@ -1373,7 +1386,7 @@ body.modal-open{overflow:hidden}
 
       <div class="tariff hot">
         <span class="tag">Выгоднее за метр</span>
-        <img class="tariff-img" src="assets/size-30.webp" width="700" height="700" loading="lazy" fetchpriority="low" alt="Контейнер 30 м²: длина 12 м, высота 2,7 м, площадь 30 м², объём 75 м³">
+        <img class="tariff-img" src="assets/hero-interior.webp" width="600" height="600" loading="lazy" fetchpriority="low" alt="Внутри контейнера 30 м²: стеллажи и место для вещей">
         <div class="size">30 м²</div>
         <div class="price num">16 900 ₽<small>в месяц</small></div>
         <div class="per num">563 ₽ за м² · 40-футовый контейнер 12,03 × 2,44 м</div>
@@ -1555,7 +1568,7 @@ body.modal-open{overflow:hidden}
         <p class="add-hint">Размеры в метрах: длина × ширина × высота. Свой предмет считаем по тем же правилам.</p>
       </div>
 
-      <aside class="out rv" aria-live="polite">
+      <div class="out rv" aria-live="polite">
         <div class="o-lab">Ваш контейнер</div>
         <div class="o-area"><span id="oSize">15</span> <span>м²</span></div>
         <div class="o-price"><b id="oPrice">12 900</b> ₽ в месяц</div>
@@ -1571,7 +1584,7 @@ body.modal-open{overflow:hidden}
         <p class="micro" id="oHint">Отметьте вещи выше, и я покажу, какой контейнер подойдёт.</p>
         <a class="btn" id="oTel" href="#order">Забронировать контейнер</a>
         <p class="micro">Площадь и объём считаем с запасом на проходы: около 70% от размеров контейнера. Точный размер подтвердим на площадке.</p>
-      </aside>
+      </div>
     </div>
   </div>
 </section>
@@ -1610,7 +1623,7 @@ body.modal-open{overflow:hidden}
           </div>
         </div>
       </div>
-      <div class="ph rv-i"><img src="assets/cold-clean.webp" width="1200" height="800" loading="lazy" fetchpriority="low" alt="Внутри бокса порядок: стеллажи с коробками и вещами, доступ круглосуточно"></div>
+      <div class="ph rv-i"><img src="assets/hero-interior.webp" width="600" height="600" loading="lazy" fetchpriority="low" alt="Внутри бокса порядок: стеллажи с коробками и вещами, доступ круглосуточно"></div>
     </div>
   </div>
 </section>
@@ -1632,7 +1645,7 @@ body.modal-open{overflow:hidden}
       <div class="feat rv-i">
         <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="14" width="14" height="12" rx="2.5"/><path d="M12.5 14v-3a3.5 3.5 0 1 1 7 0v3"/><circle cx="16" cy="20" r="1.6"/></svg>
         <h3>Свой замок</h3>
-        <p>Ключи только у вас. Контейнер не открываем без вашего присутствия.</p>
+        <p>Ключи только у вас. Доступ к контейнеру — по вашему договору.</p>
       </div>
       <div class="feat rv-i">
         <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="10.5"/><path d="M16 10v6.5l4 2.5"/></svg>
@@ -1948,18 +1961,20 @@ body.modal-open{overflow:hidden}
 
       <div class="cb cb-solo rv">
         <div class="cb-text">
-          <b>Проще по телефону?</b>
-          <span>Оставьте номер — менеджер перезвонит в рабочее время с 10 до 19 и подберёт размер.</span>
+          <b>Проще в WhatsApp?</b>
+          <span>Оставьте номер — откроем WhatsApp с готовым сообщением, менеджер ответит в рабочее время с 10 до 19 и подберёт размер.</span>
         </div>
         <form class="cb-form" novalidate>
           <label class="sr" for="cb-phone-1">Телефон</label>
           <input id="cb-phone-1" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
           <label class="sr cb-name" for="cb-name-1">Имя</label>
           <input class="cb-name" id="cb-name-1" type="text" autocomplete="name" placeholder="Имя, необязательно">
-          <button class="btn" type="submit">Перезвоните мне</button>
+          <label class="consent"><input id="cb-consent" type="checkbox" required> <span>Согласен с <a href="privacy.html">обработкой персональных данных</a></span></label>
+          <p class="form-err" id="cbErr" hidden>Укажите телефон полностью и отметьте согласие.</p>
+          <button class="btn ghost" type="submit">Написать в WhatsApp</button>
         </form>
-        <p class="cb-ok" role="status" hidden>Открыли WhatsApp — отправьте сообщение, и мы перезвоним. Если не открылось: <a href="tel:+74957553015">+7 495 755-30-15</a>.</p>
-        <p class="cb-note">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">обработкой персональных данных</a>.</p>
+        <p class="cb-ok" role="status" hidden>Открыли WhatsApp — отправьте сообщение, и мы ответим. Если не открылось: <a href="tel:+74957553015">+7 495 755-30-15</a>.</p>
+        <p class="cb-note">Откроется WhatsApp. Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
       </div>
     </div>
   </div>
@@ -1979,7 +1994,7 @@ body.modal-open{overflow:hidden}
           <span class="brand-t">ЧИП<b>СКЛАД</b></span>
         </a>
         <p>Аренда складских контейнеров под хранение вещей и товара.</p>
-        <p style="margin-top:10px">Московская область, Зеленоград,<br>Ленинградское шоссе, 37-й километр, стр. 1</p>
+        <p style="margin-top:10px">Московская область, г. о. Солнечногорск, пос. Ржавки,<br>Ленинградское шоссе, 37-й километр, стр. 1</p>
       </div>
       <div>
         <h3>Связаться</h3>
@@ -2013,8 +2028,9 @@ body.modal-open{overflow:hidden}
           <a href="oferta.html">Оферта</a>
           <a href="privacy.html">Персональные данные</a>
           <a href="#faq">Вопросы</a>
+          <a href="#" id="cookieSettings">Настройки cookie</a>
         </div>
-        <p style="margin-top:14px;font-size:12.5px;color:var(--text-mute)">Сайт использует cookie и Яндекс Метрику.</p>
+        <p style="margin-top:14px;font-size:12.5px;color:var(--text-mute)">Cookie и Яндекс Метрика — только с вашего согласия.</p>
         <p style="margin-top:10px;font-size:13px">ИП Виноградов Дмитрий Александрович<br>ИНН 772875757429<br>ОГРНИП 320774600432813</p>
       </div>
     </div>
@@ -2033,19 +2049,14 @@ body.modal-open{overflow:hidden}
   <a class="qbar-book" href="#order">Забронировать</a>
 </div>
 
-<div class="msgr" role="group" aria-label="Написать в мессенджер">
+<nav class="msgr" aria-label="Написать в мессенджер">
   <a href="https://wa.me/74957553015" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="WhatsApp" data-goal="messenger_click">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
   </a>
   <a href="https://t.me/+79037553015" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram" data-goal="messenger_click">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
   </a>
-</div>
-
-<div class="cookie" id="cookie" role="region" aria-label="Уведомление о cookie" hidden>
-  <p>Сайт использует cookie и Яндекс Метрику. Нажимая «Принять», вы соглашаетесь с <a href="privacy.html">политикой обработки данных</a>.</p>
-  <button class="btn" type="button" id="cookieOk">Принять</button>
-</div>
+</nav>
 
 <div class="modal" id="bookModal" hidden>
   <div class="modal-ovl" data-close></div>
@@ -2074,10 +2085,11 @@ body.modal-open{overflow:hidden}
         <label class="field-lab" for="b-what">Что храните</label>
         <input id="b-what" type="text" placeholder="Например, мебель на время ремонта" maxlength="120">
       </div>
+      <label class="consent"><input id="b-consent" type="checkbox" required> <span>Согласен с <a href="privacy.html">обработкой персональных данных</a></span></label>
+      <p class="form-err" id="bErr" hidden>Укажите телефон полностью и отметьте согласие.</p>
       <button class="btn" type="submit">Отправить заявку</button>
       <p class="note2">Откроется WhatsApp с готовым сообщением — останется нажать «Отправить».</p>
-      <p class="modal-ok" id="bookOk" role="status" hidden>Открыли WhatsApp — отправьте сообщение, и мы перезвоним.</p>
-      <p class="fine">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">обработкой персональных данных</a>.</p>
+      <p class="modal-ok" id="bookOk" role="status" hidden>Открыли WhatsApp — отправьте сообщение, и мы ответим.</p>
     </form>
   </div>
 </div>
@@ -2413,13 +2425,24 @@ body.modal-open{overflow:hidden}
       e.preventDefault();
       var tel = f.querySelector('input[type="tel"]');
       var nm = f.querySelector('input[type="text"]');
+      var consent = f.querySelector('#cb-consent');
+      var err = document.getElementById('cbErr');
       var digits = (tel.value || '').replace(/\D/g, '');
       if (digits.length < 10) {
         tel.style.borderColor = '#E05A4A';
+        tel.setAttribute('aria-invalid', 'true');
+        if (err) { err.textContent = 'Укажите телефон полностью — минимум 10 цифр.'; err.hidden = false; }
         tel.focus();
         return;
       }
+      if (consent && !consent.checked) {
+        if (err) { err.textContent = 'Отметьте согласие на обработку персональных данных.'; err.hidden = false; }
+        consent.focus();
+        return;
+      }
       tel.style.borderColor = '';
+      tel.setAttribute('aria-invalid', 'false');
+      if (err) { err.hidden = true; }
       var text = 'Перезвоните мне, пожалуйста. Телефон: ' + tel.value.trim();
       if (nm && nm.value.trim()) { text += '. Имя: ' + nm.value.trim(); }
       text += '. Заявка с сайта cheapsklad.ru';
@@ -2433,29 +2456,17 @@ body.modal-open{overflow:hidden}
       a.remove();
       var ok = f.parentNode.querySelector('.cb-ok');
       if (ok) { ok.hidden = false; }
-      if (window.csg) { window.csg.track('callback_send'); }
+      if (window.csg) { window.csg.track('callback_whatsapp_open'); }
+    });
+    f.addEventListener('input', function () {
+      var e2 = document.getElementById('cbErr');
+      if (e2) { e2.hidden = true; }
+      var t2 = f.querySelector('input[type="tel"]');
+      if (t2) { t2.setAttribute('aria-invalid', 'false'); t2.style.borderColor = ''; }
     });
   });
 })();
 
-/* баннер cookie: показываем один раз, выбор храним локально */
-(function () {
-  var box = document.getElementById('cookie');
-  if (!box) { return; }
-  var accepted = false;
-  try { accepted = localStorage.getItem('ck_ok') === '1'; } catch (e) {}
-  if (accepted) { return; }
-  box.hidden = false;
-  document.body.classList.add('ck-open');
-  var btn = document.getElementById('cookieOk');
-  if (btn) {
-    btn.addEventListener('click', function () {
-      try { localStorage.setItem('ck_ok', '1'); } catch (e) {}
-      box.hidden = true;
-      document.body.classList.remove('ck-open');
-    });
-  }
-})();
 
 /* рейтинг: один источник правды — блок отзывов, шапка подтягивает значения */
 (function () {
@@ -2479,6 +2490,8 @@ body.modal-open{overflow:hidden}
   var sizeSel = document.getElementById('b-size');
   var phone = document.getElementById('b-phone');
   var ok = document.getElementById('bookOk');
+  var consent = document.getElementById('b-consent');
+  var err = document.getElementById('bErr');
   var lastFocus = null;
 
   function open(size) {
@@ -2523,10 +2536,19 @@ body.modal-open{overflow:hidden}
     var digits = (phone.value || '').replace(/\D/g, '');
     if (digits.length < 10) {
       phone.style.borderColor = '#E05A4A';
+      phone.setAttribute('aria-invalid', 'true');
+      if (err) { err.textContent = 'Укажите телефон полностью — минимум 10 цифр.'; err.hidden = false; }
       phone.focus();
       return;
     }
+    if (consent && !consent.checked) {
+      if (err) { err.textContent = 'Отметьте согласие на обработку персональных данных.'; err.hidden = false; }
+      consent.focus();
+      return;
+    }
     phone.style.borderColor = '';
+    phone.setAttribute('aria-invalid', 'false');
+    if (err) { err.hidden = true; }
     var text = [
       'Заявка с сайта Чипсклад',
       'Контейнер: ' + sizeSel.options[sizeSel.selectedIndex].text,
@@ -2543,8 +2565,12 @@ body.modal-open{overflow:hidden}
     a.click();
     a.remove();
     ok.hidden = false;
-    if (window.csg) { window.csg.track('order_send'); }
-    setTimeout(close, 1800);
+    if (window.csg) { window.csg.track('order_whatsapp_open'); }
+  });
+  form.addEventListener('input', function () {
+    if (err) { err.hidden = true; }
+    phone.setAttribute('aria-invalid', 'false');
+    phone.style.borderColor = '';
   });
 })();
 </script>
