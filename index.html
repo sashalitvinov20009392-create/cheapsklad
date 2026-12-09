@@ -131,11 +131,15 @@ p{margin:0}
 .hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#0B1116;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
   background:
-    radial-gradient(ellipse 58% 40% at 50% 41%,rgba(108,124,130,.20),rgba(108,124,130,0) 70%),
-    radial-gradient(ellipse 26% 22% at 50% 45%,rgba(240,144,48,.10),rgba(240,144,48,0) 72%),
-    radial-gradient(ellipse 54% 12% at 50% 64%,rgba(189,108,52,.10),rgba(189,108,52,0) 72%),
-    radial-gradient(ellipse 90% 30% at 50% 100%,rgba(120,140,148,.05),transparent 70%),
-    linear-gradient(180deg,#090e12 0%,#0e1519 40%,#0b1115 72%,#080c0f 100%)}
+    radial-gradient(ellipse 52% 30% at 50% 13%,rgba(150,170,180,.14),rgba(150,170,180,0) 72%),
+    radial-gradient(ellipse 62% 42% at 50% 41%,rgba(108,124,130,.32),rgba(108,124,130,0) 72%),
+    radial-gradient(ellipse 30% 24% at 50% 45%,rgba(240,144,48,.12),rgba(240,144,48,0) 72%),
+    radial-gradient(ellipse 62% 14% at 50% 64%,rgba(189,108,52,.17),rgba(189,108,52,0) 72%),
+    linear-gradient(180deg,#080d10 0%,#0d1519 40%,#0b1115 72%,#070b0e 100%)}
+.hero-bg-photo{position:absolute;inset:-10%;background:url("assets/hero-container-cut-1370.webp") center 47%/cover no-repeat;
+  filter:blur(40px) brightness(.34) saturate(.95) contrast(1.04);transform:translateY(4%) scale(1.04);opacity:.62;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 84%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 84%,transparent 100%)}
 .hero-bg::before{content:"";position:absolute;inset:0;opacity:.055;mix-blend-mode:soft-light;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size:160px 160px}
@@ -1278,7 +1282,7 @@ body.modal-open{overflow:hidden}
 
 <!-- ГЕРОЙ: двери открываются -->
 <section class="hero" id="hero" aria-label="Контейнеры под склад в Зеленограде">
-  <div class="hero-bg" aria-hidden="true"><span class="hero-halo"></span></div>
+  <div class="hero-bg" aria-hidden="true"><div class="hero-bg-photo"></div><span class="hero-halo"></span></div>
   <div class="hero-scene" id="heroScene">
     <img class="scene-body" src="assets/hero-container-cut-1370.webp"
          srcset="assets/hero-container-cut-960.webp 960w, assets/hero-container-cut-1100.webp 1100w, assets/hero-container-cut-1370.webp 1370w"
