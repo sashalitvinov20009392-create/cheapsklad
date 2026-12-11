@@ -1,5 +1,5 @@
-﻿# Р§РёРїСЃРєР»Р°Рґ: СЂРµРґРёСЂРµРєС‚С‹ СЃРѕ СЃС‚Р°СЂРѕРіРѕ СЃР°Р№С‚Р°, РєРѕРґРёСЂРѕРІРєР°, РєСЌС€.
-# РџРµСЂРµРґ РїРµСЂРµРєР»СЋС‡РµРЅРёРµРј DNS РїСЂРѕРІРµСЂСЊС‚Рµ РїСЂР°РІРёР»Р° РЅР° С‚РµСЃС‚РѕРІРѕРј РґРѕРјРµРЅРµ.
+# Чипсклад: кодировка, редиректы со старого сайта, кеш.
+# Перед переключением DNS проверьте правила на тестовом домене.
 
 AddDefaultCharset UTF-8
 DirectoryIndex index.html
@@ -10,15 +10,15 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # 1. РўРѕР»СЊРєРѕ https Рё С‚РѕР»СЊРєРѕ СЃ www
+  # 1. Только https и без www — как в canonical и sitemap
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
-  RewriteRule ^(.*)$ https://www.cheapsklad.ru/$1 [R=301,L]
+  RewriteRule ^(.*)$ https://cheapsklad.ru/$1 [R=301,L]
 
-  RewriteCond %{HTTP_HOST} ^cheapsklad\.ru$ [NC]
-  RewriteRule ^(.*)$ https://www.cheapsklad.ru/$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.cheapsklad\.ru$ [NC]
+  RewriteRule ^(.*)$ https://cheapsklad.ru/$1 [R=301,L]
 
-  # 2. Р“Р»Р°РІРЅС‹Рµ РєРѕРјРјРµСЂС‡РµСЃРєРёРµ СЃС‚СЂР°РЅРёС†С‹ СЃС‚Р°СЂРѕРіРѕ СЃР°Р№С‚Р° вЂ” РЅР° РЅРѕРІС‹Рµ СЃС‚СЂР°РЅРёС†С‹
+  # 2. Главные коммерческие страницы старого сайта — на новые страницы
   RewriteRule ^sizes-prices/?$ /tarify.html [R=301,L]
   RewriteRule ^rukovodstvo-po-razmeram/?$ /tarify.html [R=301,L]
   RewriteRule ^rukovodstvo-po-razmeram/[^/]+/?$ /tarify.html [R=301,L]
@@ -28,11 +28,11 @@ ErrorDocument 404 /404.html
   RewriteRule ^info/faq/?$ /voprosy.html [R=301,L]
   RewriteRule ^arbitrazhnyj-kontejner/?$ /arenda-konteynera-30m2.html [R=301,L]
 
-  # 3. РЎС‚СЂР°РЅРёС†С‹ Р°РґСЂРµСЃРѕРІ Рё РїСЂРѕРµР·РґР°
+  # 3. Страницы адресов и проезда
   RewriteRule ^services/po-mestopolozheniyu(/.*)?$ /proezd.html [R=301,L]
   RewriteRule ^(kak-dobratsya|proezd|karta-proezda)(/.*)?$ /proezd.html [R=301,L]
 
-  # 4. РЎС‚Р°С‚СЊРё: СЃС‚Р°СЂС‹Рµ, РєРѕС‚РѕСЂС‹С… РЅРµС‚, РІРµРґСѓС‚ РІ СЃРїРёСЃРѕРє
+  # 4. Статьи: старые адреса ведут в список или на нужную статью
   RewriteRule ^info/articles/v-korobku-i-pod-zamok/?$ /stati/index.html [R=301,L]
   RewriteRule ^info/articles/skladovka/?$ /stati/index.html [R=301,L]
   RewriteRule ^info/articles/socialnye-seti/?$ /stati/index.html [R=301,L]
@@ -40,16 +40,16 @@ ErrorDocument 404 /404.html
   RewriteRule ^info/articles/([a-z0-9_-]+)/?$ /stati/$1.html [R=301,L]
   RewriteRule ^info/articles/?$ /stati/index.html [R=301,L]
 
-  # 5. Р Р°Р·РґРµР» РІСЂРµРјРµРЅРЅРѕРіРѕ С…СЂР°РЅРµРЅРёСЏ: СЃС‚СЂР°РЅРёС†Р° РєР°РЅРѕРЅРёР·РёСЂРѕРІР°РЅР° РЅР° СЃС‚Р°С‚СЊСЋ Рѕ РІРµС‰Р°С… Рё РјРµР±РµР»Рё
+  # 5. Раздел временного хранения канонизирован на статью о вещах и мебели
   RewriteRule ^stati/vremennoe-hranenie\.html$ /stati/vremennoe-hranenie-veshhej-i-mebeli-v-moskve.html [R=301,L]
 
-  # 6. Р Р°Р·РґРµР»С‹ РёРЅС„РѕСЂРјР°С†РёРё
+  # 6. Разделы информации
   RewriteRule ^info/news(/.*)?$ /stati/index.html [R=301,L]
   RewriteRule ^info/video(/.*)?$ /o-kompanii.html [R=301,L]
   RewriteRule ^info(/.*)?$ /stati/index.html [R=301,L]
   RewriteRule ^novosti(/.*)?$ /stati/index.html [R=301,L]
 
-  # 7. РљРѕРјРїР°РЅРёСЏ Рё РґРѕРєСѓРјРµРЅС‚С‹
+  # 7. Компания и документы
   RewriteRule ^about-us/privacy-policy/?$ /privacy.html [R=301,L]
   RewriteRule ^about-us/rekvizity/?$ /oferta.html [R=301,L]
   RewriteRule ^about-us/investors/?$ /franshiza.html [R=301,L]
@@ -57,9 +57,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^kontakty/?$ /index.html#order [R=301,L,NE]
   RewriteRule ^rekvizity/?$ /oferta.html [R=301,L]
 
-  # 8. РЈСЃР»СѓРіРё Рё С‚РёРїС‹ С…СЂР°РЅРµРЅРёСЏ вЂ” РЅР° С‚РµРјР°С‚РёС‡РµСЃРєРёРµ СЃС‚СЂР°РЅРёС†С‹
+  # 8. Услуги и типы хранения
   RewriteRule ^services/arenda_konteynerov(/.*)?$ /uslugi.html [R=301,L]
-  RewriteRule ^services/arenda_malenkogo_sklada(/.*)?$ /podbor.html [R=301,L]
+  RewriteRule ^services/arenda_malenkogo_sklada(/.*)?$ /podbor-konteynera.html [R=301,L]
   RewriteRule ^services(/.*)?$ /uslugi.html [R=301,L]
   RewriteRule ^xranenie(/.*)?$ /uslugi.html [R=301,L]
   RewriteRule ^1xranenie(/.*)?$ /uslugi.html [R=301,L]
@@ -75,22 +75,22 @@ ErrorDocument 404 /404.html
   RewriteRule ^otzyvy(/.*)?$ /otzyvy.html [R=301,L]
   RewriteRule ^reviews(/.*)?$ /otzyvy.html [R=301,L]
   RewriteRule ^faq(/.*)?$ /voprosy.html [R=301,L]
-  RewriteRule ^podbor-razmera(/.*)?$ /podbor.html [R=301,L]
-  RewriteRule ^calculator(/.*)?$ /podbor.html [R=301,L]
+  RewriteRule ^podbor-razmera(/.*)?$ /podbor-konteynera.html [R=301,L]
+  RewriteRule ^calculator(/.*)?$ /podbor-konteynera.html [R=301,L]
   RewriteRule ^kontakty-cheapsklad(/.*)?$ /kontakty.html [R=301,L]
   RewriteRule ^contacts?(/.*)?$ /kontakty.html [R=301,L]
-  RewriteRule ^spasibo(/.*)?$ /spasibo.html [R=301,L]
-  RewriteRule ^thanks?(/.*)?$ /spasibo.html [R=301,L]
+  RewriteRule ^spasibo(/.*)?$ / [R=301,L]
+  RewriteRule ^thanks?(/.*)?$ / [R=301,L]
   RewriteRule ^projects(/.*)?$ /o-kompanii.html [R=301,L]
   RewriteRule ^company(/.*)?$ /o-kompanii.html [R=301,L]
   RewriteRule ^informatciya-cheapsklad(/.*)?$ /stati/index.html [R=301,L]
   RewriteRule ^informatsiya(/.*)?$ /stati/index.html [R=301,L]
 
-  # 9. РўРµС…РЅРёС‡РµСЃРєРёРµ
+  # 9. Технические адреса
   RewriteRule ^sitemap\.php$ /sitemap.xml [R=301,L]
   RewriteRule ^404\.php$ /404.html [R=301,L]
   RewriteRule ^search/?$ /index.html [R=301,L]
-  RewriteRule ^karta-sayta\.php$ / [R=301,L]
+  RewriteRule ^karta-sayta\.php$ /karta-sajta.html [R=301,L]
 </IfModule>
 
 <IfModule mod_expires.c>
@@ -115,6 +115,12 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
-  # Р›РµРЅРґРёРЅРі РІСЃС‚СЂР°РёРІР°РµС‚СЃСЏ РІ РїСЂРµРІСЊСЋ СЃРѕС†СЃРµС‚РµР№ вЂ” Р·Р°РєР»Р°РґС‹РІР°РµРј С‚РѕР»СЊРєРѕ РґР»СЏ РІРЅРµС€РЅРёС… С„СЂРµР№РјРѕРІ
   Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Заявки и служебные папки не кешируем и не индексируем
+<IfModule mod_headers.c>
+  <FilesMatch "\.(php)$">
+    Header set Cache-Control "no-store"
+  </FilesMatch>
 </IfModule>
