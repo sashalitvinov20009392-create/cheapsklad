@@ -1,5 +1,8 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 Disallow: /spasibo.html
+Disallow: /admin/
+Disallow: /api/
+Disallow: /data/
 
-Sitemap: https://sashalitvinov20009392-create.github.io/cheapsklad/sitemap.xml
+Sitemap: https://cheapsklad.ru/sitemap.xml
